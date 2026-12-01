@@ -1,0 +1,208 @@
+
+{
+  "fuente": "https://www.iglesia.cl/tiempos_liturgicos.php",
+  "descripcion": "Respaldo local de los hitos publicados en Iglesia.cl. Se usa solo si falla la consulta externa.",
+  "anios": {
+    "2026": [
+      {
+        "titulo": "Miércoles de Ceniza",
+        "fecha_inicio": "2026-02-18",
+        "fecha_termino": "2026-02-18"
+      },
+      {
+        "titulo": "Domingo de Ramos",
+        "fecha_inicio": "2026-03-29",
+        "fecha_termino": "2026-03-29"
+      },
+      {
+        "titulo": "Semana Santa",
+        "fecha_inicio": "2026-03-30",
+        "fecha_termino": "2026-04-03"
+      },
+      {
+        "titulo": "Pascua de Resurrección",
+        "fecha_inicio": "2026-04-05",
+        "fecha_termino": "2026-04-05"
+      },
+      {
+        "titulo": "Ascensión del Señor",
+        "fecha_inicio": "2026-05-17",
+        "fecha_termino": "2026-05-17"
+      },
+      {
+        "titulo": "Pentecostés",
+        "fecha_inicio": "2026-05-24",
+        "fecha_termino": "2026-05-24"
+      },
+      {
+        "titulo": "Nuestra Señora del Carmen",
+        "fecha_inicio": "2026-07-16",
+        "fecha_termino": "2026-07-16"
+      },
+      {
+        "titulo": "Asunción de la Virgen",
+        "fecha_inicio": "2026-08-15",
+        "fecha_termino": "2026-08-15"
+      },
+      {
+        "titulo": "Todos los Santos",
+        "fecha_inicio": "2026-11-01",
+        "fecha_termino": "2026-11-01"
+      },
+      {
+        "titulo": "Primer Domingo de Adviento",
+        "fecha_inicio": "2026-11-29",
+        "fecha_termino": "2026-11-29"
+      },
+      {
+        "titulo": "Inmaculada Concepción de la Virgen",
+        "fecha_inicio": "2026-12-08",
+        "fecha_termino": "2026-12-08"
+      },
+      {
+        "titulo": "Natividad del Señor",
+        "fecha_inicio": "2026-12-25",
+        "fecha_termino": "2026-12-25"
+      },
+      {
+        "titulo": "Sagrada Familia",
+        "fecha_inicio": "2026-12-27",
+        "fecha_termino": "2026-12-27"
+      }
+    ],
+    "2027": [
+      {
+        "titulo": "Miércoles de Ceniza",
+        "fecha_inicio": "2027-02-10",
+        "fecha_termino": "2027-02-10"
+      },
+      {
+        "titulo": "Domingo de Ramos",
+        "fecha_inicio": "2027-03-21",
+        "fecha_termino": "2027-03-21"
+      },
+      {
+        "titulo": "Semana Santa",
+        "fecha_inicio": "2027-03-22",
+        "fecha_termino": "2027-03-27"
+      },
+      {
+        "titulo": "Pascua de Resurrección",
+        "fecha_inicio": "2027-03-28",
+        "fecha_termino": "2027-03-28"
+      },
+      {
+        "titulo": "Ascensión del Señor",
+        "fecha_inicio": "2027-05-09",
+        "fecha_termino": "2027-05-09"
+      },
+      {
+        "titulo": "Pentecostés",
+        "fecha_inicio": "2027-05-16",
+        "fecha_termino": "2027-05-16"
+      },
+      {
+        "titulo": "Nuestra Señora del Carmen",
+        "fecha_inicio": "2027-07-16",
+        "fecha_termino": "2027-07-16"
+      },
+      {
+        "titulo": "Asunción de la Virgen",
+        "fecha_inicio": "2027-08-15",
+        "fecha_termino": "2027-08-15"
+      },
+      {
+        "titulo": "Todos los Santos",
+        "fecha_inicio": "2027-11-01",
+        "fecha_termino": "2027-11-01"
+      },
+      {
+        "titulo": "Primer Domingo de Adviento",
+        "fecha_inicio": "2027-11-28",
+        "fecha_termino": "2027-11-28"
+      },
+      {
+        "titulo": "Inmaculada Concepción de la Virgen",
+        "fecha_inicio": "2027-12-08",
+        "fecha_termino": "2027-12-08"
+      },
+      {
+        "titulo": "Natividad del Señor",
+        "fecha_inicio": "2027-12-25",
+        "fecha_termino": "2027-12-25"
+      },
+      {
+        "titulo": "Sagrada Familia",
+        "fecha_inicio": "2027-12-26",
+        "fecha_termino": "2027-12-26"
+      }
+    ],
+    "2028": [
+      {
+        "titulo": "Miércoles de Ceniza",
+        "fecha_inicio": "2028-03-01",
+        "fecha_termino": "2028-03-01"
+      },
+      {
+        "titulo": "Domingo de Ramos",
+        "fecha_inicio": "2028-04-09",
+        "fecha_termino": "2028-04-09"
+      },
+      {
+        "titulo": "Semana Santa",
+        "fecha_inicio": "2028-04-10",
+        "fecha_termino": "2028-04-15"
+      },
+      {
+        "titulo": "Pascua de Resurrección",
+        "fecha_inicio": "2028-04-16",
+        "fecha_termino": "2028-04-16"
+      },
+      {
+        "titulo": "Ascensión del Señor",
+        "fecha_inicio": "2028-05-28",
+        "fecha_termino": "2028-05-28"
+      },
+      {
+        "titulo": "Pentecostés",
+        "fecha_inicio": "2028-06-04",
+        "fecha_termino": "2028-06-04"
+      },
+      {
+        "titulo": "Nuestra Señora del Carmen",
+        "fecha_inicio": "2028-07-16",
+        "fecha_termino": "2028-07-16"
+      },
+      {
+        "titulo": "Asunción de la Virgen",
+        "fecha_inicio": "2028-08-15",
+        "fecha_termino": "2028-08-15"
+      },
+      {
+        "titulo": "Todos los Santos",
+        "fecha_inicio": "2028-11-01",
+        "fecha_termino": "2028-11-01"
+      },
+      {
+        "titulo": "Primer Domingo de Adviento",
+        "fecha_inicio": "2028-12-03",
+        "fecha_termino": "2028-12-03"
+      },
+      {
+        "titulo": "Inmaculada Concepción de la Virgen",
+        "fecha_inicio": "2028-12-08",
+        "fecha_termino": "2028-12-08"
+      },
+      {
+        "titulo": "Natividad del Señor",
+        "fecha_inicio": "2028-12-25",
+        "fecha_termino": "2028-12-25"
+      },
+      {
+        "titulo": "Sagrada Familia",
+        "fecha_inicio": "2028-12-31",
+        "fecha_termino": "2028-12-31"
+      }
+    ]
+  }
+}
