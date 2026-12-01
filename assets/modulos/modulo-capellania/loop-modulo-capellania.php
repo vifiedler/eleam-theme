@@ -44,7 +44,180 @@
 	</div>
 </section>
 
-<?php if (function_exists('have_rows') && have_rows('eventos_calendario_liturgico')): ?>
+
+<?php
+// Acontecimientos que utilizará la línea de tiempo.
+$eventos_liturgicos = array();
+
+// 1. Prioridad: calendario automático de Iglesia.cl.
+// La función también gestiona el JSON local y la caché.
+if (function_exists('eleam_calendario_liturgico_obtener')) {
+
+    $calendario = eleam_calendario_liturgico_obtener();
+
+    if (
+        isset($calendario['eventos']) &&
+        is_array($calendario['eventos']) &&
+        !empty($calendario['eventos'])
+    ) {
+        $eventos_liturgicos = $calendario['eventos'];
+    }
+}
+
+// 2. Respaldo: repeater SCF existente.
+if (
+    empty($eventos_liturgicos) &&
+    function_exists('have_rows') &&
+    have_rows('eventos_calendario_liturgico')
+) {
+
+    while (have_rows('eventos_calendario_liturgico')) {
+        the_row();
+
+        $titulo = (string) get_sub_field('titulo_hito_liturgico');
+
+        $inicio = eleam_calendario_liturgico_fecha_iso(
+            get_sub_field('fecha_inicio_liturgica', false)
+        );
+
+        $termino_raw = get_sub_field(
+            'fecha_termino_liturgica',
+            false
+        );
+
+        $termino = $termino_raw
+            ? eleam_calendario_liturgico_fecha_iso($termino_raw)
+            : $inicio;
+
+        // Solo incorporar acontecimientos con fechas válidas.
+        if (
+            trim($titulo) === '' ||
+            !$inicio ||
+            !$termino ||
+            $termino < $inicio
+        ) {
+            continue;
+        }
+
+        $eventos_liturgicos[] = array(
+            'titulo'        => $titulo,
+            'fecha_inicio'  => $inicio,
+            'fecha_termino' => $termino,
+        );
+    }
+}
+?>
+
+<?php if (!empty($eventos_liturgicos)): ?>
+```
+
+### ¿Por qué cambiamos esto?
+
+Anteriormente, el loop dependía exclusivamente de `have_rows()`. Si el administrador no ingresaba acontecimientos en SCF, la línea de tiempo quedaba vacía.
+
+Ahora, `eleam_calendario_liturgico_obtener()` nos entrega los acontecimientos automáticamente.
+
+<box border radius="lg" padding={3} gap={2} align="center">
+  <box background="surface-secondary" radius="md" padding={3} width="100%" align="center" gap={1}>
+    **Iglesia.cl**
+    <caption>Fuente principal, actualizada automáticamente</caption>
+  </box>
+  <icon name="arrow-down" color="tertiary"/>
+  <box border radius="md" padding={3} width="100%" align="center" gap={1}>
+    **JSON local**
+    <caption>Respaldo si falla la consulta externa</caption>
+  </box>
+  <icon name="arrow-down" color="tertiary"/>
+  <box border radius="md" padding={3} width="100%" align="center" gap={1}>
+    **Repeater SCF**
+    <caption>Último respaldo, si no existen datos automáticos</caption>
+  </box>
+</box>
+
+Otro detalle importante es que normalizamos las fechas de SCF. La función `eleam_calendario_liturgico_fecha_iso()` convierte el formato `Ymd` a `Y-m-d`, garantizando que ambos sistemas entreguen la misma estructura.
+
+## 2. Reemplazar el `while` que construye las tarjetas
+
+Dentro de:
+
+```php
+<div class="container calendario-liturgico-pista">
+```
+
+Actualmente tienes:
+
+```php
+<?php
+while (have_rows('eventos_calendario_liturgico')):
+    the_row();
+
+    $titulo = get_sub_field('titulo_hito_liturgico');
+
+    // Continúa con las fechas...
+?>
+```
+
+**Reemplaza ese bloque PHP inicial y el `endwhile` correspondiente**, conservando el `<article>` original, por lo siguiente:
+
+<CodeBlock language="php" editable>
+<div class="container calendario-liturgico-pista">
+
+    <?php
+    $zona_calendario = new DateTimeZone('America/Santiago');
+
+    foreach ($eventos_liturgicos as $evento):
+
+        $titulo = $evento['titulo'];
+        $inicio = $evento['fecha_inicio'];
+        $termino = $evento['fecha_termino'];
+
+        $fecha_inicio = DateTimeImmutable::createFromFormat(
+            '!Y-m-d',
+            $inicio,
+            $zona_calendario
+        );
+
+        $fecha_termino = DateTimeImmutable::createFromFormat(
+            '!Y-m-d',
+            $termino,
+            $zona_calendario
+        );
+
+        if (!$fecha_inicio || !$fecha_termino) {
+            continue;
+        }
+
+        $fecha_attr = $inicio;
+
+        $fecha_texto = wp_date(
+            'j \d\e F',
+            $fecha_inicio->getTimestamp(),
+            $zona_calendario
+        );
+
+        if ($inicio !== $termino) {
+            $fecha_texto .= ' al ' . wp_date(
+                'j \d\e F',
+                $fecha_termino->getTimestamp(),
+                $zona_calendario
+            );
+        }
+    ?>
+
+        <article class="calendario-liturgico-hito">
+            <div class="calendario-liturgico-tarjeta">
+                <h3><?php echo esc_html($titulo); ?></h3>
+            </div>
+
+            <time datetime="<?php echo esc_attr($fecha_attr); ?>">
+                <?php echo esc_html($fecha_texto); ?>
+            </time>
+        </article>
+
+    <?php endforeach; ?>
+
+</div>
+
 	<section class="calendario-liturgico seccion-crema pb-5" role="group"
 		aria-label="<?php echo esc_attr(get_field('titulo_calendario_liturgico')); ?>">
 		<div class="calendario-liturgico-linea" aria-hidden="true"></div>
