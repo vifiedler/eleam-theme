@@ -100,7 +100,14 @@ function eleam_calendario_liturgico_extraer($html, $anio) {
     $html = preg_replace('/<[^>]*>/u', ' ', $html);
     $texto = html_entity_decode($html, ENT_QUOTES | ENT_HTML5, 'UTF-8');
     $texto = trim(preg_replace('/\s+/u', ' ', $texto));
-    $patron_bloque = '/Calendario\s+' . preg_quote((string) $anio, '/') . '\b(.*?)Feriados\s+Legales/iu';
+   
+$mes_inicio = '(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)';
+
+$patron_bloque = '/Calendario\s+'
+    . preg_quote((string) $anio, '/')
+    . '\b\s*(?=\d{1,2}\s+(?:de\s+)?' . $mes_inicio . '\b)'
+    . '(.*?)Feriados\s+Legales/iu';
+
     if (!preg_match($patron_bloque, $texto, $bloque)) {
         return array();
     }
