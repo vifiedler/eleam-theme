@@ -292,7 +292,7 @@ $bloque_encontrado = preg_match(
 $fragmento_calendario = $bloque_encontrado
     ? substr($coincidencias[1], 0, 2200)
     : 'No se encontró el bloque de 2027';
-
+delete_transient('eleam_calendario_cech_2027');
     wp_send_json(array(
         'estado_http' => $estado_http,
 
