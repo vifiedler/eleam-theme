@@ -220,3 +220,64 @@ add_action('rest_api_init', static function () {
         'permission_callback' => '__return_true',
     ));
 });
+
+/**
+ * Diagnóstico temporal del calendario litúrgico.
+ * Solo accesible desde wp-admin para administradores.
+ * Eliminar después de realizar la prueba.
+ */
+add_action('admin_init', function () {
+
+    if (
+        !isset($_GET['eleam_diagnostico_calendario']) ||
+        !current_user_can('manage_options')
+    ) {
+        return;
+    }
+
+    $anio = 2027;
+    $url = 'https://www.iglesia.cl/tiempos_liturgicos.php';
+
+    $respuesta = wp_remote_get($url, array(
+        'timeout'     => 15,
+        'redirection' => 3,
+    ));
+
+    if (is_wp_error($respuesta)) {
+        wp_send_json(array(
+            'estado'  => 'ERROR_HTTP',
+            'codigo'  => $respuesta->get_error_code(),
+            'mensaje' => $respuesta->get_error_message(),
+        ));
+    }
+
+    $estado_http = wp_remote_retrieve_response_code($respuesta);
+    $html = wp_remote_retrieve_body($respuesta);
+
+    $eventos = eleam_calendario_liturgico_extraer(
+        $html,
+        $anio
+    );
+
+    $clave = 'eleam_calendario_cech_' . $anio;
+    $cache = get_transient($clave);
+
+    wp_send_json(array(
+        'estado_http' => $estado_http,
+
+        'tipo_contenido' => wp_remote_retrieve_header(
+            $respuesta,
+            'content-type'
+        ),
+
+        'bytes_recibidos' => strlen($html),
+
+        'hitos_extraidos' => count($eventos),
+
+        'eventos' => $eventos,
+
+        'fuente_en_cache' => is_array($cache)
+            ? ($cache['fuente'] ?? 'desconocida')
+            : 'sin_cache',
+    ));
+});
