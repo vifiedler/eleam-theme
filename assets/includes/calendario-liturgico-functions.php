@@ -262,6 +262,30 @@ add_action('admin_init', function () {
     $clave = 'eleam_calendario_cech_' . $anio;
     $cache = get_transient($clave);
 
+$texto_diagnostico = wp_strip_all_tags($html);
+
+$texto_diagnostico = html_entity_decode(
+    $texto_diagnostico,
+    ENT_QUOTES | ENT_HTML5,
+    'UTF-8'
+);
+
+$texto_diagnostico = preg_replace(
+    '/\s+/u',
+    ' ',
+    $texto_diagnostico
+);
+
+$bloque_encontrado = preg_match(
+    '/Calendario\s+2027\b(.*?)Feriados\s+Legales/iu',
+    $texto_diagnostico,
+    $coincidencias
+) === 1;
+
+$fragmento_calendario = $bloque_encontrado
+    ? substr($coincidencias[1], 0, 2200)
+    : 'No se encontró el bloque de 2027';
+
     wp_send_json(array(
         'estado_http' => $estado_http,
 
