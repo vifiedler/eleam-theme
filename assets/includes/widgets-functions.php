@@ -1,53 +1,33 @@
 <?php
-add_filter( 'use_widgets_block_editor', '__return_false');
-function zona_widget(){
-    /*zona widget 1*/
-    register_sidebar(
-        array(
-            'name'          => 'Footer columna 1',
-            'id'            => 'footer_1',
-            'before_widget' => '<div id="%1$s" class="pie-sitio-widget">',
-            'after_widget'  => '</div>',
-            'before_title'  => '<h3 class="mb-3">',
-            'after_title'   => '</h3>'
-        )
+/**
+ * Zonas de widgets editables del pie de página.
+ * Los IDs se conservan para no perder la asignación de widgets del cliente.
+ *
+ * @package eleam-theme
+ */
+defined('ABSPATH') || exit;
+
+// El cliente utiliza la interfaz clásica de Apariencia > Widgets.
+add_filter('use_widgets_block_editor', '__return_false');
+
+function zona_widget() {
+    $columnas = array(
+        'footer_1' => array('Footer columna 1 · Logo', 'Imagen del ELEAM y enlace a la página de inicio.'),
+        'footer_2' => array('Footer columna 2 · Contacto', 'Dirección, teléfono y correo mediante un widget Texto.'),
+        'footer_3' => array('Footer columna 3 · Navegación', 'Menú de navegación editable desde Apariencia > Menús.'),
+        'footer_4' => array('Footer columna 4 · Marco legal', 'Datos institucionales y enlace a Transparencia mediante un widget Texto.'),
     );
-    /*zona widget 1*/
-    /*zona widget 2*/
-    register_sidebar(
-        array(
-            'name'          => 'Footer columna 2',
-            'id'            => 'footer_2',
-            'before_widget' => '<div id="%1$s" class="pie-sitio-widget">',
+
+    foreach ($columnas as $id => $datos) {
+        register_sidebar(array(
+            'name'          => $datos[0],
+            'id'            => $id,
+            'description'   => $datos[1],
+            'before_widget' => '<div id="%1$s" class="pie-sitio-widget %2$s">',
             'after_widget'  => '</div>',
-            'before_title'  => '<h3 class="mb-3">',
-            'after_title'   => '</h3>'
-        )
-    );
-    /*zona widget 2*/
-    /*zona widget 3*/
-    register_sidebar(
-        array(
-            'name'          => 'Footer columna 3',
-            'id'            => 'footer_3',
-            'before_widget' => '<div id="%1$s" class="pie-sitio-widget">',
-            'after_widget'  => '</div>',
-            'before_title'  => '<h3 class="mb-3">',
-            'after_title'   => '</h3>'
-        )
-    );
-    /*zona widget 3*/
-    /*zona widget 4*/
-    register_sidebar(
-        array(
-            'name'          => 'Footer columna 4',
-            'id'            => 'footer_4',
-            'before_widget' => '<div id="%1$s" class="pie-sitio-widget">',
-            'after_widget'  => '</div>',
-            'before_title'  => '<h3 class="mb-3">',
-            'after_title'   => '</h3>'
-        )
-    );
-    /*zona widget 4*/
+            'before_title'  => '<h2 class="pie-sitio-titulo">',
+            'after_title'   => '</h2>',
+        ));
+    }
 }
 add_action('widgets_init', 'zona_widget');

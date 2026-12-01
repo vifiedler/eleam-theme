@@ -1,21 +1,59 @@
-/* Footer ELEAM: cuatro columnas administradas desde Apariencia > Widgets. */
+/* Pie de página: diseño de Figma, con contenido editable en widgets clásicos. */
 .pie-sitio {
   padding-block: 28px;
   background: var(--eleam-crema);
+  color: var(--eleam-texto);
+  font-family: "Open Sans", "Helvetica Neue Local", Helvetica, Arial, sans-serif;
+}
+
+/* Figma 1440 px: margen exterior 24 px y cuatro columnas. */
+.pie-sitio > .contenedor-amplio {
+  width: 100%;
+  max-width: none;
+  padding-inline: 24px;
 }
 
 .pie-sitio-rejilla {
   display: grid;
-  grid-template-columns: 3fr 4fr 2fr 3fr;
+  grid-template-columns: minmax(0, 333fr) minmax(0, 453fr) minmax(0, 217fr) minmax(0, 335fr);
   align-items: start;
-  gap: 20px;
+  column-gap: 20px;
+  row-gap: 32px;
 }
 
 .pie-sitio-rejilla > * {
   min-width: 0;
 }
 
-/* Columna 1: imagen del widget. */
+.pie-sitio-widget,
+.pie-sitio-widget .textwidget {
+  min-width: 0;
+}
+
+/* Encabezados de las zonas de widgets: Open Sans 20/28. */
+.pie-sitio .pie-sitio-titulo,
+.pie-sitio .pie-sitio-contacto .textwidget h3 {
+  margin: 0 0 8px;
+  color: var(--eleam-azul);
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: .01em;
+}
+
+.pie-sitio-widget p,
+.pie-sitio-widget ul,
+.pie-sitio-widget figure {
+  margin: 0;
+}
+
+.pie-sitio-widget ul {
+  list-style: none;
+  padding: 0;
+}
+
+/* Columna 1: logotipo configurable desde el widget Imagen. */
 .pie-sitio-marca img {
   display: block;
   width: 333px;
@@ -23,86 +61,71 @@
   height: auto;
 }
 
-/* Encabezados: títulos editables de los widgets. */
-.pie-sitio h2,
-.pie-sitio h3 {
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 16px;
-  color: var(--eleam-azul);
-}
-
-/* Contenido común de los widgets visuales de WordPress. */
-.pie-sitio-widget {
-  min-width: 0;
-}
-
-.pie-sitio-widget .textwidget {
-  font-size: .875rem;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-}
-
-.pie-sitio-widget .textwidget p {
-  margin: 0;
+/* Columna 2: ubicación y teléfono. */
+.pie-sitio-contacto .textwidget {
   color: var(--eleam-texto);
+  font-size: 14px;
+  line-height: 20px;
+  overflow-wrap: break-word;
 }
 
-.pie-sitio ul,
-.pie-sitio-widget ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.pie-sitio li + li,
-.pie-sitio-widget li + li {
+.pie-sitio-contacto .textwidget p + p {
   margin-top: 8px;
 }
 
-/* Columna 2: contacto ingresado en un widget Texto. */
-.pila-contenido .textwidget p + p {
-  margin-top: 8px;
-}
-
-.pila-contenido .textwidget h3:not(:first-child) {
+.pie-sitio .pie-sitio-contacto .textwidget h3 {
   margin-top: 24px;
 }
 
-.pila-contenido .textwidget a {
-  color: var(--eleam-texto);
+.pie-sitio-contacto .textwidget h3 + p {
+  margin-top: 0;
+}
+
+.pie-sitio-contacto .textwidget a {
+  color: inherit;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
-.pila-contenido .textwidget a:hover,
-.pila-contenido .textwidget a:focus-visible {
+.pie-sitio-contacto .textwidget a:hover,
+.pie-sitio-contacto .textwidget a:focus-visible {
   color: var(--eleam-azul);
 }
 
-/* Columna 3: widget Menú de navegación. */
-.pie-sitio-navegacion a {
+/* Columna 3: menú nativo de WordPress. */
+.pie-sitio-navegacion .pie-sitio-titulo {
+  margin-bottom: 20px;
+}
+
+.pie-sitio-navegacion .menu,
+.pie-sitio-navegacion .sub-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pie-sitio-navegacion li + li {
+  margin-top: 8px;
+}
+
+.pie-sitio-navegacion a,
+.pie-sitio-navegacion a:link,
+.pie-sitio-navegacion a:visited {
   display: inline-block;
   padding-block: 4px;
   color: var(--eleam-texto);
-  font-size: .875rem;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
   text-decoration: none;
-  transition:
-    font-weight var(--eleam-duracion-interaccion) var(--eleam-curva-transicion),
-    color var(--eleam-duracion-interaccion) var(--eleam-curva-transicion);
-}
-
-.pie-sitio-navegacion a:link,
-.pie-sitio-navegacion a:visited,
-.pie-sitio-navegacion a:active {
-  color: var(--eleam-texto);
-  text-decoration: none;
+  transition: color var(--eleam-duracion-interaccion) var(--eleam-curva-transicion);
 }
 
 .pie-sitio-navegacion a:hover,
 .pie-sitio-navegacion a:focus-visible {
   color: var(--eleam-azul);
-  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .pie-sitio-navegacion a[aria-current="page"],
@@ -111,48 +134,73 @@
   font-weight: 600;
 }
 
-/* Columna 4: un único widget Texto, editable en la pestaña Visual.
-   Cada par título/valor se escribe en un párrafo usando Mayús+Enter.
-   El título se marca en negrita desde la barra del editor. */
-.pie-sitio-legal .textwidget p {
-  margin: 0 0 16px;
-  color: var(--eleam-secundario);
-  line-height: 1.8;
+/* Columna 4: texto visual, sin HTML personalizado para el cliente. */
+.pie-sitio-legal {
+  display: block; /* Prevalece sobre el grid heredado de componentes.css. */
 }
 
-.pie-sitio-legal .textwidget p > strong:first-child,
-.pie-sitio-legal .textwidget p > b:first-child {
+.pie-sitio-legal .pie-sitio-titulo {
+  margin-bottom: 16px;
+}
+
+.pie-sitio-legal .textwidget {
+  color: var(--eleam-secundario);
+  font-size: 16px;
+  line-height: 24px;
+  overflow-wrap: break-word;
+}
+
+.pie-sitio-legal .textwidget p {
+  margin: 0 0 8px;
+  color: var(--eleam-secundario);
+}
+
+/* Los rótulos se destacan con Negrita desde el editor Visual. */
+.pie-sitio-legal .textwidget p > :is(strong, b, u):first-child {
+  display: block;
+  margin-bottom: 8px;
   color: var(--eleam-texto);
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
+}
+
+/* Oculta el salto insertado con Mayús+Enter tras un rótulo que ya es bloque. */
+.pie-sitio-legal .textwidget p > :is(strong, b, u):first-child + br {
+  display: none;
 }
 
 .pie-sitio-legal .textwidget p:last-child {
   margin-bottom: 0;
 }
 
-.pie-sitio-legal .textwidget a {
-  color: var(--eleam-texto);
-  text-decoration: none;
-}
-
-/* Flecha decorativa del enlace final, sin HTML en el widget. */
-.pie-sitio-legal .textwidget p:last-child a {
+/* El enlace de documentación se gestiona desde el mismo widget Texto. */
+.pie-sitio-legal .textwidget p:last-child > a,
+.pie-sitio-legal .textwidget p:last-child > strong > a {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  color: var(--eleam-texto);
+  font-size: 16px;
   font-weight: 600;
+  line-height: 24px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.pie-sitio-legal .textwidget p:last-child a::after {
+.pie-sitio-legal .textwidget p:last-child > a::after,
+.pie-sitio-legal .textwidget p:last-child > strong > a::after {
   content: "\2192";
+  text-decoration: none;
+  display: inline-block;
   transition: transform var(--eleam-duracion-interaccion) var(--eleam-curva-transicion);
 }
 
-.pie-sitio-legal .textwidget a:hover,
-.pie-sitio-legal .textwidget a:focus-visible {
+.pie-sitio-legal .textwidget p:last-child a:hover,
+.pie-sitio-legal .textwidget p:last-child a:focus-visible {
   color: var(--eleam-azul);
 }
 
@@ -161,18 +209,22 @@
   transform: translateX(3px);
 }
 
-/* Créditos de Adaby: permanecen definidos en footer.php. */
+/* Créditos de Adaby, definidos en footer.php. */
 .pie-sitio-creditos {
-  margin-top: 40px;
+  margin-top: 32px;
   text-align: center;
-  font-size: .875rem;
   color: var(--eleam-secundario);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: .01em;
 }
 
 .pie-sitio-creditos p {
   margin: 0;
 }
 
+/* Dos columnas para tablet, una para móvil. */
 @media (max-width: 1199.98px) {
   .pie-sitio-rejilla {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -180,8 +232,13 @@
   }
 }
 
-@media (max-width: 575.98px) {
+@media (max-width: 767.98px) {
+  .pie-sitio > .contenedor-amplio {
+    padding-inline: 20px;
+  }
+
   .pie-sitio-rejilla {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
   }
 }
