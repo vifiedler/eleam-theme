@@ -27,7 +27,7 @@ defined('ABSPATH') || exit;
             </div>
 
             <?php if (is_active_sidebar('footer_3')) : ?>
-                <nav class="pie-sitio-navegacion mt-5" aria-label="<?php esc_attr_e('Navegación del pie de página', 'eleam-theme'); ?>">
+                <nav class="pie-sitio-navegacion" aria-label="<?php esc_attr_e('Navegación del pie de página', 'eleam-theme'); ?>">
                     <?php dynamic_sidebar('footer_3'); ?>
                 </nav>
             <?php else : ?>
