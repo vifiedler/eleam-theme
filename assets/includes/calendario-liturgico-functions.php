@@ -1,4 +1,3 @@
-
 <?php
 /**
  * Calendario litúrgico de Chile para la línea de tiempo de Capellanía.
