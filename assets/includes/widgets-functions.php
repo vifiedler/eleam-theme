@@ -49,17 +49,5 @@ function zona_widget(){
         )
     );
     /*zona widget 4*/
-    /*zona widget 5*/
-    register_sidebar(
-        array(
-            'name'          => 'Footer columna 5',
-            'id'            => 'footer_5',
-            'before_widget' => '<div id="%1$s" class="pie-sitio-widget">',
-            'after_widget'  => '</div>',
-            'before_title'  => '<h3 class="mb-3">',
-            'after_title'   => '</h3>'
-        )
-    );
-    /*zona widget 5*/
 }
 add_action('widgets_init', 'zona_widget');

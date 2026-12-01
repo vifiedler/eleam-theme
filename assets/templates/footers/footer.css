@@ -1,3 +1,4 @@
+/* Footer ELEAM: cuatro columnas administradas desde Apariencia > Widgets. */
 .pie-sitio {
   padding-block: 28px;
   background: var(--eleam-crema);
@@ -6,20 +7,23 @@
 .pie-sitio-rejilla {
   display: grid;
   grid-template-columns: 3fr 4fr 2fr 3fr;
+  align-items: start;
   gap: 20px;
 }
 
-.pie-sitio-logo {
-  width: 333px;
-  height: auto;
+.pie-sitio-rejilla > * {
+  min-width: 0;
 }
 
+/* Columna 1: imagen del widget. */
 .pie-sitio-marca img {
+  display: block;
   width: 333px;
   max-width: 100%;
   height: auto;
 }
 
+/* Encabezados: títulos editables de los widgets. */
 .pie-sitio h2,
 .pie-sitio h3 {
   font-size: 1.25rem;
@@ -28,10 +32,19 @@
   color: var(--eleam-azul);
 }
 
-.pie-sitio address {
-  font-style: normal;
-  margin-bottom: 24px;
+/* Contenido común de los widgets visuales de WordPress. */
+.pie-sitio-widget {
+  min-width: 0;
+}
+
+.pie-sitio-widget .textwidget {
   font-size: .875rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.pie-sitio-widget .textwidget p {
+  margin: 0;
   color: var(--eleam-texto);
 }
 
@@ -47,12 +60,33 @@
   margin-top: 8px;
 }
 
+/* Columna 2: contacto ingresado en un widget Texto. */
+.pila-contenido .textwidget p + p {
+  margin-top: 8px;
+}
+
+.pila-contenido .textwidget h3:not(:first-child) {
+  margin-top: 24px;
+}
+
+.pila-contenido .textwidget a {
+  color: var(--eleam-texto);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.pila-contenido .textwidget a:hover,
+.pila-contenido .textwidget a:focus-visible {
+  color: var(--eleam-azul);
+}
+
+/* Columna 3: widget Menú de navegación. */
 .pie-sitio-navegacion a {
-  font-size: .875rem;
-  text-decoration: none;
   display: inline-block;
   padding-block: 4px;
   color: var(--eleam-texto);
+  font-size: .875rem;
+  text-decoration: none;
   transition:
     font-weight var(--eleam-duracion-interaccion) var(--eleam-curva-transicion),
     color var(--eleam-duracion-interaccion) var(--eleam-curva-transicion);
@@ -71,48 +105,63 @@
   font-weight: 600;
 }
 
-.pie-sitio-navegacion a[aria-current="page"] {
+.pie-sitio-navegacion a[aria-current="page"],
+.pie-sitio-navegacion .current-menu-item > a {
   color: var(--eleam-terracota);
   font-weight: 600;
 }
 
-.pila-contenido {
-  display: grid;
-  gap: 8px;
-  font-size: .875rem;
-}
-
-.pila-contenido p,
-.pie-sitio-widget p {
-  margin: 0;
-  color: var(--eleam-texto);
-}
-
-.pie-sitio-legal {
-  display: grid;
-  gap: 16px;
-  font-size: .875rem;
-}
-
-.pie-sitio-legal p {
-  margin: 0;
-  color: var(--eleam-texto);
-}
-
-.pie-sitio-legal p > span {
-  display: block;
+/* Columna 4: un único widget Texto, editable en la pestaña Visual.
+   Cada par título/valor se escribe en un párrafo usando Mayús+Enter.
+   El título se marca en negrita desde la barra del editor. */
+.pie-sitio-legal .textwidget p {
+  margin: 0 0 16px;
   color: var(--eleam-secundario);
-  margin-top: 8px;
+  line-height: 1.8;
 }
 
-.pie-sitio-legal a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.pie-sitio-legal .textwidget p > strong:first-child,
+.pie-sitio-legal .textwidget p > b:first-child {
+  color: var(--eleam-texto);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.pie-sitio-legal .textwidget p:last-child {
+  margin-bottom: 0;
+}
+
+.pie-sitio-legal .textwidget a {
   color: var(--eleam-texto);
   text-decoration: none;
 }
 
+/* Flecha decorativa del enlace final, sin HTML en el widget. */
+.pie-sitio-legal .textwidget p:last-child a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.pie-sitio-legal .textwidget p:last-child a::after {
+  content: "\2192";
+  transition: transform var(--eleam-duracion-interaccion) var(--eleam-curva-transicion);
+}
+
+.pie-sitio-legal .textwidget a:hover,
+.pie-sitio-legal .textwidget a:focus-visible {
+  color: var(--eleam-azul);
+}
+
+.pie-sitio-legal .textwidget p:last-child a:hover::after,
+.pie-sitio-legal .textwidget p:last-child a:focus-visible::after {
+  transform: translateX(3px);
+}
+
+/* Créditos de Adaby: permanecen definidos en footer.php. */
 .pie-sitio-creditos {
   margin-top: 40px;
   text-align: center;
