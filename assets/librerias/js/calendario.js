@@ -3,7 +3,7 @@
   'use strict';
 
   $(function () {
-    const VELOCIDAD_AUTOPLAY = 15000;
+    const VELOCIDAD_AUTOPLAY = 7000;
     const VELOCIDAD_MANUAL = 1800;
     const HITOS_POR_FLECHA = 1;
 
