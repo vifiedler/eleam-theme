@@ -289,6 +289,9 @@ $fragmento_calendario = $bloque_encontrado
     wp_send_json(array(
         'estado_http' => $estado_http,
 
+'bloque_2027_encontrado' => $bloque_encontrado,
+'fragmento_calendario' => $fragmento_calendario,
+
         'tipo_contenido' => wp_remote_retrieve_header(
             $respuesta,
             'content-type'
