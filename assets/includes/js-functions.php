@@ -15,6 +15,7 @@ function js_function()
         wp_register_script('galeria-js', get_template_directory_uri() . '/assets/librerias/js/galeria.js', array('jquery', 'slick-js'), null, true);
         wp_register_script('inicio-js', get_template_directory_uri() . '/assets/librerias/js/inicio.js', array('jquery', 'slick-js'), null, true);
         wp_register_script('actividades-js', get_template_directory_uri() . '/assets/librerias/js/actividades.js', array(), null, true);
+        wp_register_script('alianzas-js', get_template_directory_uri() . '/assets/librerias/js/alianzas.js', array(), null, true);
   
   
 
@@ -25,6 +26,7 @@ function js_function()
         wp_enqueue_script('galeria-js');
         wp_enqueue_script('inicio-js');
         wp_enqueue_script('actividades-js');
+        wp_enqueue_script('alianzas.js');
     }
 }
 add_action("wp_enqueue_scripts", "js_function", 999);
