@@ -12,6 +12,7 @@ function css_functions()
     wp_register_style('catalogo-css', get_template_directory_uri() . '/assets/librerias/css/catalogo.css', array(), null, 'all');
     wp_register_style('componentes-css', get_template_directory_uri() . '/assets/librerias/css/componentes.css', array('general'), null, 'all');
     wp_register_style('donaciones-css', get_template_directory_uri() . '/assets/librerias/css/donaciones.css', array(), null, 'all');
+    wp_register_style('alianzas-css', get_template_directory_uri() . '/assets/librerias/css/alianzas-css', array(), null, 'all');
 
 
     wp_enqueue_style('bootstrap');
@@ -24,6 +25,7 @@ function css_functions()
     wp_enqueue_style('catalogo-css');
     wp_enqueue_style('componentes-css');
     wp_enqueue_style('donaciones-css');
+    wp_enqueue_style('alianzas-css');
 
     // Contacto reutiliza el loop y los estilos exactos del Inicio.
     // No se carga contacto.css: sus reglas anteriores alteraban la maqueta.
