@@ -11,7 +11,7 @@ function js_function() {
     }
 
     $directorio_tema = get_template_directory();
-    $url_tema       = get_template_directory_uri();
+    $url_tema        = get_template_directory_uri();
 
     /**
      * Bootstrap 5.3.8
@@ -92,22 +92,6 @@ function js_function() {
         true
     );
 
-    wp_register_script(
-        'actividades-js',
-        $url_tema . '/assets/librerias/js/actividades.js',
-        array('bootstrap-js'),
-        null,
-        true
-    );
-
-    wp_register_script(
-        'alianzas-js',
-        $url_tema . '/assets/librerias/js/alianzas.js',
-        array(),
-        null,
-        true
-    );
-
     /**
      * API REST de actividades.
      */
@@ -121,7 +105,33 @@ function js_function() {
         true
     );
 
-    // Obtener los identificadores de las categorías.
+    /**
+     * Interacciones de actividades.
+     *
+     * WordPress garantiza que Bootstrap y la API REST
+     * se carguen antes de ejecutar este archivo.
+     */
+    $archivo_actividades = $directorio_tema . '/assets/librerias/js/actividades.js';
+
+    wp_register_script(
+        'actividades-js',
+        $url_tema . '/assets/librerias/js/actividades.js',
+        array('bootstrap-js', 'actividades-rest-js'),
+        file_exists($archivo_actividades) ? filemtime($archivo_actividades) : '1.0.0',
+        true
+    );
+
+    wp_register_script(
+        'alianzas-js',
+        $url_tema . '/assets/librerias/js/alianzas.js',
+        array(),
+        null,
+        true
+    );
+
+    /**
+     * Configuración de la API REST.
+     */
     $categorias = array();
 
     foreach (array('actividades', 'talleres') as $slug) {
@@ -137,14 +147,15 @@ function js_function() {
         'actividades-rest-js',
         'eleamActividadesConfig',
         array(
-            'endpoint'   => rest_url('wp/v2/posts'),
-            'categorias' => $categorias,
-            'porPagina'  => 9
+            'endpoint'        => rest_url('wp/v2/posts'),
+            'endpointDetalle' => rest_url('eleam/v1/taller'),
+            'categorias'      => $categorias,
+            'porPagina'       => 9
         )
     );
 
     /**
-     * Carga de scripts.
+     * Carga general de scripts.
      */
     wp_enqueue_script('bootstrap-js');
 
@@ -153,12 +164,15 @@ function js_function() {
     wp_enqueue_script('donaciones-js');
     wp_enqueue_script('galeria-js');
     wp_enqueue_script('inicio-js');
-    wp_enqueue_script('actividades-js');
     wp_enqueue_script('alianzas-js');
 
-    // API REST y comportamiento de actividades.
-    if (is_page('actividades')) {
+    /**
+     * Scripts exclusivos de la página Actividades.
+     */
+    if (is_page(22) || is_page('actividades')) {
+
         wp_enqueue_script('actividades-rest-js');
+        wp_enqueue_script('actividades-js');
     }
 }
 
