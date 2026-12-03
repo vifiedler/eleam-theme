@@ -28,4 +28,21 @@
 
     actualizar();
   });
+    /**
+   * Apertura de la modal de detalle de talleres.
+   */
+  document.querySelectorAll('.taller-ver-mas').forEach(function (boton) {
+    boton.addEventListener('click', function () {
+      var modalElemento = document.getElementById('modal-detalle-taller');
+
+      if (!modalElemento || typeof bootstrap === 'undefined') {
+        console.error('No se encontró la modal o Bootstrap no está disponible.');
+        return;
+      }
+
+      var modal = bootstrap.Modal.getOrCreateInstance(modalElemento);
+
+      modal.show();
+    });
+  });
 }());
