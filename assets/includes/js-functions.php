@@ -1,32 +1,165 @@
 <?php
-function js_function()
-{
-    if (!(is_admin())) {
-        $bootstrap_local = '/assets/includes/vendors/bootstrap/bootstrap.bundle.min.js';
-        $bootstrap_url = file_exists(get_template_directory() . $bootstrap_local)
-            ? get_template_directory_uri() . $bootstrap_local
-            : 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js';
-        wp_register_script('bootstrap-js', $bootstrap_url, array(), '5.3.8', true);
-        wp_register_script('slick-js', 'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js', array('jquery'), '1.8.1', true);
-        wp_register_script('gsap-js', get_template_directory_uri() . '/assets/includes/vendors/gsap/gsap.min.js', array(), null, true);
-        wp_register_script('calendario-js', get_template_directory_uri() . '/assets/librerias/js/calendario.js', array(), null, true);
-        wp_register_script('capellania-js', get_template_directory_uri() . '/assets/librerias/js/capellania.js', array('bootstrap-js'), null, true);
-        wp_register_script('donaciones-js', get_template_directory_uri() . '/assets/librerias/js/donaciones.js', array(), null, true);
-        wp_register_script('galeria-js', get_template_directory_uri() . '/assets/librerias/js/galeria.js', array('jquery', 'slick-js'), null, true);
-        wp_register_script('inicio-js', get_template_directory_uri() . '/assets/librerias/js/inicio.js', array('jquery', 'slick-js'), null, true);
-        wp_register_script('actividades-js', get_template_directory_uri() . '/assets/librerias/js/actividades.js', array(), null, true);
-        wp_register_script('alianzas-js', get_template_directory_uri() . '/assets/librerias/js/alianzas.js', array(), null, true);
-  
-  
 
-        wp_enqueue_script('bootstrap-js');
-        wp_enqueue_script('calendario-js');
-        wp_enqueue_script('capellania-js');
-        wp_enqueue_script('donaciones-js');
-        wp_enqueue_script('galeria-js');
-        wp_enqueue_script('inicio-js');
-        wp_enqueue_script('actividades-js');
-        wp_enqueue_script('alianzas.js');
+/**
+ * Registro y carga de JavaScript del tema ELEAM.
+ */
+function js_function() {
+
+    // No cargar scripts del tema en el administrador.
+    if (is_admin()) {
+        return;
+    }
+
+    $directorio_tema = get_template_directory();
+    $url_tema       = get_template_directory_uri();
+
+    /**
+     * Bootstrap 5.3.8
+     */
+    $bootstrap_local = '/assets/includes/vendors/bootstrap/bootstrap.bundle.min.js';
+
+    $bootstrap_url = file_exists($directorio_tema . $bootstrap_local)
+        ? $url_tema . $bootstrap_local
+        : 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js';
+
+    wp_register_script(
+        'bootstrap-js',
+        $bootstrap_url,
+        array(),
+        '5.3.8',
+        true
+    );
+
+    /**
+     * Librerías externas.
+     */
+    wp_register_script(
+        'slick-js',
+        'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js',
+        array('jquery'),
+        '1.8.1',
+        true
+    );
+
+    wp_register_script(
+        'gsap-js',
+        $url_tema . '/assets/includes/vendors/gsap/gsap.min.js',
+        array(),
+        null,
+        true
+    );
+
+    /**
+     * Scripts propios del tema.
+     */
+    wp_register_script(
+        'calendario-js',
+        $url_tema . '/assets/librerias/js/calendario.js',
+        array('jquery', 'slick-js'),
+        null,
+        true
+    );
+
+    wp_register_script(
+        'capellania-js',
+        $url_tema . '/assets/librerias/js/capellania.js',
+        array('bootstrap-js'),
+        null,
+        true
+    );
+
+    wp_register_script(
+        'donaciones-js',
+        $url_tema . '/assets/librerias/js/donaciones.js',
+        array(),
+        null,
+        true
+    );
+
+    wp_register_script(
+        'galeria-js',
+        $url_tema . '/assets/librerias/js/galeria.js',
+        array('jquery', 'slick-js'),
+        null,
+        true
+    );
+
+    wp_register_script(
+        'inicio-js',
+        $url_tema . '/assets/librerias/js/inicio.js',
+        array('jquery', 'slick-js'),
+        null,
+        true
+    );
+
+    wp_register_script(
+        'actividades-js',
+        $url_tema . '/assets/librerias/js/actividades.js',
+        array('bootstrap-js'),
+        null,
+        true
+    );
+
+    wp_register_script(
+        'alianzas-js',
+        $url_tema . '/assets/librerias/js/alianzas.js',
+        array(),
+        null,
+        true
+    );
+
+    /**
+     * API REST de actividades.
+     */
+    $archivo_rest = $directorio_tema . '/assets/librerias/js/actividades-rest.js';
+
+    wp_register_script(
+        'actividades-rest-js',
+        $url_tema . '/assets/librerias/js/actividades-rest.js',
+        array(),
+        file_exists($archivo_rest) ? filemtime($archivo_rest) : '1.0.0',
+        true
+    );
+
+    // Obtener los identificadores de las categorías.
+    $categorias = array();
+
+    foreach (array('actividades', 'talleres') as $slug) {
+
+        $categoria = get_category_by_slug($slug);
+
+        if ($categoria) {
+            $categorias[] = (int) $categoria->term_id;
+        }
+    }
+
+    wp_localize_script(
+        'actividades-rest-js',
+        'eleamActividadesConfig',
+        array(
+            'endpoint'   => rest_url('wp/v2/posts'),
+            'categorias' => $categorias,
+            'porPagina'  => 9
+        )
+    );
+
+    /**
+     * Carga de scripts.
+     */
+    wp_enqueue_script('bootstrap-js');
+
+    wp_enqueue_script('calendario-js');
+    wp_enqueue_script('capellania-js');
+    wp_enqueue_script('donaciones-js');
+    wp_enqueue_script('galeria-js');
+    wp_enqueue_script('inicio-js');
+    wp_enqueue_script('actividades-js');
+    wp_enqueue_script('alianzas-js');
+
+    // API REST y comportamiento de actividades.
+    if (is_page('actividades')) {
+        wp_enqueue_script('actividades-rest-js');
     }
 }
-add_action("wp_enqueue_scripts", "js_function", 999);
+
+add_action('wp_enqueue_scripts', 'js_function', 999);
