@@ -1,4 +1,3 @@
-
 <?php
 /**
  * eleam-theme functions and definitions
