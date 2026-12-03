@@ -111,3 +111,31 @@
     };
 
 })();
+/**
+ * Obtiene el HTML completo del detalle de un taller.
+ */
+function obtenerDetalleHTML(id) {
+    const identificador = Number(id);
+
+    if (!Number.isInteger(identificador) || identificador <= 0) {
+        return Promise.reject(
+            new Error('El identificador del taller no es válido.')
+        );
+    }
+
+    if (!config.endpointDetalle) {
+        return Promise.reject(
+            new Error('El endpoint de detalle no está configurado.')
+        );
+    }
+
+    return solicitar(
+        `${config.endpointDetalle}/${identificador}`
+    );
+}
+window.EleamActividadesAPI = {
+    obtenerActividades,
+    obtenerDetalle,
+    obtenerDetalleHTML,
+    obtenerImagen
+};

@@ -185,3 +185,86 @@ $columnas = array(
 	'footer-4'        => 'Footer · Columna 4 (marco legal)',
 	'footer-creditos' => 'Footer · Créditos',
 );
+/**
+ * API REST: devuelve el HTML del detalle de un taller.
+ */
+function eleam_registrar_endpoint_detalle_taller() {
+
+    register_rest_route(
+        'eleam/v1',
+        '/taller/(?P<id>\d+)',
+        array(
+            'methods'             => WP_REST_Server::READABLE,
+            'callback'            => 'eleam_obtener_detalle_taller',
+            'permission_callback' => '__return_true',
+            'args'                => array(
+                'id' => array(
+                    'validate_callback' => function ( $param ) {
+                        return is_numeric( $param ) && (int) $param > 0;
+                    },
+                ),
+            ),
+        )
+    );
+}
+add_action( 'rest_api_init', 'eleam_registrar_endpoint_detalle_taller' );
+
+
+/**
+ * Renderiza el fragmento HTML de un taller publicado.
+ */
+function eleam_obtener_detalle_taller( WP_REST_Request $request ) {
+
+    $id   = absint( $request['id'] );
+    $post = get_post( $id );
+
+    if ( ! $post || 'post' !== $post->post_type || 'publish' !== $post->post_status ) {
+        return new WP_Error(
+            'taller_no_encontrado',
+            'No se encontró el taller solicitado.',
+            array( 'status' => 404 )
+        );
+    }
+
+    if ( ! has_category( 'talleres', $id ) ) {
+        return new WP_Error(
+            'contenido_no_es_taller',
+            'La publicación solicitada no pertenece a la categoría de talleres.',
+            array( 'status' => 404 )
+        );
+    }
+
+    $post_anterior = $GLOBALS['post'] ?? null;
+
+    $GLOBALS['post'] = $post;
+    setup_postdata( $post );
+
+    ob_start();
+
+    get_template_part( 'template-parts/content', 'taller-detalle' );
+
+    $html = ob_get_clean();
+
+    wp_reset_postdata();
+
+    if ( $post_anterior instanceof WP_Post ) {
+        $GLOBALS['post'] = $post_anterior;
+        setup_postdata( $post_anterior );
+    }
+
+    return rest_ensure_response(
+        array(
+            'html' => $html,
+        )
+    );
+}
+wp_localize_script(
+    'actividades-rest-js',
+    'eleamActividadesConfig',
+    array(
+        'endpoint'        => rest_url( 'wp/v2/posts' ),
+        'endpointDetalle' => rest_url( 'eleam/v1/taller' ),
+        'categorias'      => $categorias,
+        'porPagina'       => 9,
+    )
+);

@@ -77,42 +77,5 @@ $hero_imagen        = $id_actividades ? get_field( 'imagen_pagina', $id_activida
 </section>
 
 <?php if ( $total ) : ?>
-<section class="seccion-detalle-galeria" aria-labelledby="titulo-detalle-galeria">
-	<h2 id="titulo-detalle-galeria" class="visually-hidden"><?php echo esc_html( $titulo_galeria ); ?></h2>
-	<div class="container">
-		<div id="carrusel-detalle" class="carrusel-galeria" role="region" aria-roledescription="carrusel" aria-label="<?php echo esc_attr( $titulo_galeria ); ?>">
-			<div class="galeria-carrusel">
-				<?php foreach ( $diapositivas as $i => $piezas ) : ?>
-				<div class="galeria-carrusel-diapositiva" role="group" aria-roledescription="diapositiva" aria-label="<?php echo esc_attr( ( $i + 1 ) . ' de ' . $total ); ?>">
-					<div class="galeria-mosaico">
-						<?php
-						foreach ( $piezas as $j => $pieza ) :
-							$foto   = $pieza['foto_detalle_taller'];
-							$rotulo = $pieza['rotulo_foto_detalle_taller'] ?: $foto['title'];
-							// Se muestra solo el rótulo (sin descripción ni capa azul).
-							$alt_foto = $foto['alt'] ?: $rotulo;
-							?>
-						<figure class="galeria-mosaico-pieza" data-rotulo="<?php echo esc_attr( $rotulo ); ?>">
-							<img class="img-fluid" src="<?php echo esc_url( $foto['url'] ); ?>" alt="<?php echo esc_attr( $alt_foto ); ?>" loading="lazy" decoding="async">
-						</figure>
-						<?php endforeach; ?>
-					</div>
-				</div>
-				<?php endforeach; ?>
-			</div>
-			<div class="carrusel-controles">
-				<button class="carrusel-flecha carrusel-flecha-anterior" type="button" aria-label="Mosaico anterior"><span class="bi bi-arrow-left" aria-hidden="true"></span></button>
-				<div class="carrusel-posicion" aria-live="polite">
-					<div class="carrusel-puntos" aria-hidden="true">
-						<?php for ( $i = 0; $i < $total; $i++ ) : ?>
-							<span<?php echo 0 === $i ? ' class="esta-activo"' : ''; ?>></span>
-						<?php endfor; ?>
-					</div>
-					<span class="carrusel-contador"><?php echo esc_html( '1 de ' . $total ); ?></span>
-				</div>
-				<button class="carrusel-flecha carrusel-flecha-siguiente" type="button" aria-label="Mosaico siguiente"><span class="bi bi-arrow-right" aria-hidden="true"></span></button>
-			</div>
-		</div>
-	</div>
-</section>
+<?php get_template_part( 'template-parts/content', 'taller-detalle' ); ?>
 <?php endif; ?>
