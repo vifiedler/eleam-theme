@@ -183,26 +183,38 @@ while ( have_posts() ) :
                 <?php endwhile; ?>
             </div>
         </section>
-        <div class="modal fade" id="modal-detalle-taller" tabindex="-1" aria-labelledby="modal-detalle-taller-titulo"
-            aria-hidden="true">
-            <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h2 class="modal-title fs-5" id="modal-detalle-taller-titulo">
-                            Detalle del taller
-                        </h2>
+        <div
+    class="modal fade"
+    id="modal-detalle-taller"
+    tabindex="-1"
+    aria-labelledby="modal-detalle-taller-titulo"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
 
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-                    </div>
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="modal-detalle-taller-titulo">
+                    Detalle del taller
+                </h2>
 
-                    <div class="modal-body" id="modal-detalle-taller-contenido">
-                        <div class="text-center py-5" role="status">
-                            Cargando contenido...
-                        </div>
-                    </div>
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Cerrar"
+                ></button>
+            </div>
+
+            <div class="modal-body" id="modal-detalle-taller-contenido">
+                <div class="text-center py-5">
+                    Selecciona un taller para consultar su información.
                 </div>
             </div>
+
         </div>
+    </div>
+</div>
         <?php
 		endif;
 		wp_reset_postdata();
