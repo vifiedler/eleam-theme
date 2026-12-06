@@ -13,7 +13,7 @@ $texto_descargar = eleam_transparencia_texto('texto_descargar_pdf', false, 'Desc
         <nav class="transparencia-navegacion" aria-label="<?php echo esc_attr($etiqueta_nav); ?>">
             <a class="btn boton boton-secundario" href="#documentos">Documentación</a>
             <a class="btn boton boton-secundario" href="#aportes">Uso de aportes</a>
-            <a class="btn boton boton-secundario" href="#transferencias">Transferencias</a>
+            <!-- <a class="btn boton boton-secundario" href="#transferencias">Transferencias</a> -->
             <a class="btn boton boton-secundario" href="#directorio">Directorio</a>
             <a class="btn boton boton-secundario" href="#profesionales">Equipo profesional</a>
         </nav>
