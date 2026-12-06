@@ -115,14 +115,6 @@ function eleam_theme_scripts() {
 
 	wp_style_add_data( 'eleam-theme-style', 'rtl', 'replace' );
 
-	wp_enqueue_script(
-		'eleam-theme-navigation',
-		get_template_directory_uri() . '/js/navigation.js',
-		array(),
-		_S_VERSION,
-		true
-	);
-
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
 	}
@@ -155,109 +147,6 @@ $columnas = array(
 	'footer-4'        => 'Footer · Columna 4 (marco legal)',
 	'footer-creditos' => 'Footer · Créditos',
 );
-
-/**
- * Carga de scripts para la página Actividades.
- *
- * La configuración REST se localiza aquí, dentro del ámbito
- * donde se construye el arreglo de categorías.
- */
-function eleam_cargar_scripts_actividades() {
-
-	if ( ! is_page( 22 ) && ! is_page( 'actividades' ) ) {
-		return;
-	}
-
-	$directorio_tema = get_template_directory();
-	$url_tema        = get_template_directory_uri();
-
-	/*
-	 * Bootstrap.
-	 * Si ya está registrado por assets.php, se reutiliza.
-	 */
-	if ( ! wp_script_is( 'bootstrap-js', 'registered' ) ) {
-
-		$bootstrap_local = '/assets/includes/vendors/bootstrap/bootstrap.bundle.min.js';
-		$bootstrap_path  = $directorio_tema . $bootstrap_local;
-
-		$bootstrap_url = file_exists( $bootstrap_path )
-			? $url_tema . $bootstrap_local
-			: 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js';
-
-		wp_register_script(
-			'bootstrap-js',
-			$bootstrap_url,
-			array(),
-			'5.3.8',
-			true
-		);
-	}
-
-	/*
-	 * API REST de actividades.
-	 */
-	$archivo_rest = $directorio_tema . '/assets/librerias/js/actividades-rest.js';
-
-	if ( ! wp_script_is( 'actividades-rest-js', 'registered' ) ) {
-
-		wp_register_script(
-			'actividades-rest-js',
-			$url_tema . '/assets/librerias/js/actividades-rest.js',
-			array(),
-			file_exists( $archivo_rest ) ? filemtime( $archivo_rest ) : _S_VERSION,
-			true
-		);
-	}
-
-	/*
-	 * JavaScript de la interfaz de actividades.
-	 */
-	$archivo_actividades = $directorio_tema . '/assets/librerias/js/actividades.js';
-
-	if ( ! wp_script_is( 'actividades-js', 'registered' ) ) {
-
-		wp_register_script(
-			'actividades-js',
-			$url_tema . '/assets/librerias/js/actividades.js',
-			array( 'bootstrap-js', 'actividades-rest-js' ),
-			file_exists( $archivo_actividades ) ? filemtime( $archivo_actividades ) : _S_VERSION,
-			true
-		);
-	}
-
-	/*
-	 * Recuperar IDs de las categorías.
-	 */
-	$categorias = array();
-
-	foreach ( array( 'actividades', 'talleres' ) as $slug ) {
-
-		$categoria = get_category_by_slug( $slug );
-
-		if ( $categoria ) {
-			$categorias[] = (int) $categoria->term_id;
-		}
-	}
-
-	/*
-	 * Configuración disponible en JavaScript.
-	 */
-	wp_localize_script(
-		'actividades-rest-js',
-		'eleamActividadesConfig',
-		array(
-			'endpoint'        => rest_url( 'wp/v2/posts' ),
-			'endpointDetalle' => rest_url( 'eleam/v1/taller' ),
-			'categorias'      => $categorias,
-			'porPagina'       => 9,
-		)
-	);
-
-	wp_enqueue_script( 'bootstrap-js' );
-	wp_enqueue_script( 'actividades-rest-js' );
-	wp_enqueue_script( 'actividades-js' );
-}
-add_action( 'wp_enqueue_scripts', 'eleam_cargar_scripts_actividades', 100 );
 
 /**
  * Registra el endpoint REST del detalle de talleres.
