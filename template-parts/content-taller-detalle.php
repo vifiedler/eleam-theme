@@ -8,6 +8,8 @@
  * @package eleam-theme
  */
 
+$es_modal = ! empty( $args['modal'] );
+
 $titulo_detalle = function_exists( 'get_field' )
 	? get_field( 'titulo_seccion_detalle_taller' )
 	: '';
@@ -43,6 +45,7 @@ $fotos = array_values(
 	)
 );
 
+$fotos_modal  = array_slice( $fotos, 0, 4 );
 $diapositivas = array_chunk( $fotos, 4 );
 $total        = count( $diapositivas );
 ?>
@@ -79,7 +82,37 @@ $total        = count( $diapositivas );
 	</div>
 </section>
 
-<?php if ( $total > 0 ) : ?>
+<?php if ( $es_modal && ! empty( $fotos_modal ) ) : ?>
+
+<section class="seccion-detalle-galeria seccion-detalle-galeria-modal" aria-labelledby="titulo-detalle-galeria">
+	<h2 id="titulo-detalle-galeria" class="visually-hidden">
+		<?php echo esc_html( $titulo_galeria ); ?>
+	</h2>
+
+	<div class="container">
+		<div class="galeria-mosaico" aria-label="<?php echo esc_attr( $titulo_galeria ); ?>">
+			<?php foreach ( $fotos_modal as $pieza ) :
+				$foto   = $pieza['foto_detalle_taller'];
+				$rotulo = ! empty( $pieza['rotulo_foto_detalle_taller'] )
+					? $pieza['rotulo_foto_detalle_taller']
+					: ( $foto['title'] ?? '' );
+				$alt_foto = ! empty( $foto['alt'] ) ? $foto['alt'] : $rotulo;
+			?>
+				<figure class="galeria-mosaico-pieza" data-rotulo="<?php echo esc_attr( $rotulo ); ?>">
+					<img
+						class="img-fluid"
+						src="<?php echo esc_url( $foto['url'] ); ?>"
+						alt="<?php echo esc_attr( $alt_foto ); ?>"
+						loading="lazy"
+						decoding="async"
+					>
+				</figure>
+			<?php endforeach; ?>
+		</div>
+	</div>
+</section>
+
+<?php elseif ( ! $es_modal && $total > 0 ) : ?>
 
 <section class="seccion-detalle-galeria" aria-labelledby="titulo-detalle-galeria">
 
@@ -88,93 +121,52 @@ $total        = count( $diapositivas );
 	</h2>
 
 	<div class="container">
-
 		<div
 			class="carrusel-galeria"
 			role="region"
 			aria-roledescription="carrusel"
 			aria-label="<?php echo esc_attr( $titulo_galeria ); ?>"
 		>
-
 			<div class="galeria-carrusel">
-
 				<?php foreach ( $diapositivas as $i => $piezas ) : ?>
-
 					<div
 						class="galeria-carrusel-diapositiva"
 						role="group"
 						aria-roledescription="diapositiva"
 						aria-label="<?php echo esc_attr( ( $i + 1 ) . ' de ' . $total ); ?>"
 					>
-
 						<div class="galeria-mosaico">
-
 							<?php foreach ( $piezas as $pieza ) :
-
 								$foto   = $pieza['foto_detalle_taller'];
 								$rotulo = ! empty( $pieza['rotulo_foto_detalle_taller'] )
 									? $pieza['rotulo_foto_detalle_taller']
 									: ( $foto['title'] ?? '' );
-
-								$alt_foto = ! empty( $foto['alt'] )
-									? $foto['alt']
-									: $rotulo;
-								?>
-
-								<figure
-									class="galeria-mosaico-pieza"
-									data-rotulo="<?php echo esc_attr( $rotulo ); ?>"
-								>
-									<img
-										class="img-fluid"
-										src="<?php echo esc_url( $foto['url'] ); ?>"
-										alt="<?php echo esc_attr( $alt_foto ); ?>"
-										loading="lazy"
-										decoding="async"
-									>
+								$alt_foto = ! empty( $foto['alt'] ) ? $foto['alt'] : $rotulo;
+							?>
+								<figure class="galeria-mosaico-pieza" data-rotulo="<?php echo esc_attr( $rotulo ); ?>">
+									<img class="img-fluid" src="<?php echo esc_url( $foto['url'] ); ?>" alt="<?php echo esc_attr( $alt_foto ); ?>" loading="lazy" decoding="async">
 								</figure>
-
 							<?php endforeach; ?>
-
 						</div>
 					</div>
-
 				<?php endforeach; ?>
-
 			</div>
 
 			<div class="carrusel-controles">
-
-				<button
-					class="carrusel-flecha carrusel-flecha-anterior"
-					type="button"
-					aria-label="Mosaico anterior"
-				>
+				<button class="carrusel-flecha carrusel-flecha-anterior" type="button" aria-label="Mosaico anterior">
 					<span class="bi bi-arrow-left" aria-hidden="true"></span>
 				</button>
-
 				<div class="carrusel-posicion" aria-live="polite">
-
 					<div class="carrusel-puntos" aria-hidden="true">
 						<?php for ( $i = 0; $i < $total; $i++ ) : ?>
 							<span<?php echo 0 === $i ? ' class="esta-activo"' : ''; ?>></span>
 						<?php endfor; ?>
 					</div>
-
-					<span class="carrusel-contador">
-						<?php echo esc_html( '1 de ' . $total ); ?>
-					</span>
-
+					<span class="carrusel-contador"><?php echo esc_html( '1 de ' . $total ); ?></span>
 				</div>
-
-				<button
-					class="carrusel-flecha carrusel-flecha-siguiente"
-					type="button"
-					aria-label="Mosaico siguiente"
-				>
+				<button class="carrusel-flecha carrusel-flecha-siguiente" type="button" aria-label="Mosaico siguiente">
 					<span class="bi bi-arrow-right" aria-hidden="true"></span>
 				</button>
-
 			</div>
 		</div>
 	</div>

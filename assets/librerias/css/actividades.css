@@ -218,3 +218,181 @@
     padding: 24px 16px;
   }
 }
+
+/* ==========================================================
+   Modal de detalle de talleres
+   ========================================================== */
+.modal-detalle-taller .modal-dialog {
+  max-width: 1120px;
+}
+
+.modal-detalle-taller .modal-content {
+  overflow: hidden;
+  border: 0;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(12, 35, 52, 0.24);
+}
+
+.modal-detalle-taller .modal-header {
+  min-height: 68px;
+  padding: 18px 28px;
+  border-bottom: 1px solid rgba(25, 48, 64, 0.1);
+  background: #fff;
+}
+
+.modal-detalle-taller .modal-title {
+  margin: 0;
+  color: var(--eleam-azul);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.modal-detalle-taller .btn-close {
+  padding: 10px;
+  border-radius: 50%;
+  background-color: var(--eleam-crema);
+  opacity: 0.85;
+}
+
+.modal-detalle-taller .modal-body {
+  padding: 0;
+  background: #fff;
+}
+
+.modal-detalle-taller .seccion-detalle-taller {
+  padding: 34px 0 28px;
+  background: #fff;
+}
+
+.modal-detalle-taller .seccion-detalle-taller .encabezado-seccion {
+  margin-bottom: 22px;
+}
+
+.modal-detalle-taller .seccion-detalle-taller h2 {
+  max-width: 900px;
+  margin: 0;
+  color: var(--eleam-azul);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.modal-detalle-taller .detalle-contenido {
+  align-items: stretch !important;
+  gap: 28px;
+}
+
+.modal-detalle-taller .detalle-imagen {
+  flex: 0 0 42%;
+  width: 42%;
+  height: 340px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.modal-detalle-taller .detalle-texto {
+  align-self: center;
+  color: var(--eleam-texto);
+  font-size: 0.98rem;
+  line-height: 1.75;
+}
+
+.modal-detalle-taller .detalle-texto p {
+  margin-bottom: 16px;
+}
+
+.modal-detalle-taller .seccion-detalle-galeria-modal {
+  padding: 4px 0 38px;
+  background: #fff;
+}
+
+.modal-detalle-taller .seccion-detalle-galeria-modal .galeria-mosaico {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 210px;
+  gap: 14px;
+}
+
+.modal-detalle-taller .seccion-detalle-galeria-modal .galeria-mosaico-pieza {
+  grid-column: auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  cursor: default;
+}
+
+.modal-detalle-taller .seccion-detalle-galeria-modal .galeria-mosaico-pieza img,
+.modal-detalle-taller .seccion-detalle-galeria-modal .galeria-mosaico-pieza:hover img,
+.modal-detalle-taller .seccion-detalle-galeria-modal .galeria-mosaico-pieza:focus-visible img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: none !important;
+  transform: none !important;
+  transition: none;
+  object-fit: cover;
+}
+
+.modal-detalle-taller .seccion-detalle-galeria-modal .galeria-mosaico-pieza::after,
+.modal-detalle-taller .seccion-detalle-galeria-modal .galeria-mosaico-pieza:hover::after,
+.modal-detalle-taller .seccion-detalle-galeria-modal .galeria-mosaico-pieza:focus-visible::after {
+  content: none;
+  opacity: 0;
+}
+
+.modal-detalle-taller .seccion-detalle-galeria-modal .galeria-mosaico-pieza::before {
+  padding: 16px 18px;
+  font-size: 0.9rem;
+  opacity: 1;
+}
+
+.modal-detalle-taller .seccion-detalle-galeria-modal .galeria-mosaico-pieza:hover::before,
+.modal-detalle-taller .seccion-detalle-galeria-modal .galeria-mosaico-pieza:focus-visible::before {
+  opacity: 1;
+}
+
+@media (max-width: 767.98px) {
+  .modal-detalle-taller .modal-dialog {
+    margin: 0.5rem;
+  }
+
+  .modal-detalle-taller .modal-content {
+    border-radius: 14px;
+  }
+
+  .modal-detalle-taller .modal-header {
+    min-height: 58px;
+    padding: 14px 18px;
+  }
+
+  .modal-detalle-taller .seccion-detalle-taller {
+    padding: 26px 0 22px;
+  }
+
+  .modal-detalle-taller .seccion-detalle-taller .encabezado-seccion {
+    margin-bottom: 16px;
+  }
+
+  .modal-detalle-taller .detalle-contenido {
+    gap: 18px;
+  }
+
+  .modal-detalle-taller .detalle-imagen {
+    flex-basis: auto;
+    width: 100%;
+    height: 230px;
+  }
+
+  .modal-detalle-taller .seccion-detalle-galeria-modal {
+    padding-bottom: 24px;
+  }
+
+  .modal-detalle-taller .seccion-detalle-galeria-modal .galeria-mosaico {
+    grid-auto-rows: 150px;
+    gap: 10px;
+  }
+}

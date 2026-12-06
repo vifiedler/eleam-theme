@@ -184,7 +184,7 @@ while ( have_posts() ) :
             </div>
         </section>
         <div
-    class="modal fade"
+    class="modal fade modal-detalle-taller"
     id="modal-detalle-taller"
     tabindex="-1"
     aria-labelledby="modal-detalle-taller-titulo"

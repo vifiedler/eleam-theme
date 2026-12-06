@@ -8,7 +8,7 @@ function css_functions()
     wp_register_style('eleam-footer-font', 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap', array(), null, 'all');
     wp_register_style('footer-css', get_template_directory_uri() . '/assets/templates/footers/footer.css', array('componentes-css', 'eleam-footer-font'), filemtime(get_template_directory() . '/assets/templates/footers/footer.css'), 'all');
     wp_register_style('capellania-css', get_template_directory_uri() . '/assets/librerias/css/capellania.css', array('componentes-css'), filemtime(get_template_directory() . '/assets/librerias/css/capellania.css'), 'all');
-    wp_register_style('actividades-css', get_template_directory_uri() . '/assets/librerias/css/actividades.css', array(), null, 'all');
+    wp_register_style('actividades-css', get_template_directory_uri() . '/assets/librerias/css/actividades.css', array('componentes-css'), filemtime(get_template_directory() . '/assets/librerias/css/actividades.css'), 'all');
     wp_register_style('catalogo-css', get_template_directory_uri() . '/assets/librerias/css/catalogo.css', array(), null, 'all');
     wp_register_style('componentes-css', get_template_directory_uri() . '/assets/librerias/css/componentes.css', array('general'), null, 'all');
     wp_register_style('donaciones-css', get_template_directory_uri() . '/assets/librerias/css/donaciones.css', array(), null, 'all');
