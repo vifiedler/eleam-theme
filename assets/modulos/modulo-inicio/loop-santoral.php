@@ -21,7 +21,7 @@ $texto_respaldo = function_exists('get_field')
 
 $texto_respaldo = trim($texto_respaldo) !== ''
     ? $texto_respaldo
-    : 'No hay una reseña disponible en Wikipedia para esta conmemoración.';
+    : 'No encontramos una reseña disponible en las fuentes consultadas para esta conmemoración.';
 
 if (!$total) {
     $santos = array(array('nombre' => 'Santoral no disponible'));
