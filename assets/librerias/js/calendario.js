@@ -3,7 +3,7 @@
 
   $(function () {
     if (typeof $.fn.slick !== 'function') {
-      console.error('Calendario: Slick no estÃ¡ disponible.');
+      console.error('Calendario: Slick no está disponible.');
       return;
     }
 
