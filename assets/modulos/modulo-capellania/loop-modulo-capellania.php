@@ -34,7 +34,7 @@
     </div>
 </section>
 
-<section class="seccion seccion-crema" aria-labelledby="titulo-calendario-liturgico">
+<section class="seccion seccion-crema calendario-liturgico-encabezado" aria-labelledby="titulo-calendario-liturgico">
     <div class="container">
         <div class="encabezado-seccion">
             <h2 id="titulo-calendario-liturgico"><?php echo esc_html(get_field('titulo_calendario_liturgico')); ?></h2>

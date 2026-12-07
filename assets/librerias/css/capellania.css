@@ -1,7 +1,18 @@
+.calendario-liturgico-encabezado {
+  padding-top: 32px;
+  padding-bottom: 0;
+}
+
 .calendario-liturgico {
+  --calendario-hito-alto: 300px;
+  --calendario-eje-y: 145px;
+  --calendario-tarjeta-alto: 100px;
+  --calendario-tarjeta-inferior-y: 200px;
+  --calendario-fecha-inferior-y: 193px;
+  --calendario-fecha-superior-y: 106px;
   position: relative;
   overflow: hidden;
-  padding-block: 36px 12px;
+  padding-block: 0 12px;
 }
 
 .calendario-liturgico-controles {
@@ -33,7 +44,7 @@
 
 .calendario-liturgico-linea {
   position: absolute;
-  top: 128px;
+  top: var(--calendario-eje-y);
   right: 0;
   left: 0;
   height: 2px;
@@ -51,11 +62,9 @@
 .calendario-liturgico-hito {
   position: relative;
   display: flex !important;
-  min-height: 184px;
+  height: var(--calendario-hito-alto);
+  min-height: var(--calendario-hito-alto);
   padding: 0 12px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
   text-align: center;
 }
 
@@ -63,7 +72,7 @@
   content: '';
   position: absolute;
   z-index: 1;
-  top: 50%;
+  top: var(--calendario-eje-y);
   left: 50%;
   width: 14px;
   height: 14px;
@@ -75,8 +84,13 @@
 
 .calendario-liturgico-tarjeta {
   display: flex;
-  width: 100%;
-  min-height: 76px;
+  position: absolute;
+  top: 0;
+  right: 12px;
+  left: 12px;
+  width: auto;
+  height: var(--calendario-tarjeta-alto);
+  min-height: var(--calendario-tarjeta-alto);
   padding: 16px;
   align-items: center;
   justify-content: center;
@@ -93,32 +107,45 @@
 
 .calendario-liturgico-hito time {
   display: block;
+  position: absolute;
+  top: var(--calendario-fecha-inferior-y);
+  right: 0;
+  left: 0;
   color: var(--eleam-secundario);
   font-size: 16px;
   font-weight: 400;
 }
 
-.calendario-liturgico-hito:nth-child(even) {
-  flex-direction: column-reverse;
+.calendario-liturgico-hito:nth-child(even) .calendario-liturgico-tarjeta {
+  top: var(--calendario-tarjeta-inferior-y);
+}
+
+.calendario-liturgico-hito:nth-child(even) time {
+  top: var(--calendario-fecha-superior-y);
 }
 
 @media (max-width: 767.98px) {
   .calendario-liturgico {
-    padding-block: 24px;
+    --calendario-hito-alto: 260px;
+    --calendario-eje-y: 125px;
+    --calendario-tarjeta-alto: 80px;
+    --calendario-tarjeta-inferior-y: 180px;
+    --calendario-fecha-inferior-y: 168px;
+    --calendario-fecha-superior-y: 92px;
   }
 
-  .calendario-liturgico-linea {
-    top: 112px;
+  .calendario-liturgico {
+    padding-block: 0 12px;
   }
 
   .calendario-liturgico-hito {
-    min-height: 176px;
     padding-inline: 8px;
   }
 
   .calendario-liturgico-tarjeta {
-    min-height: 68px;
     padding: 12px 8px;
+    right: 8px;
+    left: 8px;
   }
 
   .calendario-liturgico-tarjeta h3 {
