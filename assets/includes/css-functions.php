@@ -61,15 +61,28 @@ function css_functions() {
 	wp_enqueue_style( 'general' );
 	wp_enqueue_style( 'componentes-css' );
 	wp_enqueue_style( 'footer-css' );
+	// La línea del tiempo de Capellanía forma parte de la plantilla y se mantiene disponible.
+	wp_enqueue_style(
+		'capellania-css',
+		$url_tema . '/assets/librerias/css/capellania.css',
+		array( 'componentes-css' ),
+		$version_local( '/assets/librerias/css/capellania.css' ),
+		'all'
+	);
+	wp_enqueue_style(
+		'slick',
+		'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css',
+		array(),
+		'1.8.1',
+		'all'
+	);
 
 	$es_inicio = is_page_template( 'page-index.php' );
 	$es_contacto = is_page_template( 'page-contacto.php' ) || is_page( 'contacto' );
 	$es_actividades = is_page_template( 'page-actividades.php' ) || is_page( 22 ) || is_page( 'actividades' );
 	$es_infraestructura = is_page_template( 'page-infraestructura.php' ) || is_page( 'infraestructura' );
-	$es_capellania = is_page_template( 'page-capellania.php' ) || is_page( 'capellania' );
 	$es_contribuye = is_page_template( 'page-donaciones.php' ) || is_page( 30 ) || is_page( 'contribuye' ) || is_page( 'donaciones' );
 	$es_taller = is_singular( 'post' ) && has_term( 'talleres', 'category', get_queried_object_id() );
-	$usa_slick = $es_inicio || $es_actividades || $es_infraestructura || $es_capellania || $es_taller;
 
 	if ( $es_contacto ) {
 		$ruta = '/assets/librerias/css/inicio.css';
@@ -86,17 +99,6 @@ function css_functions() {
 		$ruta = '/assets/librerias/css/actividades.css';
 		wp_enqueue_style(
 			'actividades-css',
-			$url_tema . $ruta,
-			array( 'componentes-css' ),
-			$version_local( $ruta ),
-			'all'
-		);
-	}
-
-	if ( $es_capellania ) {
-		$ruta = '/assets/librerias/css/capellania.css';
-		wp_enqueue_style(
-			'capellania-css',
 			$url_tema . $ruta,
 			array( 'componentes-css' ),
 			$version_local( $ruta ),
@@ -126,14 +128,5 @@ function css_functions() {
 		);
 	}
 
-	if ( $usa_slick ) {
-		wp_enqueue_style(
-			'slick',
-			'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css',
-			array(),
-			'1.8.1',
-			'all'
-		);
-	}
 }
 add_action( 'wp_enqueue_scripts', 'css_functions' );

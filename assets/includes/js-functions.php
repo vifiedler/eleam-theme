@@ -55,6 +55,9 @@ function js_function() {
 		);
 	}
 
+	// Restaurar la disponibilidad del carrusel litúrgico en todas las plantillas.
+	wp_enqueue_script( 'calendario-js' );
+
 	$es_inicio = is_page_template( 'page-index.php' );
 	$es_actividades = is_page_template( 'page-actividades.php' ) || is_page( 22 ) || is_page( 'actividades' );
 	$es_infraestructura = is_page_template( 'page-infraestructura.php' ) || is_page( 'infraestructura' );
@@ -98,10 +101,6 @@ function js_function() {
 
 	if ( $es_inicio || $es_capellania ) {
 		wp_enqueue_script( 'capellania-js' );
-	}
-
-	if ( $es_capellania ) {
-		wp_enqueue_script( 'calendario-js' );
 	}
 
 	if ( $es_contribuye ) {
