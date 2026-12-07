@@ -1,162 +1,24 @@
-
 (function ($) {
   'use strict';
 
   $(function () {
+    if (typeof $.fn.slick !== 'function') {
+      console.error('Calendario: Slick no estÃ¡ disponible.');
+      return;
+    }
+
     const VELOCIDAD_AUTOPLAY = 4000;
     const VELOCIDAD_MANUAL = 1800;
     const HITOS_POR_FLECHA = 1;
 
-    const formatoFecha = new Intl.DateTimeFormat('es-CL', {
-      day: 'numeric',
-      month: 'long',
-      timeZone: 'UTC'
-    });
+    $('.calendario-liturgico-pista').each(function () {
+      const $pista = $(this);
+      if ($pista.hasClass('slick-initialized')) return;
 
-    /**
-     * Comprueba que una fecha ISO sea válida.
-     */
-    function fechaValida(valor) {
-      if (
-        typeof valor !== 'string' ||
-        !/^\d{4}-\d{2}-\d{2}$/.test(valor)
-      ) {
-        return false;
-      }
-
-      const [anio, mes, dia] = valor.split('-').map(Number);
-
-      const fecha = new Date(Date.UTC(anio, mes - 1, dia));
-
-      return (
-        fecha.getUTCFullYear() === anio &&
-        fecha.getUTCMonth() === mes - 1 &&
-        fecha.getUTCDate() === dia
-      );
-    }
-
-    /**
-     * Convierte YYYY-MM-DD a una fecha legible en español.
-     */
-    function formatearFecha(valor) {
-      const [anio, mes, dia] = valor.split('-').map(Number);
-
-      return formatoFecha.format(
-        new Date(Date.UTC(anio, mes - 1, dia))
-      );
-    }
-
-    /**
-     * Normaliza y valida los acontecimientos recibidos.
-     */
-    function normalizarEventos(datos) {
-      if (!datos || !Array.isArray(datos.eventos)) {
-        return [];
-      }
-
-      return datos.eventos
-        .map(function (evento) {
-          if (!evento || typeof evento !== 'object') {
-            return null;
-          }
-
-          const titulo = typeof evento.titulo === 'string'
-            ? evento.titulo.trim()
-            : '';
-
-          const inicio = evento.fecha_inicio;
-          const termino = evento.fecha_termino || inicio;
-
-          if (
-            !titulo ||
-            !fechaValida(inicio) ||
-            !fechaValida(termino) ||
-            termino < inicio
-          ) {
-            return null;
-          }
-
-          return {
-            titulo: titulo,
-            fecha_inicio: inicio,
-            fecha_termino: termino
-          };
-        })
-        .filter(Boolean)
-        .sort(function (a, b) {
-          return a.fecha_inicio.localeCompare(b.fecha_inicio);
-        });
-    }
-
-    /**
-     * Construye una tarjeta con los mismos elementos y
-     * clases que utiliza actualmente el tema.
-     *
-     * textContent evita insertar HTML externo sin sanitizar.
-     */
-    function crearTarjeta(evento) {
-      const articulo = document.createElement('article');
-      articulo.className = 'calendario-liturgico-hito';
-
-      const tarjeta = document.createElement('div');
-      tarjeta.className = 'calendario-liturgico-tarjeta';
-
-      const titulo = document.createElement('h3');
-      titulo.textContent = evento.titulo;
-
-      tarjeta.appendChild(titulo);
-
-      const fecha = document.createElement('time');
-      fecha.dateTime = evento.fecha_inicio;
-
-      let fechaTexto = formatearFecha(evento.fecha_inicio);
-
-      if (evento.fecha_inicio !== evento.fecha_termino) {
-        fechaTexto += ' al ' +
-          formatearFecha(evento.fecha_termino);
-      }
-
-      fecha.textContent = fechaTexto;
-
-      articulo.appendChild(tarjeta);
-      articulo.appendChild(fecha);
-
-      return articulo;
-    }
-
-    /**
-     * Sustituye los hitos de respaldo por los de la API.
-     */
-    function renderizarEventos($pista, eventos) {
-      const fragmento = document.createDocumentFragment();
-
-      eventos.forEach(function (evento) {
-        fragmento.appendChild(crearTarjeta(evento));
-      });
-
-      $pista.empty().append(fragmento);
-    }
-
-    /**
-     * Inicializa Slick y conserva las animaciones originales.
-     */
-    function inicializarCarrusel($pista, $calendario) {
-      if ($pista.hasClass('slick-initialized')) {
-        return;
-      }
-
-      const cantidad = $pista.children(
-        '.calendario-liturgico-hito'
-      ).length;
-
-      if (cantidad < 2) {
-        return;
-      }
-
+      const $calendario = $pista.closest('.calendario-liturgico');
       const $botonPlay = $calendario.find(
         '[data-calendario-accion="reproducir"]'
       );
-
       const $botonPausa = $calendario.find(
         '[data-calendario-accion="pausar"]'
       );
@@ -178,30 +40,15 @@
         pauseOnFocus: false,
         pauseOnHover: false,
         slidesToScroll: 1,
-        slidesToShow: Math.min(4, cantidad - 1),
+        slidesToShow: 4,
         speed: VELOCIDAD_AUTOPLAY,
         swipe: false,
         touchMove: false,
         waitForAnimate: false,
         responsive: [
-          {
-            breakpoint: 992,
-            settings: {
-              slidesToShow: Math.min(3, cantidad - 1)
-            }
-          },
-          {
-            breakpoint: 768,
-            settings: {
-              slidesToShow: Math.min(2, cantidad - 1)
-            }
-          },
-          {
-            breakpoint: 576,
-            settings: {
-              slidesToShow: 1
-            }
-          }
+          { breakpoint: 992, settings: { slidesToShow: 3 } },
+          { breakpoint: 768, settings: { slidesToShow: 2 } },
+          { breakpoint: 576, settings: { slidesToShow: 1 } }
         ]
       });
 
@@ -217,9 +64,6 @@
         'important'
       );
 
-      /**
-       * Actualiza el botón de reproducir/pausar.
-       */
       function actualizarBoton() {
         const accion = reproduciendo
           ? 'Pausar calendario'
@@ -238,9 +82,6 @@
           );
       }
 
-      /**
-       * Cancela una navegación programada.
-       */
       function cancelarSiguienteFrame() {
         if (siguienteFrame !== null) {
           cancelAnimationFrame(siguienteFrame);
@@ -248,19 +89,11 @@
         }
       }
 
-      /**
-       * Detiene la animación conservando su posición.
-       */
       function congelarYCancelar() {
-        if (!animacionActiva) {
-          return;
-        }
+        if (!animacionActiva) return;
 
         const track = trackAnimado;
-        const posicion = window.getComputedStyle(
-          track
-        ).transform;
-
+        const posicion = window.getComputedStyle(track).transform;
         const animacionAnterior = animacionActiva;
 
         animacionActiva = null;
@@ -282,15 +115,10 @@
         slick.animating = false;
       }
 
-      /**
-       * Programa el siguiente hito en reproducción continua.
-       */
       function programarSiguienteHito() {
         cancelarSiguienteFrame();
 
-        if (!reproduciendo) {
-          return;
-        }
+        if (!reproduciendo) return;
 
         siguienteFrame = requestAnimationFrame(function () {
           siguienteFrame = null;
@@ -299,28 +127,20 @@
             !reproduciendo ||
             animacionActiva ||
             slick.unslicked
-          ) {
-            return;
-          }
+          ) return;
 
           navegacionManual = false;
           $pista.slick('slickNext');
         });
       }
 
-      /**
-       * Animación personalizada de Slick.
-       * Mantiene las velocidades originales.
-       */
       slick.animateSlide = function (destino, callback) {
         if (animacionActiva) {
           congelarYCancelar();
         }
 
         const track = obtenerTrack();
-        const desde = window.getComputedStyle(
-          track
-        ).transform;
+        const desde = window.getComputedStyle(track).transform;
 
         const posicion = slick.options.rtl &&
           !slick.options.vertical
@@ -352,9 +172,7 @@
                 ? 'translate3d(0px, 0px, 0px)'
                 : desde
             },
-            {
-              transform: hasta
-            }
+            { transform: hasta }
           ],
           {
             duration: duracion,
@@ -367,15 +185,12 @@
         trackAnimado = track;
 
         animacion.onfinish = function () {
-          if (animacionActiva !== animacion) {
-            return;
-          }
+          if (animacionActiva !== animacion) return;
 
           track.style.transform = hasta;
 
           animacionActiva = null;
           trackAnimado = null;
-
           animacion.cancel();
 
           if (typeof callback === 'function') {
@@ -387,16 +202,12 @@
         };
       };
 
-      /**
-       * Recupera el estado tras reinicializar Slick.
-       */
       $pista.on('reInit.calendario', function () {
         cancelarSiguienteFrame();
 
         if (animacionActiva) {
           animacionActiva.onfinish = null;
           animacionActiva.cancel();
-
           animacionActiva = null;
           trackAnimado = null;
         }
@@ -405,9 +216,6 @@
         programarSiguienteHito();
       });
 
-      /**
-       * Navegación manual: un acontecimiento por pulsación.
-       */
       function moverUnHito(direccion) {
         cancelarSiguienteFrame();
         congelarYCancelar();
@@ -441,9 +249,6 @@
           moverUnHito(1);
         });
 
-      /**
-       * Reproducción y pausa del calendario.
-       */
       $botonPlay.on('click.calendario', function () {
         reproduciendo = !reproduciendo;
 
@@ -467,136 +272,6 @@
       });
 
       actualizarBoton();
-    }
-
-    /**
-     * Consulta asíncrona del calendario mediante WordPress REST.
-     * No bloquea la carga inicial de la página.
-     */
-    async function cargarCalendario($calendario) {
-      const $pista = $calendario.find(
-        '.calendario-liturgico-pista'
-      );
-
-      const $controles = $calendario.find(
-        '.calendario-liturgico-controles'
-      );
-
-      const $estado = $calendario.find(
-        '[data-calendario-estado]'
-      );
-
-      const url = $calendario.attr('data-calendario-url');
-
-      const cantidadRespaldo = $pista.children(
-        '.calendario-liturgico-hito'
-      ).length;
-
-      let origen = 'respaldo';
-
-      try {
-        if (!url) {
-          throw new Error('No se encontró la URL del calendario.');
-        }
-
-        const respuesta = await fetch(url, {
-          method: 'GET',
-          credentials: 'same-origin',
-          headers: {
-            Accept: 'application/json'
-          }
-        });
-
-        if (!respuesta.ok) {
-          throw new Error(
-            `Error HTTP ${respuesta.status}`
-          );
-        }
-
-        const datos = await respuesta.json();
-        const eventos = normalizarEventos(datos);
-
-        if (eventos.length === 0) {
-          throw new Error(
-            'La API no entregó acontecimientos válidos.'
-          );
-        }
-
-        renderizarEventos($pista, eventos);
-
-        origen = datos.fuente || 'api';
-
-        $estado.text(
-          'Calendario litúrgico actualizado correctamente.'
-        );
-
-      } catch (error) {
-        console.warn(
-          'Calendario: no se pudo obtener la información automática.',
-          error
-        );
-
-        if (cantidadRespaldo > 0) {
-          $estado.text(
-            'Mostrando el calendario de respaldo.'
-          );
-        } else {
-          const $mensaje = $pista.find(
-            '[data-calendario-mensaje]'
-          );
-
-          if ($mensaje.length) {
-            $mensaje.text(
-              'El calendario litúrgico no está disponible.'
-            );
-          } else {
-            $pista.append(
-              $('<p>', {
-                class: 'text-center mb-0',
-                text: 'El calendario litúrgico no está disponible.'
-              })
-            );
-          }
-
-          $estado.text(
-            'No fue posible cargar el calendario litúrgico.'
-          );
-        }
-      }
-
-      const cantidad = $pista.children(
-        '.calendario-liturgico-hito'
-      ).length;
-
-      if (
-        cantidad > 1 &&
-        typeof $.fn.slick === 'function'
-      ) {
-        inicializarCarrusel($pista, $calendario);
-        $controles.prop('hidden', false);
-      } else {
-        $controles.prop('hidden', true);
-
-        if (cantidad > 1) {
-          console.error(
-            'Calendario: Slick no está disponible.'
-          );
-        }
-      }
-
-      $pista.attr('aria-busy', 'false');
-
-      console.info(
-        `Calendario: ${cantidad} acontecimientos cargados (${origen}).`
-      );
-    }
-
-    /**
-     * Inicialización de todos los calendarios presentes.
-     */
-    $('.calendario-liturgico').each(function () {
-      cargarCalendario($(this));
     });
-
   });
 }(jQuery));
