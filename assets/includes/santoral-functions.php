@@ -113,12 +113,24 @@ function eleam_santoral_lineas_html($html) {
 
 /** Reconoce nombres y celebraciones del santoral, descartando títulos de navegación. */
 function eleam_santoral_es_titulo_santo($texto) {
+    $texto = trim((string) $texto);
+    $cuerpo = preg_replace('/^(?:s\\.|san|santo|santa|beato|beata)\\s+/iu', '', $texto);
+    // Una descripción puede empezar por “San”; tras quitar el prefijo debe parecer un título breve.
+    if ($texto === '' || strlen($texto) > 110 || preg_match('/[.!?…]/u', $cuerpo)) {
+        return false;
+    }
     return (bool) preg_match(
-        '/^(?:s\.|san(?:to|ta)?\b|beato\b|beata\b|santos\b|santas\b|virgen\b|nuestra se[ñn]ora\b|sant[ií]simo nombre\b|todos los santos\b|sagrada familia\b)/iu',
-        trim((string) $texto)
+        '/^(?:s\\.|san(?:to|ta)?\\b|beato\\b|beata\\b|santos\\b|santas\\b|virgen\\b|nuestra se[ñn]ora\\b|sant[ií]simo nombre\\b|todos los santos\\b|sagrada familia\\b)/iu',
+        $texto
     );
 }
 
+/** Quita honoríficos de las búsquedas, pero conserva el nombre mostrado. */
+function eleam_santoral_preparar_busqueda_fuente($nombre) {
+    $nombre = preg_replace('/^(?:s\\.|san|santo|santa|beato|beata)\\s+/iu', '', trim((string) $nombre));
+    $nombre = preg_replace('/,\\s*(?:papa|sacerdote|presb[ií]tero|franciscano|abad|abadesa|m[aá]rtir|religios[oa]|fundador[ae]?|virgen|obispo|di[aá]cono|ap[oó]stol|ermita[ñn]o)\\b.*$/iu', '', $nombre);
+    return trim((string) $nombre);
+}
 /** Comprueba si una línea de una fuente corresponde a la fecha solicitada. */
 function eleam_santoral_linea_corresponde_fecha($linea, DateTimeInterface $fecha) {
     if (!preg_match('/\b(\d{1,2})\s+de\s+([\p{L}]+)(?:\s+de\s+(\d{4}))?/iu', (string) $linea, $coincidencia)) {
@@ -274,7 +286,7 @@ function eleam_santoral_evaluar_pagina($pagina, $nombre_busqueda, $requiere_cont
 
 /** Wikipedia: primero título explícito, después búsqueda contextual. */
 function eleam_santoral_buscar_wikipedia($nombre) {
-    $clave = 'eleam_santo_v3_' . md5($nombre);
+    $clave = 'eleam_santo_v4_' . md5($nombre);
     $cache = get_transient($clave);
     if ($cache !== false && is_array($cache)) {
         return $cache;
@@ -347,14 +359,10 @@ function eleam_santoral_obtener_chile($mes, $dia) {
     })) : array();
 }
 
-/**
- * Extrae sólo los nombres de santos publicados por Vatican News.
- * No reutiliza ni copia sus reseñas; las biografías siguen viniendo de Wikipedia.
- * Un cambio de HTML o un bloqueo HTTP activa el JSON local de respaldo.
- */
-function eleam_santoral_extraer_vatican_html($html) {
+/** Extrae el nombre y la reseña visible de cada santo en el calendario de Vatican News. */function eleam_santoral_extraer_vatican_html($html) {
     $lineas = eleam_santoral_lineas_html($html);
     $santos = array();
+    $vistos = array();
     $en_santoral = false;
     foreach ($lineas as $indice => $linea) {
         if (preg_match('/^santos? del d[ií]a$/iu', $linea)) {
@@ -370,16 +378,25 @@ function eleam_santoral_extraer_vatican_html($html) {
         if (!eleam_santoral_es_titulo_santo($linea)) {
             continue;
         }
+        $nombre = trim($linea);
+        $busqueda = eleam_santoral_preparar_busqueda_fuente($nombre);
+        $clave_nombre = eleam_santoral_normalizar($busqueda);
+        if ($clave_nombre === '' || isset($vistos[$clave_nombre])) {
+            continue;
+        }
+        $vistos[$clave_nombre] = true;
         $descripcion = '';
         for ($i = $indice + 1; $i < count($lineas) && !eleam_santoral_es_titulo_santo($lineas[$i]); $i++) {
+            if (stripos($lineas[$i], 'leer todo') === 0) {
+                continue;
+            }
             if (strlen($lineas[$i]) > strlen($descripcion)) {
                 $descripcion = $lineas[$i];
             }
         }
-        $nombre = trim($linea);
         $santos[] = array(
             'nombre' => $nombre,
-            'busqueda' => trim((string) preg_replace('/^(?:s\.|san|santo|santa|beato|beata)\s+/iu', '', $nombre)),
+            'busqueda' => $busqueda,
             'descripcion' => wp_trim_words($descripcion, 52, '…'),
             'fuente' => '',
             'fuente_tipo' => 'Vatican News',
@@ -390,10 +407,9 @@ function eleam_santoral_extraer_vatican_html($html) {
     }
     return $santos;
 }
-
 /** Vatican News aporta el nombre del santo y una reseña para el día consultado. */
 function eleam_santoral_obtener_internacional($mes, $dia) {
-    $clave = sprintf('eleam_vatican_v2_%02d_%02d', (int) $mes, (int) $dia);
+    $clave = sprintf('eleam_vatican_v3_%02d_%02d', (int) $mes, (int) $dia);
     $guardado = get_transient($clave);
     if (is_array($guardado)) {
         return $guardado;
@@ -436,7 +452,7 @@ function eleam_santoral_obtener_iglesia(DateTimeInterface $fecha) {
             }
             $santos[] = array(
                 'nombre' => $titulo,
-                'busqueda' => trim((string) preg_replace('/^(?:s\.|san|santo|santa|beato|beata)\s+/iu', '', $titulo)),
+                'busqueda' => eleam_santoral_preparar_busqueda_fuente($titulo),
                 'descripcion' => wp_trim_words($descripcion, 52, '…'),
                 'fuente' => $url,
                 'fuente_tipo' => 'Iglesia.cl',
