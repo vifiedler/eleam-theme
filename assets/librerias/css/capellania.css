@@ -48,9 +48,10 @@
   transition-timing-function: linear !important;
 }
 
-.calendario-liturgico-hito {
+.calendario-liturgico-pista .calendario-liturgico-hito {
   position: relative;
   display: flex !important;
+  height: 184px;
   min-height: 184px;
   padding: 0 12px;
   flex-direction: column;
@@ -111,7 +112,8 @@
     top: 112px;
   }
 
-  .calendario-liturgico-hito {
+  .calendario-liturgico-pista .calendario-liturgico-hito {
+    height: 176px;
     min-height: 176px;
     padding-inline: 8px;
   }
