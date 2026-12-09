@@ -16,7 +16,7 @@ if ($titulo === '' && $texto === '') {
     return;
 }
 ?>
-
+Y LO QUE ESTÄ ACA LO MUESTRA?
 <section class="banner-contribucion wp-block-group" aria-labelledby="titulo-contribucion-inicio">
     <div class="contenedor-contenido wp-block-columns are-vertically-aligned-center">
         
