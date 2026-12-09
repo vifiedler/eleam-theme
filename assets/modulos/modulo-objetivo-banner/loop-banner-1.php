@@ -1,3 +1,4 @@
+este es el loop del banner del objetivo
 <?php
 /** Banner de contribución específico de la página Inicio, administrado con SCF. */
 defined('ABSPATH') || exit;
