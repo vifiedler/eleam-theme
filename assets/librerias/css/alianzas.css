@@ -85,3 +85,69 @@
   }
 }
 
+/* =========================================
+   HOME · Alianzas: llamado a voluntariado / práctica
+   ========================================= */
+.alianzas-carrusel+.alianzas-trabajar {
+  margin-top: 40px;
+}
+
+.alianzas-trabajar {
+  padding: 28px 32px;
+  border: 1px solid var(--eleam-borde);
+  border-left: 6px solid var(--eleam-verde);
+  border-radius: var(--eleam-radio);
+  background: var(--eleam-crema);
+  box-shadow: 0 4px 16px rgba(7, 43, 74, 0.06);
+}
+
+.alianzas-trabajar-titulo {
+  margin: 0;
+  color: var(--eleam-azul);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.alianzas-trabajar-texto {
+  margin: 12px 0 0;
+  max-width: 72ch;
+  color: var(--eleam-texto);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.alianzas-trabajar-boton {
+  width: auto;
+  min-width: var(--eleam-ancho-boton);
+  padding-inline: 24px;
+}
+
+@media (max-width: 991.98px) {
+  .alianzas-trabajar {
+    padding: 24px;
+  }
+
+  .alianzas-trabajar-texto {
+    max-width: none;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .alianzas-carrusel+.alianzas-trabajar {
+    margin-top: 28px;
+  }
+
+  .alianzas-trabajar {
+    padding: 20px 16px;
+  }
+
+  .alianzas-trabajar-titulo {
+    font-size: 1.25rem;
+  }
+
+  .alianzas-trabajar-boton {
+    width: 100%;
+    min-width: 0;
+  }
+}
