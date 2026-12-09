@@ -52,7 +52,8 @@ if (!$logos && !$tiene_trabajar) {
         <?php if ($logos): ?>
             <header class="encabezado-seccion">
                 <h2 id="titulo-alianzas-inicio">
-                    <?php echo esc_html(eleam_inicio_texto('titulo_alianzas_inicio', false, 'NUESTRAS ALIANZAS')); ?></h2>
+                    <?php echo esc_html(eleam_inicio_texto('titulo_alianzas_inicio', false, 'NUESTRAS ALIANZAS')); ?>
+                </h2>
             </header>
             <div class="alianzas-carrusel" role="region" aria-roledescription="carrusel"
                 aria-label="Logotipos de nuestras alianzas">
@@ -71,19 +72,20 @@ if (!$logos && !$tiene_trabajar) {
         <?php endif; ?>
 
         <?php if ($tiene_trabajar): ?>
-            <div class="alianzas-trabajar mt-5">
+            <div class="alianzas-trabajar">
                 <div class="row align-items-center g-4">
                     <div class="col-lg">
                         <?php if ($titulo_trabajar !== ''): ?>
                             <h3 class="alianzas-trabajar-titulo"><?php echo esc_html($titulo_trabajar); ?></h3>
                         <?php endif; ?>
                         <?php if ($contenido_trabajar !== ''): ?>
-                            <p class="alianzas-trabajar-texto mb-0"><?php echo nl2br(esc_html($contenido_trabajar)); ?></p>
+                            <p class="alianzas-trabajar-texto"><?php echo nl2br(esc_html($contenido_trabajar)); ?></p>
                         <?php endif; ?>
                     </div>
                     <?php if ($enlace_url !== ''): ?>
                         <div class="col-lg-auto">
-                            <a href="<?php echo esc_url($enlace_url); ?>" class="btn alianzas-trabajar-boton"
+                            <a href="<?php echo esc_url($enlace_url); ?>"
+                                class="btn boton boton-primario alianzas-trabajar-boton"
                                 target="<?php echo esc_attr($enlace_target); ?>" <?php echo $enlace_target === '_blank' ? 'rel="noopener noreferrer"' : ''; ?>         <?php echo $es_enlace_contacto ? 'data-asunto-contacto="' . esc_attr($asunto_voluntariado) . '"' : ''; ?>>
                                 <?php echo esc_html($enlace_titulo); ?>
                             </a>
