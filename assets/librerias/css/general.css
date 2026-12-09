@@ -525,3 +525,143 @@ a {
 .tarjeta-persona .card-body h3 {
   font-size: 1.3rem;
 }
+
+
+/* Banner llamado a contribuir */
+
+.banner-contribucion {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 32px 36px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+}
+
+.banner-contribucion .contenedor-contenido {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    margin: 0;
+}
+
+.banner-contribucion__contenido {
+    flex: 1 1 55%;
+}
+
+.banner-contribucion__media {
+    flex: 1 1 45%;
+}
+
+/* Tipografía */
+.banner-contribucion h2 {
+    color: #163252;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 12px 0;
+}
+
+.banner-contribucion__texto {
+    color: #546575;
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0 0 16px 0;
+}
+
+/* Lista con puntos de colores alternados */
+.banner-contribucion__lista {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 24px 0;
+}
+
+.banner-contribucion__lista li {
+    position: relative;
+    padding-left: 18px;
+    color: #163252;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.banner-contribucion__lista li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.banner-contribucion__lista li:nth-child(1)::before { background-color: #107877; }
+.banner-contribucion__lista li:nth-child(2)::before { background-color: #82c4a3; }
+.banner-contribucion__lista li:nth-child(3)::before { background-color: #c86d44; }
+
+/* Botón */
+.banner-contribucion .boton-primario {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #b43e14;
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 12px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.banner-contribucion .boton-primario::after {
+    content: "\2192"; /* Flecha → automática */
+}
+
+.banner-contribucion .boton-primario:hover {
+    background-color: #96320e;
+    color: #ffffff;
+}
+
+/* Caja beige derecha */
+.banner-contribucion__tarjeta-imagen {
+    background-color: #f4ece3;
+    border-radius: 10px;
+    padding: 24px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.banner-contribucion__img {
+    max-width: 260px;
+    width: 100%;
+    height: auto;
+    margin-bottom: 12px;
+}
+
+.banner-contribucion__epigrafe {
+    color: #107877;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* Responsivo */
+@media (max-width: 781px) {
+    .banner-contribucion {
+        padding: 24px 20px;
+    }
+    .banner-contribucion .contenedor-contenido {
+        flex-direction: column;
+    }
+    .banner-contribucion__contenido,
+    .banner-contribucion__media {
+        width: 100%;
+    }
+}
