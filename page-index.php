@@ -15,7 +15,6 @@ get_header();
     <?php while (have_posts()): the_post(); ?>
         <div id="contenido">
             <?php get_template_part('assets/modulos/modulo-inicio/loop-hero'); ?>
-            <?php get_template_part('assets/modulos/modulo-inicio/loop-banner-1'); ?>
             <?php get_template_part('assets/modulos/modulo-inicio/loop-nuestro-compromiso'); ?>
             <?php get_template_part('assets/modulos/modulo-inicio/loop-infraestructura'); ?>
             <?php get_template_part('assets/modulos/modulo-inicio/loop-actividades'); ?>
