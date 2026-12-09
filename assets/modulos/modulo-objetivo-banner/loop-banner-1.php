@@ -1,4 +1,4 @@
-@ -1,71 +0,0 @@
+
 <?php
 /** Banner de contribución específico de la página Inicio, administrado con SCF. */
 defined('ABSPATH') || exit;
