@@ -10,7 +10,9 @@ $items    = function_exists('get_field') ? get_field('punto2') : [];
 $items    = function_exists('get_field') ? get_field('punto3') : [];  
 $imagen   = function_exists('get_field') ? get_field('imagen_banner1') : null; 
 $epigrafe = eleam_inicio_texto('epigrafe_banner') ?: 'ROPA DE CAMA Y DESCANSO';
-
+if ($titulo ==='' && $texto===''){
+    return;
+}
 ?>
 <section class="banner-contribucion wp-block-group" aria-labelledby="titulo-contribucion-inicio">
     <div class="contenedor-contenido wp-block-columns are-vertically-aligned-center">
