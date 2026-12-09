@@ -12,18 +12,20 @@ defined('ABSPATH') || exit;
 get_header();
 ?>
 <main id="primary" class="site-main">
-    <?php while (have_posts()): the_post(); ?>
-        <div id="contenido">
-            <?php get_template_part('assets/modulos/modulo-inicio/loop-hero'); ?>
-            <?php get_template_part('assets/modulos/modulo-inicio/loop-nuestro-compromiso'); ?>
-            <?php get_template_part('assets/modulos/modulo-inicio/loop-infraestructura'); ?>
-            <?php get_template_part('assets/modulos/modulo-inicio/loop-actividades'); ?>
-            <?php get_template_part('assets/modulos/modulo-inicio/loop-capellania'); ?>
-            <?php get_template_part('assets/modulos/modulo-inicio/loop-contacto'); ?>
-            <?php get_template_part('assets/modulos/modulo-comun/loop-banner'); ?>
-            <?php get_template_part('assets/modulos/modulo-inicio/loop-alianzas'); ?>
+    <?php while (have_posts()):
+        the_post(); ?>
+    <div id="contenido">
+        <?php get_template_part('assets/modulos/modulo-inicio/loop-hero'); ?>
+        <?php get_template_part('assets/modulos/modulo-inicio/loop-nuestro-compromiso'); ?>
+        <?php get_template_part('assets/modulos/modulo-inicio/loop-infraestructura'); ?>
+        <?php get_template_part('assets/modulos/modulo-inicio/loop-actividades'); ?>
+        <?php get_template_part('assets/modulos/modulo-inicio/loop-capellania'); ?>
+        <?php get_template_part('assets/modulos/modulo-inicio/loop-contacto'); ?>
+        <?php get_template_part('assets/modulos/modulo-inicio/loop-alianzas'); ?>
+        <?php get_template_part('assets/modulos/modulo-comun/loop-banner'); ?>
 
-        </div>
+
+    </div>
     <?php endwhile; ?>
 </main>
 <?php get_footer(); ?>
