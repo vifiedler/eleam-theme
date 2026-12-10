@@ -140,6 +140,7 @@ if (defined('JETPACK__VERSION')) {
 require get_template_directory() . '/assets/assets.php';
 require_once get_template_directory() . '/assets/includes/flow-client.php';
 require_once get_template_directory() . '/assets/includes/flow-diagnostico.php';
+require_once get_template_directory() . '/assets/includes/donaciones-functions.php';
 
 /**
  * Áreas de widgets del footer.

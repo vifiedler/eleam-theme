@@ -30,6 +30,10 @@ $src = function ( $img ) {
 $alt = function ( $img ) {
 	return is_array( $img ) ? esc_attr( $img['alt'] ) : '';
 };
+
+$resultado_donacion = function_exists( 'eleam_obtener_resultado_donacion_actual' )
+	? eleam_obtener_resultado_donacion_actual()
+	: null;
 ?>
 
 <main id="primary" class="site-main">
@@ -56,21 +60,21 @@ while ( have_posts() ) :
 	);
 	$textos     = array_merge(
 		array(
-			'titulo_frecuencia'           => 'Escoge tu forma de aportar',
-			'texto_donacion_mensual'      => 'Mensual',
-			'texto_donacion_unica'        => 'Una vez',
-			'titulo_montos'               => 'Escoge el monto',
-			'texto_otro_monto'            => 'Otro monto',
-			'titulo_datos_donante'        => 'Datos personales',
-			'etiqueta_nombre_donante'     => 'Nombre completo',
-			'placeholder_nombre_donante'  => '',
-			'etiqueta_correo_donante'     => 'Correo electrónico',
-			'placeholder_correo_donante'  => '',
-			'etiqueta_telefono_donante'   => 'Teléfono de contacto (opcional)',
+			'titulo_frecuencia'            => 'Escoge tu forma de aportar',
+			'texto_donacion_mensual'       => 'Mensual',
+			'texto_donacion_unica'         => 'Una vez',
+			'titulo_montos'                => 'Escoge el monto',
+			'texto_otro_monto'             => 'Otro monto',
+			'titulo_datos_donante'         => 'Datos personales',
+			'etiqueta_nombre_donante'      => 'Nombre completo',
+			'placeholder_nombre_donante'   => '',
+			'etiqueta_correo_donante'      => 'Correo electrónico',
+			'placeholder_correo_donante'   => '',
+			'etiqueta_telefono_donante'    => 'Teléfono de contacto (opcional)',
 			'placeholder_telefono_donante' => '',
-			'texto_boton_pago'            => 'Continuar al pago',
-			'texto_aceptacion_donacion'   => 'Leí la política de privacidad y el manejo de datos de la fundación.',
-			'pagina_politica_donaciones'  => '',
+			'texto_boton_pago'             => 'Continuar al pago',
+			'texto_aceptacion_donacion'    => 'Leí la política de privacidad y el manejo de datos de la fundación.',
+			'pagina_politica_donaciones'   => '',
 		),
 		$textos_scf
 	);
@@ -146,8 +150,9 @@ while ( have_posts() ) :
 					</div>
 					<?php endif; ?>
 					<div class="col-lg">
-						<?php // Pendiente: conectar con la pasarela de pago. Por ahora el formulario no envía datos. ?>
-						<form class="formulario-contacto formulario-aporte" action="#" method="post">
+						<form class="formulario-contacto formulario-aporte" action="<?php echo esc_url( get_permalink() ); ?>" method="post">
+							<?php wp_nonce_field( 'eleam_iniciar_donacion', 'eleam_donacion_nonce' ); ?>
+							<input type="hidden" name="eleam_accion" value="iniciar_donacion">
 							<input type="hidden" name="frecuencia" value="una-vez">
 							<input type="hidden" name="monto" value="<?php echo esc_attr( $monto_inicial ); ?>">
 
@@ -163,22 +168,22 @@ while ( have_posts() ) :
 
 							<fieldset>
 								<legend class="subtitulo"><?php echo esc_html( $textos['titulo_montos'] ); ?></legend>
-							<div class="row g-2 g-sm-3 mt-3" data-grupo="monto">
-								<?php foreach ( $montos as $monto ) : ?>
-								<?php
-								$valor    = (string) $monto['monto_sugerido_donacion'];
-								$etiqueta = $monto['etiqueta_monto_donacion'] ?: '$' . number_format( (int) $valor, 0, ',', '.' );
-								?>
-								<div class="col-6 col-xl-3">
-								<button class="btn boton boton-contorno w-100" type="button" aria-pressed="<?php echo (string) $monto_inicial === $valor ? 'true' : 'false'; ?>"
-								data-valor="<?php echo esc_attr( $valor ); ?>"><?php echo esc_html( $etiqueta ); ?></button>
+								<div class="row g-2 g-sm-3 mt-3" data-grupo="monto">
+									<?php foreach ( $montos as $monto ) : ?>
+									<?php
+									$valor    = (string) $monto['monto_sugerido_donacion'];
+									$etiqueta = $monto['etiqueta_monto_donacion'] ?: '$' . number_format( (int) $valor, 0, ',', '.' );
+									?>
+									<div class="col-6 col-xl-3">
+										<button class="btn boton boton-contorno w-100" type="button" aria-pressed="<?php echo (string) $monto_inicial === $valor ? 'true' : 'false'; ?>"
+											data-valor="<?php echo esc_attr( $valor ); ?>"><?php echo esc_html( $etiqueta ); ?></button>
+									</div>
+									<?php endforeach; ?>
+									<div class="col-6 col-xl-3">
+										<button class="btn boton boton-contorno w-100" type="button" aria-pressed="false"
+											data-valor="otro"><?php echo esc_html( $textos['texto_otro_monto'] ); ?></button>
+									</div>
 								</div>
-								<?php endforeach; ?>
-								<div class="col-6 col-xl-3">
-								<button class="btn boton boton-contorno w-100" type="button" aria-pressed="false"
-								data-valor="otro"><?php echo esc_html( $textos['texto_otro_monto'] ); ?></button>
-								</div>
-							</div>
 								<div class="campo-formulario mt-3" id="campo-otro-monto" hidden>
 									<label class="form-label" for="otro-monto"><?php esc_html_e( 'Monto en pesos (CLP)', 'eleam' ); ?></label>
 									<input class="form-control" type="number" id="otro-monto" name="otro_monto" min="1000" step="1000" inputmode="numeric">
@@ -205,7 +210,7 @@ while ( have_posts() ) :
 							</fieldset>
 
 							<div class="form-check">
-								<input class="form-check-input" type="checkbox" id="privacidad" name="privacidad" required>
+								<input class="form-check-input" type="checkbox" id="privacidad" name="privacidad" value="1" required>
 								<label class="form-check-label" for="privacidad">
 									<?php if ( $textos['pagina_politica_donaciones'] ) : ?>
 										<a href="<?php echo esc_url( $textos['pagina_politica_donaciones'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $textos['texto_aceptacion_donacion'] ); ?></a>
@@ -215,7 +220,7 @@ while ( have_posts() ) :
 								</label>
 							</div>
 							<div class="d-flex justify-content-center">
-								<button class="btn boton boton-primario" type="submit"><?php echo esc_html( $textos['texto_boton_pago'] ); ?> <span
+								<button class="btn boton boton-primario" type="submit" data-texto-enviando="<?php esc_attr_e( 'Redirigiendo a Flow…', 'eleam-theme' ); ?>"><?php echo esc_html( $textos['texto_boton_pago'] ); ?> <span
 										aria-hidden="true">→</span></button>
 							</div>
 						</form>
@@ -236,6 +241,62 @@ while ( have_posts() ) :
 				<?php endif; ?>
 			</div>
 		</section>
+		<?php endif; ?>
+
+		<!-- MODAL DE RESULTADO DE DONACIÓN -->
+		<?php if ( $resultado_donacion ) : ?>
+			<?php
+			$tipo_resultado = $resultado_donacion['tipo'] ?? 'error';
+			$clase_icono    = 'bi-exclamation-circle-fill text-danger';
+			if ( 'exito' === $tipo_resultado ) {
+				$clase_icono = 'bi-check-circle-fill text-success';
+			} elseif ( 'pendiente' === $tipo_resultado ) {
+				$clase_icono = 'bi-clock-fill text-warning';
+			}
+			?>
+			<div class="modal fade" id="modal-resultado-donacion" tabindex="-1" aria-labelledby="titulo-modal-donacion" aria-hidden="true">
+				<div class="modal-dialog modal-dialog-centered">
+					<div class="modal-content">
+						<div class="modal-header border-0 pb-0">
+							<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?php esc_attr_e( 'Cerrar', 'eleam-theme' ); ?>"></button>
+						</div>
+						<div class="modal-body text-center px-4 pb-4">
+							<div class="mb-3" aria-hidden="true">
+								<i class="bi <?php echo esc_attr( $clase_icono ); ?> fs-1"></i>
+							</div>
+							<h2 class="h4 mb-3" id="titulo-modal-donacion"><?php echo esc_html( $resultado_donacion['titulo'] ?? '' ); ?></h2>
+							<p class="mb-3"><?php echo esc_html( $resultado_donacion['mensaje'] ?? '' ); ?></p>
+
+							<?php if ( ! empty( $resultado_donacion['monto'] ) || ! empty( $resultado_donacion['flow_order'] ) ) : ?>
+								<div class="bg-light rounded p-3 mb-4 text-start small">
+									<?php if ( ! empty( $resultado_donacion['nombre'] ) ) : ?>
+										<div class="d-flex justify-content-between py-1">
+											<span class="text-muted"><?php esc_html_e( 'Donante', 'eleam-theme' ); ?></span>
+											<strong><?php echo esc_html( $resultado_donacion['nombre'] ); ?></strong>
+										</div>
+									<?php endif; ?>
+									<?php if ( ! empty( $resultado_donacion['monto'] ) ) : ?>
+										<div class="d-flex justify-content-between py-1">
+											<span class="text-muted"><?php esc_html_e( 'Monto aportado', 'eleam-theme' ); ?></span>
+											<strong><?php echo esc_html( '$' . number_format( (int) $resultado_donacion['monto'], 0, ',', '.' ) . ' CLP' ); ?></strong>
+										</div>
+									<?php endif; ?>
+									<?php if ( ! empty( $resultado_donacion['flow_order'] ) ) : ?>
+										<div class="d-flex justify-content-between py-1">
+											<span class="text-muted"><?php esc_html_e( 'N° de orden Flow', 'eleam-theme' ); ?></span>
+											<strong>#<?php echo esc_html( $resultado_donacion['flow_order'] ); ?></strong>
+										</div>
+									<?php endif; ?>
+								</div>
+							<?php endif; ?>
+
+							<button type="button" class="btn boton boton-primario" data-bs-dismiss="modal">
+								<?php esc_html_e( 'Entendido', 'eleam-theme' ); ?>
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
 		<?php endif; ?>
 
 	</div><!-- #contenido -->
