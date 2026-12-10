@@ -77,3 +77,21 @@
 @media (max-width: 575.98px) {
   .inicio-mapa { height: 220px; }
 }
+
+
+section.banner-contribucion {
+    background-color: #ffffff !important;
+    text-align: left !important;
+    border-radius: 12px;
+    padding: 32px 36px;
+    max-width: 1140px;
+    margin: 32px auto;
+}
+
+section.banner-contribucion .contenedor-contenido {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
