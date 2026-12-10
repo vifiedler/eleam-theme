@@ -2,15 +2,18 @@
 .bloque-contacto-informacion .inicio-contacto-titulo {
   margin-bottom: 24px;
 }
+
 .bloque-contacto-informacion .inicio-contacto-subtitulo {
   margin-block: 24px 16px;
   font-size: 1.25rem;
 }
+
 .bloque-contacto-informacion address {
   font-style: normal;
   margin-bottom: 24px;
   font-size: .875rem;
 }
+
 .inicio-mapa {
   width: 100%;
   height: 240px;
@@ -18,25 +21,31 @@
   border-radius: 8px;
   object-fit: cover;
 }
+
 .inicio-como-llegar {
   margin-top: 12px;
 }
+
 .inicio-formulario-titulo {
   font-size: 1.25rem;
   margin-bottom: 20px;
 }
+
 .formulario-contacto .wpcf7-form label {
   display: block;
   margin-bottom: 8px;
   font-weight: 600;
 }
+
 .formulario-contacto .wpcf7-form p {
   margin-bottom: 16px;
 }
+
 .formulario-contacto .wpcf7-form-control-wrap {
   display: block;
   margin-top: 8px;
 }
+
 .formulario-contacto .wpcf7-form input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]),
 .formulario-contacto .wpcf7-form select,
 .formulario-contacto .wpcf7-form textarea {
@@ -49,16 +58,19 @@
   padding: 12px 16px;
   background: #fff;
 }
+
 .formulario-contacto .wpcf7-form textarea {
   min-height: 150px;
   resize: vertical;
 }
+
 .formulario-contacto .wpcf7-form input:focus-visible,
 .formulario-contacto .wpcf7-form select:focus-visible,
 .formulario-contacto .wpcf7-form textarea:focus-visible {
   outline: 3px solid var(--eleam-azul);
   outline-offset: 2px;
 }
+
 .formulario-contacto .wpcf7-submit {
   display: block;
   margin: 24px auto 0;
@@ -70,201 +82,213 @@
   font-weight: 600;
   cursor: pointer;
 }
+
 .formulario-contacto .wpcf7-submit:focus-visible {
   outline: 3px solid var(--eleam-azul);
   outline-offset: 3px;
 }
+
 @media (max-width: 575.98px) {
-  .inicio-mapa { height: 220px; }
+  .inicio-mapa {
+    height: 220px;
+  }
 }
 
 
 /* Contenedor exterior (tarjeta blanca sobre el fondo crema de la página) */
 section.banner-contribucion {
-    background-color: #ffffff !important;
-    border-radius: 8px;
-    padding: 20px 24px;
-    max-width: 1140px;
-    margin: 32px auto;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
-    text-align: left !important;
+  background-color: #ffffff !important;
+  border-radius: 8px;
+  padding: 20px 24px;
+  max-width: 1140px;
+  margin: 32px auto;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  text-align: left !important;
 }
 
 /* Estructura de 2 columnas alineadas */
 section.banner-contribucion .contenedor-contenido {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: stretch !important;
-    justify-content: space-between;
-    gap: 32px;
-    margin: 0 !important;
-    padding: 0 !important;
-    max-width: 100% !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  justify-content: space-between;
+  gap: 32px;
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: 100% !important;
 }
 
 /* Columna izquierda (texto) */
 section.banner-contribucion .banner-contribucion__contenido {
-    flex: 1 1 52%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 8px 0 8px 4px;
+  flex: 1 1 52%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 0 8px 4px;
 }
 
 /* Columna derecha (ilustración) */
 section.banner-contribucion .banner-contribucion__media {
-    flex: 1 1 48%;
-    display: flex;
+  flex: 1 1 48%;
+  display: flex;
 }
 
 /* 1. Título: "Con tu contribución cambian cosas" */
 section.banner-contribucion h2,
 section.banner-contribucion #titulo-contribucion-inicio {
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-    color: #163252 !important;
-    font-size: 27px !important;
-    font-weight: 800 !important;
-    line-height: 1.2 !important;
-    letter-spacing: -0.02em !important;
-    margin: 0 0 10px 0 !important;
-    text-align: left !important;
+  color: #163252 !important;
+  font-size: 27px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.02em !important;
+  margin: 0 0 10px 0 !important;
+  text-align: left !important;
 }
 
 /* 2. Párrafo descriptivo */
 section.banner-contribucion .banner-contribucion__texto,
 section.banner-contribucion p {
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-    color: #546575 !important;
-    font-size: 13.5px !important;
-    font-weight: 400 !important;
-    line-height: 1.55 !important;
-    max-width: 440px;
-    margin: 0 0 14px 0 !important;
-    text-align: left !important;
+  color: #546575 !important;
+  font-size: 13.5px !important;
+  font-weight: 400 !important;
+  line-height: 1.55 !important;
+  max-width: 440px;
+  margin: 0 0 14px 0 !important;
+  text-align: left !important;
 }
 
 /* Si resaltas "residentes" con <strong> o <span> */
 section.banner-contribucion p strong,
 section.banner-contribucion p span {
-    color: #163252 !important;
-    font-weight: 600 !important;
+  color: #163252 !important;
+  font-weight: 600 !important;
 }
 
 /* 3. Lista de ítems */
 section.banner-contribucion .banner-contribucion__lista {
-    list-style: none !important;
-    padding: 0 !important;
-    margin: 0 0 22px 0 !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 0 22px 0 !important;
 }
 
 section.banner-contribucion .banner-contribucion__lista li {
-    position: relative;
-    padding-left: 16px !important;
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-    color: #163252 !important;
-    font-size: 12.5px !important;
-    font-weight: 700 !important;
-    line-height: 1.4 !important;
-    margin-bottom: 7px !important;
-    text-align: left !important;
+  position: relative;
+  padding-left: 16px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  color: #163252 !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  margin-bottom: 7px !important;
+  text-align: left !important;
 }
 
 section.banner-contribucion .banner-contribucion__lista li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
 }
 
-section.banner-contribucion .banner-contribucion__lista li:nth-child(1)::before { background-color: #0e7c7b; }
-section.banner-contribucion .banner-contribucion__lista li:nth-child(2)::before { background-color: #7cc6a4; }
-section.banner-contribucion .banner-contribucion__lista li:nth-child(3)::before { background-color: #d17449; }
+section.banner-contribucion .banner-contribucion__lista li:nth-child(1)::before {
+  background-color: #0e7c7b;
+}
+
+section.banner-contribucion .banner-contribucion__lista li:nth-child(2)::before {
+  background-color: #7cc6a4;
+}
+
+section.banner-contribucion .banner-contribucion__lista li:nth-child(3)::before {
+  background-color: #d17449;
+}
 
 /* 4. Botón terracota ("Contribuye →") */
 section.banner-contribucion .wp-block-buttons {
-    margin: 0 !important;
+  margin: 0 !important;
 }
 
 section.banner-contribucion .boton-primario {
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    background-color: #b43e14 !important;
-    color: #ffffff !important;
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-    font-size: 13px !important;
-    font-weight: 700 !important;
-    line-height: 1 !important;
-    padding: 13px 38px !important;
-    border-radius: 6px !important;
-    border: none !important;
-    text-decoration: none !important;
-    transition: background-color 0.2s ease, transform 0.15s ease;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: #b43e14 !important;
+  color: #ffffff !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  padding: 13px 38px !important;
+  border-radius: 6px !important;
+  border: none !important;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 section.banner-contribucion .boton-primario::after {
-    content: "\2192";
-    font-size: 14px;
-    font-weight: 600;
+  content: "\2192";
+  font-size: 14px;
+  font-weight: 600;
 }
 
 section.banner-contribucion .boton-primario:hover {
-    background-color: #96320e !important;
-    color: #ffffff !important;
+  background-color: #96320e !important;
+  color: #ffffff !important;
 }
 
 /* 5. Caja beige derecha con ilustración */
 section.banner-contribucion .banner-contribucion__tarjeta-imagen {
-    background-color: #f4ece3 !important;
-    border-radius: 8px !important;
-    padding: 18px 24px 16px 24px !important;
-    margin: 0 !important;
-    width: 100%;
-    display: flex !important;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center !important;
+  background-color: #f4ece3 !important;
+  border-radius: 8px !important;
+  padding: 18px 24px 16px 24px !important;
+  margin: 0 !important;
+  width: 100%;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center !important;
 }
 
 section.banner-contribucion .banner-contribucion__img {
-    max-width: 245px !important;
-    width: 100% !important;
-    height: auto !important;
-    margin: 0 auto 10px auto !important;
-    display: block;
+  max-width: 245px !important;
+  width: 100% !important;
+  height: auto !important;
+  margin: 0 auto 10px auto !important;
+  display: block;
 }
 
 /* 6. Epígrafe inferior: "ROPA DE CAMA Y DESCANSO" */
 section.banner-contribucion .banner-contribucion__epigrafe {
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-    color: #0e7c7b !important;
-    font-size: 9.5px !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.12em !important;
-    text-transform: uppercase !important;
-    margin: 0 !important;
-    text-align: center !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  color: #0e7c7b !important;
+  font-size: 9.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  margin: 0 !important;
+  text-align: center !important;
 }
 
 /* Responsivo para tablets y móviles */
 @media (max-width: 781px) {
-    section.banner-contribucion {
-        padding: 20px;
-    }
-    section.banner-contribucion .contenedor-contenido {
-        flex-direction: column !important;
-        gap: 20px;
-    }
-    section.banner-contribucion .banner-contribucion__contenido,
-    section.banner-contribucion .banner-contribucion__media {
-        flex: 1 1 100%;
-        width: 100%;
-    }
+  section.banner-contribucion {
+    padding: 20px;
+  }
+
+  section.banner-contribucion .contenedor-contenido {
+    flex-direction: column !important;
+    gap: 20px;
+  }
+
+  section.banner-contribucion .banner-contribucion__contenido,
+  section.banner-contribucion .banner-contribucion__media {
+    flex: 1 1 100%;
+    width: 100%;
+  }
 }
