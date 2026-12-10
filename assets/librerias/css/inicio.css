@@ -150,7 +150,7 @@ section.banner-contribucion #titulo-contribucion-inicio {
 section.banner-contribucion .banner-contribucion__texto,
 section.banner-contribucion p {
   color: #546575 !important;
-  font-size: 13.5px !important;
+  font-size: 16px;
   font-weight: 400 !important;
   line-height: 1.55 !important;
   max-width: 440px;
@@ -207,7 +207,6 @@ section.banner-contribucion .banner-contribucion__lista li:nth-child(3)::before 
   background-color: #d17449;
 }
 
-/* 4. Botón terracota ("Contribuye →") */
 section.banner-contribucion .wp-block-buttons {
   margin: 0 !important;
 }
@@ -241,7 +240,6 @@ section.banner-contribucion .boton-primario:hover {
   color: #ffffff !important;
 }
 
-/* 5. Caja beige derecha con ilustración */
 section.banner-contribucion .banner-contribucion__tarjeta-imagen {
   background-color: #f4ece3 !important;
   border-radius: 8px !important;
