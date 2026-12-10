@@ -14,10 +14,10 @@ if ($titulo ==='' && $texto===''){
     return;
 }
 ?>
-<section class="container wp-block-group" aria-labelledby="titulo-contribucion-inicio">
-    <div class="contenedor-contenido wp-block-columns are-vertically-aligned-center">
+<section class="seccion container" aria-labelledby="titulo-contribucion-inicio">
+    <div class="row">
         
-        <div class="banner-contribucion__contenido wp-block-column is-vertically-aligned-center">
+        <div class="col-md-9">
             <?php if ($titulo !== ''): ?>
                 <h2 id="titulo-contribucion-inicio" class="wp-block-heading">
                     <?php echo esc_html($titulo); ?>
@@ -49,7 +49,7 @@ if ($titulo ==='' && $texto===''){
             </div>
         </div>
 
-        <div class="banner-contribucion__media wp-block-column is-vertically-aligned-center">
+        <div class="col-md-3">
             <figure class="banner-contribucion__tarjeta-imagen wp-block-image">
                 <?php if (!empty($imagen)): ?>
                     <?php echo wp_get_attachment_image(is_array($imagen) ? $imagen['ID'] : $imagen, 'large', false, ['class' => 'banner-contribucion__img']); ?>
