@@ -111,7 +111,6 @@ class Eleam_Flow_Client {
 			);
 		}
 
-		// Filtra valores nulos y normaliza a string para asegurar consistencia en la firma.
 		$parametros_limpios = array();
 		foreach ( $params as $clave => $valor ) {
 			if ( null === $valor ) {
@@ -209,14 +208,14 @@ class Eleam_Flow_Client {
 
 	/*
 	 * =========================================================================
-	 * Métodos para Etapa 2 (Donación única) y Etapa 3 (Suscripción mensual).
+	 * Pagos únicos.
 	 * =========================================================================
 	 */
 
 	/**
 	 * Genera una orden de pago único (POST /payment/create).
 	 *
-	 * @param array $datos Parámetros de la orden (commerceOrder, subject, amount, email, urlConfirmation, urlReturn, etc.).
+	 * @param array $datos Parámetros de la orden.
 	 * @return array|WP_Error
 	 */
 	public function crear_pago( array $datos ) {
@@ -237,6 +236,22 @@ class Eleam_Flow_Client {
 			),
 			'GET'
 		);
+	}
+
+	/*
+	 * =========================================================================
+	 * Clientes, planes y suscripciones.
+	 * =========================================================================
+	 */
+
+	/**
+	 * Lista clientes en Flow con filtro opcional (GET /customer/list).
+	 *
+	 * @param array $params Parámetros de búsqueda (filter, status, start, limit).
+	 * @return array|WP_Error
+	 */
+	public function listar_clientes( array $params = array() ) {
+		return $this->peticion( 'customer/list', $params, 'GET' );
 	}
 
 	/**
@@ -302,7 +317,7 @@ class Eleam_Flow_Client {
 	/**
 	 * Crea un plan de suscripción (POST /plans/create).
 	 *
-	 * @param array $datos Parámetros del plan (planId, name, currency, amount, interval, etc.).
+	 * @param array $datos Parámetros del plan.
 	 * @return array|WP_Error
 	 */
 	public function crear_plan( array $datos ) {
@@ -317,5 +332,39 @@ class Eleam_Flow_Client {
 	 */
 	public function crear_suscripcion( array $datos ) {
 		return $this->peticion( 'subscription/create', $datos, 'POST' );
+	}
+
+	/**
+	 * Consulta el detalle de una suscripción existente (GET /subscription/get).
+	 *
+	 * @param string $subscription_id Identificador de suscripción en Flow.
+	 * @return array|WP_Error
+	 */
+	public function obtener_suscripcion( $subscription_id ) {
+		return $this->peticion(
+			'subscription/get',
+			array(
+				'subscriptionId' => (string) $subscription_id,
+			),
+			'GET'
+		);
+	}
+
+	/**
+	 * Cancela una suscripción en Flow (POST /subscription/cancel).
+	 *
+	 * @param string $subscription_id Identificador de suscripción en Flow.
+	 * @param int    $at_period_end   0 = cancelar inmediatamente, 1 = al final del período.
+	 * @return array|WP_Error
+	 */
+	public function cancelar_suscripcion( $subscription_id, $at_period_end = 0 ) {
+		return $this->peticion(
+			'subscription/cancel',
+			array(
+				'subscriptionId' => (string) $subscription_id,
+				'at_period_end'  => (int) $at_period_end,
+			),
+			'POST'
+		);
 	}
 }

@@ -1,12 +1,15 @@
 <?php
 /**
- * Lógica de donaciones con API de Flow (Etapa 2: Donación única).
+ * Lógica de donaciones con API de Flow (Donación única + Suscripción mensual por correo).
  *
  * Incluye:
- * - Custom Post Type privado 'eleam_donacion' con columnas y detalle en wp-admin.
- * - Procesamiento seguro del formulario de /contribuye/.
- * - Endpoints REST 'eleam/v1/flow-webhook' y 'eleam/v1/flow-retorno'.
- * - Almacenamiento temporal (transient) del resultado para el modal en /contribuye/.
+ * - Custom Post Type privado 'eleam_donacion' con columnas, detalle y cancelación en wp-admin.
+ * - Procesamiento seguro del formulario de /contribuye/ (una vez y mensual por correo).
+ * - Creación/reutilización automática de planes mensuales en Flow (incluyendo "Otro monto").
+ * - Endpoints REST:
+ *   - eleam/v1/flow-webhook (confirmación pago único)
+ *   - eleam/v1/flow-retorno (retorno pago único hacia modal)
+ *   - eleam/v1/flow-suscripcion-webhook (notificación de cuotas mensuales pagadas)
  *
  * @package eleam-theme
  */
@@ -24,7 +27,7 @@ if ( ! defined( 'ELEAM_DONACION_MONTO_MINIMO' ) ) {
 
 /*
  * =============================================================================
- * 1. CUSTOM POST TYPE PRIVADO: HISTORIAL DE DONACIONES
+ * 1. CUSTOM POST TYPE PRIVADO: HISTORIAL DE DONACIONES Y SUSCRIPCIONES
  * =============================================================================
  */
 
@@ -76,12 +79,12 @@ add_action( 'init', 'eleam_registrar_cpt_donaciones' );
 function eleam_columnas_cpt_donaciones( $columnas ) {
 	return array(
 		'cb'               => $columnas['cb'],
-		'title'            => __( 'Orden', 'eleam-theme' ),
+		'title'            => __( 'Referencia', 'eleam-theme' ),
 		'eleam_donante'    => __( 'Donante', 'eleam-theme' ),
 		'eleam_monto'      => __( 'Monto', 'eleam-theme' ),
-		'eleam_frecuencia' => __( 'Frecuencia', 'eleam-theme' ),
+		'eleam_frecuencia' => __( 'Tipo', 'eleam-theme' ),
 		'eleam_estado'     => __( 'Estado', 'eleam-theme' ),
-		'eleam_flow_order' => __( 'N° Flow', 'eleam-theme' ),
+		'eleam_flow_order' => __( 'ID Flow', 'eleam-theme' ),
 		'date'             => __( 'Fecha', 'eleam-theme' ),
 	);
 }
@@ -91,15 +94,15 @@ add_filter( 'manage_eleam_donacion_posts_columns', 'eleam_columnas_cpt_donacione
  * Contenido de las columnas personalizadas en wp-admin.
  *
  * @param string $columna Nombre de la columna.
- * @param int    $post_id ID de la donación.
+ * @param int    $post_id ID del registro.
  */
 function eleam_renderizar_columnas_donaciones( $columna, $post_id ) {
 	switch ( $columna ) {
 		case 'eleam_donante':
 			$nombre = get_post_meta( $post_id, '_eleam_donante_nombre', true );
 			$correo = get_post_meta( $post_id, '_eleam_donante_correo', true );
-			echo esc_html( $nombre );
-			if ( $correo ) {
+			echo esc_html( $nombre ?: $correo );
+			if ( $nombre && $correo ) {
 				echo '<br><small>' . esc_html( $correo ) . '</small>';
 			}
 			break;
@@ -110,8 +113,8 @@ function eleam_renderizar_columnas_donaciones( $columna, $post_id ) {
 			break;
 
 		case 'eleam_frecuencia':
-			$frecuencia = get_post_meta( $post_id, '_eleam_frecuencia', true );
-			echo esc_html( 'mensual' === $frecuencia ? __( 'Mensual', 'eleam-theme' ) : __( 'Una vez', 'eleam-theme' ) );
+			$frecuencia = (string) get_post_meta( $post_id, '_eleam_frecuencia', true );
+			echo esc_html( eleam_etiqueta_frecuencia_donacion( $frecuencia ) );
 			break;
 
 		case 'eleam_estado':
@@ -121,14 +124,21 @@ function eleam_renderizar_columnas_donaciones( $columna, $post_id ) {
 
 		case 'eleam_flow_order':
 			$flow_order = get_post_meta( $post_id, '_eleam_flow_order', true );
-			echo $flow_order ? '<code>' . esc_html( $flow_order ) . '</code>' : '—';
+			$sub_id     = get_post_meta( $post_id, '_eleam_subscription_id', true );
+			if ( $sub_id ) {
+				echo '<code>' . esc_html( $sub_id ) . '</code>';
+			} elseif ( $flow_order ) {
+				echo '<code>' . esc_html( $flow_order ) . '</code>';
+			} else {
+				echo '—';
+			}
 			break;
 	}
 }
 add_action( 'manage_eleam_donacion_posts_custom_column', 'eleam_renderizar_columnas_donaciones', 10, 2 );
 
 /**
- * Registra el metabox de solo lectura con el detalle de la donación.
+ * Registra el metabox de solo lectura con el detalle y acciones en wp-admin.
  */
 function eleam_registrar_metabox_donacion() {
 	add_meta_box(
@@ -143,24 +153,38 @@ function eleam_registrar_metabox_donacion() {
 add_action( 'add_meta_boxes', 'eleam_registrar_metabox_donacion' );
 
 /**
- * Renderiza los metadatos de la donación en wp-admin.
+ * Renderiza los metadatos de la donación o suscripción en wp-admin.
  *
  * @param WP_Post $post Registro actual.
  */
 function eleam_renderizar_metabox_donacion( $post ) {
+	$frecuencia = (string) get_post_meta( $post->ID, '_eleam_frecuencia', true );
+	$estado     = (string) get_post_meta( $post->ID, '_eleam_estado', true );
+	$sub_id     = (string) get_post_meta( $post->ID, '_eleam_subscription_id', true );
+
 	$campos = array(
-		__( 'Nombre completo', 'eleam-theme' ) => get_post_meta( $post->ID, '_eleam_donante_nombre', true ),
-		__( 'Correo', 'eleam-theme' )          => get_post_meta( $post->ID, '_eleam_donante_correo', true ),
+		__( 'Nombre completo', 'eleam-theme' ) => get_post_meta( $post->ID, '_eleam_donante_nombre', true ) ?: '—',
+		__( 'Correo', 'eleam-theme' )          => get_post_meta( $post->ID, '_eleam_donante_correo', true ) ?: '—',
 		__( 'Teléfono', 'eleam-theme' )        => get_post_meta( $post->ID, '_eleam_donante_telefono', true ) ?: '—',
 		__( 'Monto (CLP)', 'eleam-theme' )     => '$' . number_format( (int) get_post_meta( $post->ID, '_eleam_monto', true ), 0, ',', '.' ),
-		__( 'Frecuencia', 'eleam-theme' )      => 'mensual' === get_post_meta( $post->ID, '_eleam_frecuencia', true ) ? __( 'Mensual', 'eleam-theme' ) : __( 'Una vez', 'eleam-theme' ),
-		__( 'Estado', 'eleam-theme' )          => eleam_etiqueta_estado_donacion( (string) get_post_meta( $post->ID, '_eleam_estado', true ) ),
-		__( 'Orden interna', 'eleam-theme' )   => get_post_meta( $post->ID, '_eleam_commerce_order', true ) ?: '—',
-		__( 'N° Orden Flow', 'eleam-theme' )   => get_post_meta( $post->ID, '_eleam_flow_order', true ) ?: '—',
-		__( 'Medio de pago', 'eleam-theme' )   => get_post_meta( $post->ID, '_eleam_medio_pago', true ) ?: '—',
-		__( 'Fecha de pago', 'eleam-theme' )   => get_post_meta( $post->ID, '_eleam_fecha_pago', true ) ?: '—',
-		__( 'Entorno', 'eleam-theme' )         => get_post_meta( $post->ID, '_eleam_entorno', true ) ?: '—',
+		__( 'Tipo de aporte', 'eleam-theme' )  => eleam_etiqueta_frecuencia_donacion( $frecuencia ),
+		__( 'Estado', 'eleam-theme' )          => eleam_etiqueta_estado_donacion( $estado ),
+		__( 'Referencia interna', 'eleam-theme' ) => get_post_meta( $post->ID, '_eleam_commerce_order', true ) ?: '—',
 	);
+
+	if ( 'mensual' === $frecuencia ) {
+		$campos[ __( 'ID Suscripción Flow', 'eleam-theme' ) ] = $sub_id ?: '—';
+		$campos[ __( 'ID Plan Flow', 'eleam-theme' ) ]        = get_post_meta( $post->ID, '_eleam_plan_id', true ) ?: '—';
+		$campos[ __( 'ID Cliente Flow', 'eleam-theme' ) ]     = get_post_meta( $post->ID, '_eleam_customer_id', true ) ?: '—';
+		$campos[ __( 'Próximo cobro', 'eleam-theme' ) ]       = get_post_meta( $post->ID, '_eleam_proximo_cobro', true ) ?: '—';
+		$campos[ __( 'Último pago confirmado', 'eleam-theme' ) ] = get_post_meta( $post->ID, '_eleam_fecha_pago', true ) ?: '—';
+	} else {
+		$campos[ __( 'N° Orden Flow', 'eleam-theme' ) ] = get_post_meta( $post->ID, '_eleam_flow_order', true ) ?: '—';
+		$campos[ __( 'Medio de pago', 'eleam-theme' ) ] = get_post_meta( $post->ID, '_eleam_medio_pago', true ) ?: '—';
+		$campos[ __( 'Fecha de pago', 'eleam-theme' ) ] = get_post_meta( $post->ID, '_eleam_fecha_pago', true ) ?: '—';
+	}
+
+	$campos[ __( 'Entorno', 'eleam-theme' ) ] = get_post_meta( $post->ID, '_eleam_entorno', true ) ?: '—';
 
 	$error = get_post_meta( $post->ID, '_eleam_error_detalle', true );
 	if ( $error ) {
@@ -175,6 +199,93 @@ function eleam_renderizar_metabox_donacion( $post ) {
 		echo '</tr>';
 	}
 	echo '</tbody></table>';
+
+	// Botón de cancelación directa en Flow para suscripciones activas (sin anidar <form>).
+	if ( 'mensual' === $frecuencia && 'suscripcion_activa' === $estado && '' !== $sub_id && current_user_can( 'manage_options' ) ) {
+		$url_cancelar = wp_nonce_url(
+			admin_url( 'admin-post.php?action=eleam_cancelar_suscripcion&donacion_id=' . $post->ID ),
+			'eleam_cancelar_suscripcion_' . $post->ID
+		);
+		echo '<hr>';
+		echo '<p>';
+		echo '<a href="' . esc_url( $url_cancelar ) . '" class="button button-secondary" onclick="return confirm(\'' . esc_js( __( '¿Cancelar esta suscripción en Flow? El donante dejará de recibir los correos mensuales de cobro.', 'eleam-theme' ) ) . '\');">';
+		echo esc_html__( 'Cancelar suscripción en Flow', 'eleam-theme' );
+		echo '</a>';
+		echo '</p>';
+	}
+}
+
+/**
+ * Procesa la cancelación de una suscripción desde wp-admin.
+ */
+function eleam_admin_cancelar_suscripcion() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( esc_html__( 'No tienes permisos para realizar esta acción.', 'eleam-theme' ) );
+	}
+
+	$donacion_id = isset( $_GET['donacion_id'] ) ? absint( $_GET['donacion_id'] ) : 0;
+	if ( ! $donacion_id || 'eleam_donacion' !== get_post_type( $donacion_id ) ) {
+		wp_die( esc_html__( 'Registro de donación no válido.', 'eleam-theme' ) );
+	}
+
+	check_admin_referer( 'eleam_cancelar_suscripcion_' . $donacion_id );
+
+	$sub_id   = (string) get_post_meta( $donacion_id, '_eleam_subscription_id', true );
+	$url_edit = get_edit_post_link( $donacion_id, 'raw' );
+
+	if ( '' === $sub_id || ! class_exists( 'Eleam_Flow_Client' ) ) {
+		wp_safe_redirect( add_query_arg( 'eleam_sub_msg', 'error', $url_edit ) );
+		exit;
+	}
+
+	$cliente   = new Eleam_Flow_Client();
+	$respuesta = $cliente->cancelar_suscripcion( $sub_id, 0 );
+
+	if ( is_wp_error( $respuesta ) ) {
+		update_post_meta( $donacion_id, '_eleam_error_detalle', $respuesta->get_error_message() );
+		wp_safe_redirect( add_query_arg( 'eleam_sub_msg', 'error', $url_edit ) );
+		exit;
+	}
+
+	update_post_meta( $donacion_id, '_eleam_estado', 'suscripcion_cancelada' );
+	delete_post_meta( $donacion_id, '_eleam_error_detalle' );
+
+	wp_safe_redirect( add_query_arg( 'eleam_sub_msg', 'cancelada', $url_edit ) );
+	exit;
+}
+add_action( 'admin_post_eleam_cancelar_suscripcion', 'eleam_admin_cancelar_suscripcion' );
+
+/**
+ * Muestra aviso de resultado tras cancelar una suscripción en wp-admin.
+ */
+function eleam_admin_notices_suscripcion() {
+	if ( empty( $_GET['eleam_sub_msg'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		return;
+	}
+
+	$msg = sanitize_key( wp_unslash( $_GET['eleam_sub_msg'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	if ( 'cancelada' === $msg ) {
+		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Suscripción cancelada correctamente en Flow.', 'eleam-theme' ) . '</p></div>';
+	} elseif ( 'error' === $msg ) {
+		echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( 'No se pudo cancelar la suscripción en Flow. Revisa el campo "Último error".', 'eleam-theme' ) . '</p></div>';
+	}
+}
+add_action( 'admin_notices', 'eleam_admin_notices_suscripcion' );
+
+/**
+ * Devuelve una etiqueta legible para cada tipo/frecuencia de registro.
+ *
+ * @param string $frecuencia Clave interna.
+ * @return string
+ */
+function eleam_etiqueta_frecuencia_donacion( $frecuencia ) {
+	$mapa = array(
+		'una-vez'       => __( 'Una vez', 'eleam-theme' ),
+		'mensual'       => __( 'Suscripción mensual (correo)', 'eleam-theme' ),
+		'mensual_cuota' => __( 'Cuota mensual pagada', 'eleam-theme' ),
+	);
+
+	return isset( $mapa[ $frecuencia ] ) ? $mapa[ $frecuencia ] : __( 'Una vez', 'eleam-theme' );
 }
 
 /**
@@ -185,11 +296,13 @@ function eleam_renderizar_metabox_donacion( $post ) {
  */
 function eleam_etiqueta_estado_donacion( $estado ) {
 	$mapa = array(
-		'pendiente'    => __( 'Pendiente de pago', 'eleam-theme' ),
-		'pagada'       => __( 'Pagada', 'eleam-theme' ),
-		'rechazada'    => __( 'Rechazada', 'eleam-theme' ),
-		'anulada'      => __( 'Anulada', 'eleam-theme' ),
-		'error_inicio' => __( 'Error al iniciar pago', 'eleam-theme' ),
+		'pendiente'             => __( 'Pendiente de pago', 'eleam-theme' ),
+		'pagada'                => __( 'Pagada', 'eleam-theme' ),
+		'rechazada'             => __( 'Rechazada', 'eleam-theme' ),
+		'anulada'               => __( 'Anulada', 'eleam-theme' ),
+		'error_inicio'          => __( 'Error al iniciar', 'eleam-theme' ),
+		'suscripcion_activa'    => __( 'Suscripción activa (por correo)', 'eleam-theme' ),
+		'suscripcion_cancelada' => __( 'Suscripción cancelada', 'eleam-theme' ),
 	);
 
 	return isset( $mapa[ $estado ] ) ? $mapa[ $estado ] : __( 'Desconocido', 'eleam-theme' );
@@ -261,9 +374,122 @@ function eleam_obtener_url_contribuye() {
 	return home_url( '/contribuye/' );
 }
 
+/**
+ * Valida que una URL externa pertenezca exclusivamente a Flow.
+ *
+ * @param string $url URL a verificar.
+ * @return bool
+ */
+function eleam_es_url_flow_valida( $url ) {
+	$host = wp_parse_url( (string) $url, PHP_URL_HOST );
+
+	return in_array( $host, array( 'sandbox.flow.cl', 'www.flow.cl' ), true );
+}
+
 /*
  * =============================================================================
- * 3. PROCESAMIENTO DEL FORMULARIO DE DONACIÓN
+ * 3. UTILIDADES DE SUSCRIPCIONES EN FLOW (PLANES Y CLIENTES)
+ * =============================================================================
+ */
+
+/**
+ * Obtiene o crea en Flow un plan mensual activo para el monto exacto indicado.
+ *
+ * @param Eleam_Flow_Client $cliente Instancia del cliente Flow.
+ * @param int               $monto   Monto en CLP.
+ * @return string|WP_Error  ID del plan listo para usar o WP_Error.
+ */
+function eleam_obtener_o_crear_plan_mensual_flow( Eleam_Flow_Client $cliente, $monto ) {
+	$monto   = absint( $monto );
+	$plan_id = 'eleam-mensual-' . $monto;
+
+	$plan_existente = $cliente->obtener_plan( $plan_id );
+	if ( ! is_wp_error( $plan_existente ) ) {
+		$estado_plan = isset( $plan_existente['status'] ) ? (int) $plan_existente['status'] : 0;
+		$monto_plan  = isset( $plan_existente['amount'] ) ? (int) $plan_existente['amount'] : 0;
+
+		if ( 1 === $estado_plan && $monto_plan === $monto ) {
+			return $plan_id;
+		}
+
+		// Si existía un plan antiguo inactivo o con monto distinto, creamos un identificador único.
+		$plan_id = 'eleam-mensual-' . $monto . '-' . time();
+	}
+
+	$creado = $cliente->crear_plan(
+		array(
+			'planId'         => $plan_id,
+			'name'           => sprintf(
+				'Aporte mensual $%s - ELEAM San Francisco',
+				number_format( $monto, 0, ',', '.' )
+			),
+			'currency'       => 'CLP',
+			'amount'         => $monto,
+			'interval'       => 3, // 3 = Mensual en Flow.
+			'interval_count' => 1,
+			'days_until_due' => 5,
+			'urlCallback'    => rest_url( 'eleam/v1/flow-suscripcion-webhook' ),
+		)
+	);
+
+	if ( is_wp_error( $creado ) ) {
+		return $creado;
+	}
+
+	return ! empty( $creado['planId'] ) ? sanitize_text_field( (string) $creado['planId'] ) : $plan_id;
+}
+
+/**
+ * Busca un cliente activo en Flow por correo electrónico o crea uno nuevo.
+ *
+ * @param Eleam_Flow_Client $cliente     Instancia del cliente Flow.
+ * @param string            $nombre      Nombre completo del donante.
+ * @param string            $correo      Correo electrónico del donante.
+ * @param int               $donacion_id ID del registro interno en WordPress.
+ * @return string|WP_Error  customerId de Flow o WP_Error.
+ */
+function eleam_obtener_o_crear_cliente_flow( Eleam_Flow_Client $cliente, $nombre, $correo, $donacion_id ) {
+	$correo_normalizado = strtolower( trim( $correo ) );
+
+	$listado = $cliente->listar_clientes(
+		array(
+			'filter' => $correo_normalizado,
+			'status' => 1,
+			'limit'  => 20,
+		)
+	);
+
+	if ( ! is_wp_error( $listado ) && ! empty( $listado['data'] ) && is_array( $listado['data'] ) ) {
+		foreach ( $listado['data'] as $item ) {
+			$email_item = isset( $item['email'] ) ? strtolower( trim( (string) $item['email'] ) ) : '';
+			if ( $email_item === $correo_normalizado && ! empty( $item['customerId'] ) ) {
+				return sanitize_text_field( (string) $item['customerId'] );
+			}
+		}
+	}
+
+	$creado = $cliente->crear_cliente(
+		array(
+			'name'       => $nombre,
+			'email'      => $correo_normalizado,
+			'externalId' => 'eleam-don-' . absint( $donacion_id ),
+		)
+	);
+
+	if ( is_wp_error( $creado ) ) {
+		return $creado;
+	}
+
+	if ( empty( $creado['customerId'] ) ) {
+		return new WP_Error( 'eleam_flow_sin_customer_id', __( 'Flow no devolvió el identificador del cliente.', 'eleam-theme' ) );
+	}
+
+	return sanitize_text_field( (string) $creado['customerId'] );
+}
+
+/*
+ * =============================================================================
+ * 4. PROCESAMIENTO DEL FORMULARIO DE DONACIÓN (ÚNICA Y MENSUAL)
  * =============================================================================
  */
 
@@ -310,22 +536,6 @@ function eleam_procesar_formulario_donacion() {
 
 	$monto = 'otro' === $monto_seleccion ? $otro_monto : absint( $monto_seleccion );
 
-	// Aviso temporal mientras se implementa la Etapa 3 (suscripción mensual).
-	if ( 'mensual' === $frecuencia ) {
-		wp_safe_redirect(
-			eleam_construir_url_con_resultado(
-				$url_origen,
-				array(
-					'tipo'    => 'error',
-					'titulo'  => __( 'Aporte mensual próximamente disponible', 'eleam-theme' ),
-					'mensaje' => __( 'Estamos habilitando la suscripción mensual. Por ahora puedes realizar tu donación seleccionando "Una vez".', 'eleam-theme' ),
-				)
-			),
-			303
-		);
-		exit;
-	}
-
 	if ( ! $privacidad ) {
 		wp_safe_redirect(
 			eleam_construir_url_con_resultado(
@@ -333,7 +543,7 @@ function eleam_procesar_formulario_donacion() {
 				array(
 					'tipo'    => 'error',
 					'titulo'  => __( 'Falta aceptar la política de privacidad', 'eleam-theme' ),
-					'mensaje' => __( 'Debes aceptar la política de privacidad antes de continuar al pago.', 'eleam-theme' ),
+					'mensaje' => __( 'Debes aceptar la política de privacidad antes de continuar.', 'eleam-theme' ),
 				)
 			),
 			303
@@ -383,7 +593,7 @@ function eleam_procesar_formulario_donacion() {
 				array(
 					'tipo'    => 'error',
 					'titulo'  => __( 'Pasarela no disponible', 'eleam-theme' ),
-					'mensaje' => __( 'En este momento no es posible iniciar el pago. Intenta nuevamente más tarde.', 'eleam-theme' ),
+					'mensaje' => __( 'En este momento no es posible procesar tu aporte. Intenta nuevamente más tarde.', 'eleam-theme' ),
 				)
 			),
 			303
@@ -393,12 +603,12 @@ function eleam_procesar_formulario_donacion() {
 
 	$cliente = new Eleam_Flow_Client();
 
-	// 4. Crear registro inicial de la donación en WordPress.
+	// 4. Crear registro inicial en WordPress.
 	$donacion_id = wp_insert_post(
 		array(
 			'post_type'   => 'eleam_donacion',
 			'post_status' => 'publish',
-			'post_title'  => sprintf( 'Donación de %s ($%s)', $nombre, number_format( $monto, 0, ',', '.' ) ),
+			'post_title'  => sprintf( 'Aporte de %s ($%s)', $nombre, number_format( $monto, 0, ',', '.' ) ),
 		),
 		true
 	);
@@ -418,7 +628,8 @@ function eleam_procesar_formulario_donacion() {
 		exit;
 	}
 
-	$commerce_order = 'ELEAM-' . $donacion_id . '-' . time();
+	$prefijo_orden  = 'mensual' === $frecuencia ? 'ELEAM-SUB-' : 'ELEAM-';
+	$commerce_order = $prefijo_orden . $donacion_id . '-' . time();
 
 	wp_update_post(
 		array(
@@ -437,7 +648,117 @@ function eleam_procesar_formulario_donacion() {
 	update_post_meta( $donacion_id, '_eleam_url_origen', $url_origen );
 	update_post_meta( $donacion_id, '_eleam_entorno', $cliente->obtener_entorno() );
 
-	// 5. Crear la orden en Flow (POST /payment/create).
+	// 5A. Flujo de SUSCRIPCIÓN MENSUAL POR CORREO (sin enrolamiento de tarjeta).
+	if ( 'mensual' === $frecuencia ) {
+		$plan_id = eleam_obtener_o_crear_plan_mensual_flow( $cliente, $monto );
+		if ( is_wp_error( $plan_id ) ) {
+			update_post_meta( $donacion_id, '_eleam_estado', 'error_inicio' );
+			update_post_meta( $donacion_id, '_eleam_error_detalle', $plan_id->get_error_message() );
+
+			wp_safe_redirect(
+				eleam_construir_url_con_resultado(
+					$url_origen,
+					array(
+						'tipo'    => 'error',
+						'titulo'  => __( 'No pudimos activar tu aporte mensual', 'eleam-theme' ),
+						'mensaje' => __( 'Ocurrió un problema al preparar el plan en Flow. Por favor intenta nuevamente en unos minutos.', 'eleam-theme' ),
+					)
+				),
+				303
+			);
+			exit;
+		}
+
+		update_post_meta( $donacion_id, '_eleam_plan_id', $plan_id );
+
+		$customer_id = eleam_obtener_o_crear_cliente_flow( $cliente, $nombre, $correo, $donacion_id );
+		if ( is_wp_error( $customer_id ) ) {
+			update_post_meta( $donacion_id, '_eleam_estado', 'error_inicio' );
+			update_post_meta( $donacion_id, '_eleam_error_detalle', $customer_id->get_error_message() );
+
+			wp_safe_redirect(
+				eleam_construir_url_con_resultado(
+					$url_origen,
+					array(
+						'tipo'    => 'error',
+						'titulo'  => __( 'No pudimos registrar tus datos en Flow', 'eleam-theme' ),
+						'mensaje' => __( 'Hubo un problema al crear tu perfil de donante. Por favor intenta nuevamente.', 'eleam-theme' ),
+					)
+				),
+				303
+			);
+			exit;
+		}
+
+		update_post_meta( $donacion_id, '_eleam_customer_id', $customer_id );
+
+		$suscripcion = $cliente->crear_suscripcion(
+			array(
+				'planId'     => $plan_id,
+				'customerId' => $customer_id,
+			)
+		);
+
+		if ( is_wp_error( $suscripcion ) || empty( $suscripcion['subscriptionId'] ) ) {
+			$detalle_error = is_wp_error( $suscripcion ) ? $suscripcion->get_error_message() : __( 'Flow no devolvió el ID de suscripción.', 'eleam-theme' );
+			update_post_meta( $donacion_id, '_eleam_estado', 'error_inicio' );
+			update_post_meta( $donacion_id, '_eleam_error_detalle', $detalle_error );
+
+			wp_safe_redirect(
+				eleam_construir_url_con_resultado(
+					$url_origen,
+					array(
+						'tipo'    => 'error',
+						'titulo'  => __( 'No fue posible crear tu suscripción', 'eleam-theme' ),
+						'mensaje' => __( 'Flow no pudo activar la suscripción mensual en este instante. Intenta nuevamente más tarde.', 'eleam-theme' ),
+					)
+				),
+				303
+			);
+			exit;
+		}
+
+		$subscription_id = sanitize_text_field( (string) $suscripcion['subscriptionId'] );
+		update_post_meta( $donacion_id, '_eleam_subscription_id', $subscription_id );
+		update_post_meta( $donacion_id, '_eleam_estado', 'suscripcion_activa' );
+
+		if ( ! empty( $suscripcion['next_invoice_date'] ) ) {
+			update_post_meta( $donacion_id, '_eleam_proximo_cobro', sanitize_text_field( (string) $suscripcion['next_invoice_date'] ) );
+		}
+
+		// Si Flow incluyó el enlace de pago de la primera cuota, lo validamos para ofrecerlo en el modal.
+		$payment_link = '';
+		if (
+			! empty( $suscripcion['invoices'][0]['paymentLink'] ) &&
+			eleam_es_url_flow_valida( $suscripcion['invoices'][0]['paymentLink'] )
+		) {
+			$payment_link = esc_url_raw( (string) $suscripcion['invoices'][0]['paymentLink'] );
+		}
+
+		wp_safe_redirect(
+			eleam_construir_url_con_resultado(
+				$url_origen,
+				array(
+					'tipo'            => 'exito',
+					'modalidad'       => 'mensual',
+					'titulo'          => __( '¡Tu aporte mensual quedó activado!', 'eleam-theme' ),
+					'mensaje'         => sprintf(
+						/* translators: %s: correo electrónico del donante */
+						__( 'No se realiza ningún cargo automático. Hemos enviado el enlace de pago de tu primer aporte a %s y recibirás un correo de Flow cada mes para pagar cuando tú decidas.', 'eleam-theme' ),
+						$correo
+					),
+					'nombre'          => $nombre,
+					'monto'           => $monto,
+					'subscription_id' => $subscription_id,
+					'payment_link'    => $payment_link,
+				)
+			),
+			303
+		);
+		exit;
+	}
+
+	// 5B. Flujo de DONACIÓN ÚNICA (POST /payment/create).
 	$respuesta = $cliente->crear_pago(
 		array(
 			'commerceOrder'   => $commerce_order,
@@ -469,9 +790,7 @@ function eleam_procesar_formulario_donacion() {
 		exit;
 	}
 
-	// Validar que la URL devuelta pertenezca exclusivamente a Flow antes de redirigir.
-	$host_flow = wp_parse_url( $respuesta['url'], PHP_URL_HOST );
-	if ( ! in_array( $host_flow, array( 'sandbox.flow.cl', 'www.flow.cl' ), true ) ) {
+	if ( ! eleam_es_url_flow_valida( $respuesta['url'] ) ) {
 		update_post_meta( $donacion_id, '_eleam_estado', 'error_inicio' );
 		update_post_meta( $donacion_id, '_eleam_error_detalle', 'Host inesperado devuelto por Flow.' );
 
@@ -504,7 +823,7 @@ add_action( 'template_redirect', 'eleam_procesar_formulario_donacion' );
 
 /*
  * =============================================================================
- * 4. ENDPOINTS REST: WEBHOOK Y RETORNO DE FLOW
+ * 5. ENDPOINTS REST: WEBHOOKS Y RETORNO DE FLOW
  * =============================================================================
  */
 
@@ -531,12 +850,21 @@ function eleam_registrar_endpoints_flow() {
 			'permission_callback' => '__return_true',
 		)
 	);
+
+	register_rest_route(
+		'eleam/v1',
+		'/flow-suscripcion-webhook',
+		array(
+			'methods'             => WP_REST_Server::CREATABLE,
+			'callback'            => 'eleam_flow_suscripcion_webhook_callback',
+			'permission_callback' => '__return_true',
+		)
+	);
 }
 add_action( 'rest_api_init', 'eleam_registrar_endpoints_flow' );
 
 /**
- * Consulta el estado real en Flow por token y sincroniza el registro en WordPress.
- * Es idempotente: puede ser invocada tanto por el webhook como por la URL de retorno.
+ * Consulta el estado real en Flow por token y sincroniza el registro de pago único en WordPress.
  *
  * @param string $token Token enviado por Flow.
  * @return array|WP_Error
@@ -567,7 +895,6 @@ function eleam_sincronizar_estado_pago_flow( $token ) {
 	);
 	$estado = isset( $mapa_estados[ $status_codigo ] ) ? $mapa_estados[ $status_codigo ] : 'pendiente';
 
-	// Buscar el registro correspondiente en eleam_donacion.
 	$donacion_id = 0;
 	if ( '' !== $commerce_order ) {
 		$encontradas = get_posts(
@@ -616,8 +943,8 @@ function eleam_sincronizar_estado_pago_flow( $token ) {
 			update_post_meta( $donacion_id, '_eleam_fecha_pago', sanitize_text_field( (string) $datos['paymentData']['date'] ) );
 		}
 
-		$nombre           = (string) get_post_meta( $donacion_id, '_eleam_donante_nombre', true );
-		$url_guardada     = (string) get_post_meta( $donacion_id, '_eleam_url_origen', true );
+		$nombre       = (string) get_post_meta( $donacion_id, '_eleam_donante_nombre', true );
+		$url_guardada = (string) get_post_meta( $donacion_id, '_eleam_url_origen', true );
 		if ( '' !== $url_guardada ) {
 			$url_origen = $url_guardada;
 		}
@@ -638,7 +965,7 @@ function eleam_sincronizar_estado_pago_flow( $token ) {
 }
 
 /**
- * Callback del webhook server-to-server de Flow (POST /wp-json/eleam/v1/flow-webhook).
+ * Callback del webhook server-to-server de Flow para pagos únicos.
  *
  * @param WP_REST_Request $request Petición entrante de Flow.
  * @return WP_REST_Response
@@ -666,7 +993,115 @@ function eleam_flow_webhook_callback( WP_REST_Request $request ) {
 }
 
 /**
- * Callback de retorno del donante desde Flow (POST/GET /wp-json/eleam/v1/flow-retorno).
+ * Callback del webhook de planes de suscripción (urlCallback).
+ * Registra en wp-admin cada cuota mensual que el donante paga desde el correo de Flow.
+ *
+ * @param WP_REST_Request $request Petición entrante de Flow.
+ * @return WP_REST_Response
+ */
+function eleam_flow_suscripcion_webhook_callback( WP_REST_Request $request ) {
+	$token = sanitize_text_field( (string) $request->get_param( 'token' ) );
+
+	if ( '' === $token ) {
+		return new WP_REST_Response( array( 'ok' => false, 'error' => 'token_requerido' ), 400 );
+	}
+
+	$cliente = new Eleam_Flow_Client();
+	$datos   = $cliente->obtener_estado_pago( $token );
+
+	if ( is_wp_error( $datos ) ) {
+		return new WP_REST_Response( array( 'ok' => false ), 500 );
+	}
+
+	$status_codigo = isset( $datos['status'] ) ? (int) $datos['status'] : 0;
+	if ( 2 !== $status_codigo ) {
+		return new WP_REST_Response( array( 'ok' => true, 'estado' => 'no_pagada' ), 200 );
+	}
+
+	$flow_order     = isset( $datos['flowOrder'] ) ? sanitize_text_field( (string) $datos['flowOrder'] ) : '';
+	$commerce_order = isset( $datos['commerceOrder'] ) ? sanitize_text_field( (string) $datos['commerceOrder'] ) : '';
+	$monto          = isset( $datos['amount'] ) ? absint( $datos['amount'] ) : 0;
+	$correo_pagador = isset( $datos['payer'] ) ? sanitize_email( (string) $datos['payer'] ) : '';
+	$medio_pago     = ! empty( $datos['paymentData']['media'] ) ? sanitize_text_field( (string) $datos['paymentData']['media'] ) : '';
+	$fecha_pago     = ! empty( $datos['paymentData']['date'] ) ? sanitize_text_field( (string) $datos['paymentData']['date'] ) : current_time( 'mysql' );
+
+	// Evitar duplicar si Flow reenvía el mismo webhook para la misma cuota.
+	if ( '' !== $flow_order ) {
+		$ya_registrada = get_posts(
+			array(
+				'post_type'      => 'eleam_donacion',
+				'post_status'    => 'any',
+				'posts_per_page' => 1,
+				'meta_key'       => '_eleam_flow_order',
+				'meta_value'     => $flow_order,
+				'fields'         => 'ids',
+			)
+		);
+		if ( ! empty( $ya_registrada ) ) {
+			return new WP_REST_Response( array( 'ok' => true, 'duplicado' => true ), 200 );
+		}
+	}
+
+	// Intentar vincular el nombre y actualizar fecha de último pago en la suscripción madre.
+	$nombre_donante = '';
+	if ( '' !== $correo_pagador ) {
+		$suscripciones = get_posts(
+			array(
+				'post_type'      => 'eleam_donacion',
+				'post_status'    => 'any',
+				'posts_per_page' => 1,
+				'orderby'        => 'date',
+				'order'          => 'DESC',
+				'meta_query'     => array(
+					'relation' => 'AND',
+					array(
+						'key'   => '_eleam_frecuencia',
+						'value' => 'mensual',
+					),
+					array(
+						'key'   => '_eleam_donante_correo',
+						'value' => $correo_pagador,
+					),
+				),
+				'fields'         => 'ids',
+			)
+		);
+
+		if ( ! empty( $suscripciones ) ) {
+			$sub_post_id    = (int) $suscripciones[0];
+			$nombre_donante = (string) get_post_meta( $sub_post_id, '_eleam_donante_nombre', true );
+			update_post_meta( $sub_post_id, '_eleam_fecha_pago', $fecha_pago );
+		}
+	}
+
+	$titulo_cuota = '' !== $flow_order ? 'ELEAM-CUOTA-' . $flow_order : 'ELEAM-CUOTA-' . time();
+	$cuota_id     = wp_insert_post(
+		array(
+			'post_type'   => 'eleam_donacion',
+			'post_status' => 'publish',
+			'post_title'  => $titulo_cuota,
+		),
+		true
+	);
+
+	if ( ! is_wp_error( $cuota_id ) ) {
+		update_post_meta( $cuota_id, '_eleam_donante_nombre', $nombre_donante );
+		update_post_meta( $cuota_id, '_eleam_donante_correo', $correo_pagador );
+		update_post_meta( $cuota_id, '_eleam_monto', $monto );
+		update_post_meta( $cuota_id, '_eleam_frecuencia', 'mensual_cuota' );
+		update_post_meta( $cuota_id, '_eleam_estado', 'pagada' );
+		update_post_meta( $cuota_id, '_eleam_commerce_order', $commerce_order );
+		update_post_meta( $cuota_id, '_eleam_flow_order', $flow_order );
+		update_post_meta( $cuota_id, '_eleam_medio_pago', $medio_pago );
+		update_post_meta( $cuota_id, '_eleam_fecha_pago', $fecha_pago );
+		update_post_meta( $cuota_id, '_eleam_entorno', $cliente->obtener_entorno() );
+	}
+
+	return new WP_REST_Response( array( 'ok' => true, 'estado' => 'pagada' ), 200 );
+}
+
+/**
+ * Callback de retorno del donante desde Flow tras un pago único.
  * Verifica el pago en Flow y redirige con 303 hacia /contribuye/ para mostrar el modal.
  *
  * @param WP_REST_Request $request Petición de retorno.
@@ -713,6 +1148,7 @@ function eleam_flow_retorno_callback( WP_REST_Request $request ) {
 		case 'pagada':
 			$payload = array(
 				'tipo'       => 'exito',
+				'modalidad'  => 'una-vez',
 				'titulo'     => __( '¡Muchas gracias por tu aporte!', 'eleam-theme' ),
 				'mensaje'    => __( 'Tu donación al ELEAM San Francisco fue procesada correctamente. Hemos enviado el comprobante a tu correo electrónico.', 'eleam-theme' ),
 				'nombre'     => $resultado['nombre'],
@@ -724,6 +1160,7 @@ function eleam_flow_retorno_callback( WP_REST_Request $request ) {
 		case 'pendiente':
 			$payload = array(
 				'tipo'       => 'pendiente',
+				'modalidad'  => 'una-vez',
 				'titulo'     => __( 'Tu aporte está pendiente de confirmación', 'eleam-theme' ),
 				'mensaje'    => __( 'Flow aún está validando el pago. Una vez confirmado, recibirás el comprobante en tu correo electrónico.', 'eleam-theme' ),
 				'nombre'     => $resultado['nombre'],

@@ -3,12 +3,15 @@
  * - Botones de frecuencia y monto: solo uno activo por grupo (aria-pressed).
  * - Guarda la elección en los campos ocultos "frecuencia" y "monto".
  * - "Otro monto" muestra un campo numérico.
+ * - "Mensual" muestra el aviso de cobro por correo sin cargos automáticos.
  * - Previene doble envío y abre automáticamente el modal de resultado al volver de Flow.
  */
 (function () {
   document.querySelectorAll('.formulario-aporte').forEach(function (formulario) {
     var campoOtro = formulario.querySelector('#campo-otro-monto');
     var inputOtro = formulario.querySelector('#otro-monto');
+    var avisoMensual = formulario.querySelector('#aviso-cobro-mensual');
+    var inputFrecuencia = formulario.querySelector('input[type="hidden"][name="frecuencia"]');
     var botonEnviar = formulario.querySelector('button[type="submit"]');
     var htmlOriginalBoton = botonEnviar ? botonEnviar.innerHTML : '';
 
@@ -27,6 +30,10 @@
         var valor = boton.getAttribute('data-valor');
         if (oculto) oculto.value = valor;
 
+        if (nombre === 'frecuencia' && avisoMensual) {
+          avisoMensual.hidden = valor !== 'mensual';
+        }
+
         if (nombre === 'monto' && campoOtro && inputOtro) {
           var esOtro = valor === 'otro';
           campoOtro.hidden = !esOtro;
@@ -39,7 +46,12 @@
     formulario.addEventListener('submit', function () {
       if (!botonEnviar || botonEnviar.disabled) return;
       botonEnviar.disabled = true;
-      var textoEnviando = botonEnviar.getAttribute('data-texto-enviando') || 'Procesando…';
+
+      var esMensual = inputFrecuencia && inputFrecuencia.value === 'mensual';
+      var textoEnviando = esMensual
+        ? (botonEnviar.getAttribute('data-texto-enviando-mensual') || 'Activando aporte mensual…')
+        : (botonEnviar.getAttribute('data-texto-enviando') || 'Procesando…');
+
       botonEnviar.textContent = textoEnviando;
     });
 
