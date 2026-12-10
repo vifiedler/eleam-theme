@@ -14,8 +14,8 @@ if ($titulo ==='' && $texto===''){
     return;
 }
 ?>
-<section class="seccion" aria-labelledby="titulo-contribucion-inicio">
-    <div class="container d-flex gap-1">
+<section class="seccion container" aria-labelledby="titulo-contribucion-inicio">
+    <div class="row">
         
         <div class="col-md-9">
             <?php if ($titulo !== ''): ?>
