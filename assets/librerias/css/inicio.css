@@ -207,38 +207,7 @@ section.banner-contribucion .banner-contribucion__lista li:nth-child(3)::before 
   background-color: #d17449;
 }
 
-section.banner-contribucion .wp-block-buttons {
-  margin: 0 !important;
-}
 
-section.banner-contribucion .boton-primario {
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  background-color: #b43e14 !important;
-  color: #ffffff !important;
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
-  font-size: 13px !important;
-  font-weight: 700 !important;
-  line-height: 1 !important;
-  padding: 13px 38px !important;
-  border-radius: 6px !important;
-  border: none !important;
-  text-decoration: none !important;
-  transition: background-color 0.2s ease, transform 0.15s ease;
-}
-
-section.banner-contribucion .boton-primario::after {
-  content: "\2192";
-  font-size: 14px;
-  font-weight: 600;
-}
-
-section.banner-contribucion .boton-primario:hover {
-  background-color: #96320e !important;
-  color: #ffffff !important;
-}
 
 section.banner-contribucion .banner-contribucion__tarjeta-imagen {
   background-color: #f4ece3 !important;
