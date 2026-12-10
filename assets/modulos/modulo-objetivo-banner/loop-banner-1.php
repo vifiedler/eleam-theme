@@ -14,7 +14,7 @@ if ($titulo ==='' && $texto===''){
     return;
 }
 ?>
-<section class="banner-contribucion wp-block-group" aria-labelledby="titulo-contribucion-inicio">
+<section class="container wp-block-group" aria-labelledby="titulo-contribucion-inicio">
     <div class="contenedor-contenido wp-block-columns are-vertically-aligned-center">
         
         <div class="banner-contribucion__contenido wp-block-column is-vertically-aligned-center">
