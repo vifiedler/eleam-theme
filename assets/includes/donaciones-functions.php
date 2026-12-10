@@ -408,7 +408,9 @@ function eleam_exportar_donaciones_csv() {
 			'Fecha de pago',
 			'Entorno',
 		),
-		$delimitador
+		$delimitador,
+		'"',
+		''
 	);
 
 	foreach ( $ids as $post_id ) {
@@ -429,7 +431,7 @@ function eleam_exportar_donaciones_csv() {
 			get_post_meta( $post_id, '_eleam_entorno', true ),
 		);
 
-		fputcsv( $salida, array_map( 'eleam_sanitizar_celda_csv', $fila ), $delimitador );
+		fputcsv( $salida, array_map( 'eleam_sanitizar_celda_csv', $fila ), $delimitador, '"', '' );
 	}
 
 	fclose( $salida );
