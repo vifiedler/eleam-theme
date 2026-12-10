@@ -15,7 +15,7 @@ $texto_consultas = eleam_inicio_texto('descripcion_consultas', $contacto_id);
 $titulo_formulario = eleam_inicio_texto('titulo_formulario_contacto', $contacto_id, 'Formulario de contacto');
 $formulario = eleam_inicio_formulario_cf7();
 ?>
-<section class="seccion seccion-crema" aria-labelledby="<?php echo esc_attr($titulo_id); ?>">
+<section class="seccion seccion-crema" aria-labelledby="<?php echo esc_attr($titulo_id); ?>" id="contacto">
     <div class="container">
         <div class="row align-items-stretch">
             <div class="col-lg">
