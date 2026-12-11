@@ -300,7 +300,7 @@ $resultado_donacion = function_exists('eleam_obtener_resultado_donacion_actual')
 								<button type="button" class="btn-close" data-bs-dismiss="modal"
 									aria-label="<?php esc_attr_e('Cerrar', 'eleam-theme'); ?>"></button>
 							</div>
-							<div class="modal-body text-center px-4 pb-4">
+							<div class="modal-body text-start px-4 pb-4">
 								<div class="mb-3" aria-hidden="true">
 									<i class="bi <?php echo esc_attr($clase_icono); ?> fs-1"></i>
 								</div>
