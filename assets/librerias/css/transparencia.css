@@ -1,21 +1,272 @@
 /* Ajustes acotados a Transparencia. Se conservan las clases base de componentes.css. */
-.transparencia-lista-documentos { display: grid; gap: 16px; }
-.transparencia-bloque-documentos { scroll-margin-top: 100px; }
-#aportes, #transferencias, #directorio, #profesionales { scroll-margin-top: 100px; }
-.transparencia-sin-datos { padding: 20px 24px; border: 1px solid var(--eleam-borde); border-radius: 8px; }
-.transparencia-tabla-vacia { padding: 20px 12px !important; text-align: center !important; }
-.transparencia-subtitulo-equipo { margin: 32px 0 20px; }
-.transparencia-bloque-equipo + .transparencia-subtitulo-equipo { margin-top: 48px; }
-.transparencia-directorio .tarjeta, .transparencia-profesionales .tarjeta { height: 100%; overflow: hidden; }
-.transparencia-directorio .card-body, .transparencia-profesionales .card-body { gap: 8px; }
-.transparencia-directorio .card-body p, .transparencia-profesionales .card-body p { margin-bottom: 0; }
-.transparencia-directorio .card-body small, .transparencia-profesionales .card-body small { display: block; }
-.transparencia-retrato-vacio { height: 260px; display: grid; place-items: center; background: var(--eleam-arena); border-bottom: 8px solid var(--eleam-verde); }
-.transparencia-retrato-vacio .bi { font-size: 4rem; color: var(--eleam-azul); opacity: .6; }
-.transparencia-directorio .tarjeta-directorio-destacada .transparencia-retrato-vacio { height: 318px; }
-.transparencia-profesionales .tarjeta-directorio h4 { font-size: 1.15rem; }
+.transparencia-lista-documentos {
+  display: grid;
+  gap: 16px;
+}
+
+.transparencia-bloque-documentos {
+  scroll-margin-top: 100px;
+}
+
+#aportes,
+#transferencias,
+#directorio,
+#profesionales {
+  scroll-margin-top: 100px;
+}
+
+.transparencia-sin-datos {
+  padding: 20px 24px;
+  border: 1px solid var(--eleam-borde);
+  border-radius: 8px;
+}
+
+.transparencia-tabla-vacia {
+  padding: 20px 12px !important;
+  text-align: center !important;
+}
+
+.transparencia-subtitulo-equipo {
+  margin: 32px 0 20px;
+}
+
+.transparencia-bloque-equipo+.transparencia-subtitulo-equipo {
+  margin-top: 48px;
+}
+
+.transparencia-directorio .tarjeta,
+.transparencia-profesionales .tarjeta {
+  height: 100%;
+  overflow: hidden;
+}
+
+.transparencia-directorio .card-body,
+.transparencia-profesionales .card-body {
+  gap: 8px;
+}
+
+.transparencia-directorio .card-body p,
+.transparencia-profesionales .card-body p {
+  margin-bottom: 0;
+}
+
+.transparencia-directorio .card-body small,
+.transparencia-profesionales .card-body small {
+  display: block;
+}
+
+.transparencia-retrato-vacio {
+  height: 260px;
+  display: grid;
+  place-items: center;
+  background: var(--eleam-arena);
+  border-bottom: 8px solid var(--eleam-verde);
+}
+
+.transparencia-retrato-vacio .bi {
+  font-size: 4rem;
+  color: var(--eleam-azul);
+  opacity: .6;
+}
+
+.transparencia-directorio .tarjeta-directorio-destacada .transparencia-retrato-vacio {
+  height: 318px;
+}
+
+.transparencia-profesionales .tarjeta-directorio h4 {
+  font-size: 1.15rem;
+}
+
 @media (max-width: 767.98px) {
-  .transparencia-navegacion { justify-content: flex-start; }
-  .transparencia-navegacion a { min-width: 0; }
-  .transparencia-retrato-vacio { height: 220px; }
+  .transparencia-navegacion {
+    justify-content: flex-start;
+  }
+
+  .transparencia-navegacion a {
+    min-width: 0;
+  }
+
+  .transparencia-retrato-vacio {
+    height: 220px;
+  }
+}
+
+
+
+
+
+
+/* 1. Franja exterior crema claro */
+.eleam-aporte-franja {
+  background-color: #FCF8F4;
+  padding: 36px 16px;
+  width: 100%;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* 2. Caja blanca interior */
+.eleam-aporte-tarjeta.container {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 22px 26px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  text-align: left;
+}
+
+.eleam-aporte-tarjeta .row {
+  align-items: stretch;
+}
+
+.eleam-aporte-tarjeta .col-md-7 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.eleam-aporte-tarjeta .col-md-5 {
+  display: flex;
+}
+
+/* Título principal */
+.eleam-aporte__encabezado {
+  color: #163252;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px 0;
+}
+
+/* Descripción */
+.eleam-aporte__bajada {
+  color: #546575;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.55;
+  margin: 0 0 14px 0;
+}
+
+.eleam-aporte__bajada strong,
+.eleam-aporte__bajada span {
+  color: #163252;
+  font-weight: 600;
+}
+
+/* Lista de beneficios */
+.eleam-aporte__beneficios {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px 0;
+}
+
+.eleam-aporte__beneficio-item {
+  position: relative;
+  padding-left: 16px;
+  color: #163252;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 7px;
+}
+
+.eleam-aporte__beneficio-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.eleam-aporte__beneficio-item:nth-child(1)::before {
+  background-color: #0e7c7b;
+}
+
+.eleam-aporte__beneficio-item:nth-child(2)::before {
+  background-color: #7cc6a4;
+}
+
+.eleam-aporte__beneficio-item:nth-child(3)::before {
+  background-color: #d17449;
+}
+
+/* Botón CTA */
+.eleam-aporte__accion {
+  margin: 0;
+}
+
+.eleam-aporte__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: #b43e14;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 13px 38px;
+  border-radius: 6px;
+  border: none;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+
+
+.eleam-aporte__cta:hover,
+.eleam-aporte__cta:focus {
+  background-color: #96320e;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* 3. Caja beige derecha */
+.eleam-aporte__ilustracion-caja {
+  background-color: #f4ece3;
+  border-radius: 8px;
+  padding: 18px 24px 16px 24px;
+  margin: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.eleam-aporte__ilustracion-img {
+  max-width: 245px;
+  width: 100%;
+  height: auto;
+  margin: 0 auto 10px auto;
+  display: block;
+}
+
+.eleam-aporte__pie-foto {
+  color: #0e7c7b;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* Responsivo móvil */
+@media (max-width: 767.98px) {
+  .eleam-aporte-franja {
+    padding: 24px 12px;
+  }
+
+  .eleam-aporte-tarjeta.container {
+    padding: 20px;
+  }
+
+  .eleam-aporte-tarjeta .col-md-5 {
+    margin-top: 20px;
+  }
 }
