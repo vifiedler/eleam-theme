@@ -20,50 +20,56 @@ if ($titulo === '' && $texto === '') {
 }
 ?>
 
-<section class="seccion container eleam-aporte" aria-labelledby="titulo-contribucion-inicio">
-    <div class="row align-items-center">
-        
-        <div class="col-md-7">
-            <?php if ($titulo !== ''): ?>
-                <h2 id="titulo-contribucion-inicio" class="eleam-aporte__encabezado wp-block-heading">
-                    <?php echo esc_html($titulo); ?>
-                </h2>
-            <?php endif; ?>
+<!-- 1. Franja exterior color crema -->
+<section class="eleam-aporte-franja" aria-labelledby="titulo-contribucion-inicio">
+    
+    <!-- 2. Caja blanca interior (usa .container de Bootstrap) -->
+    <div class="container eleam-aporte-tarjeta">
+        <div class="row align-items-center">
+            
+            <div class="col-md-7">
+                <?php if ($titulo !== ''): ?>
+                    <h2 id="titulo-contribucion-inicio" class="eleam-aporte__encabezado wp-block-heading">
+                        <?php echo esc_html($titulo); ?>
+                    </h2>
+                <?php endif; ?>
 
-            <?php if ($texto !== ''): ?>
-                <p class="eleam-aporte__bajada">
-                    <?php echo esc_html($texto); ?>
-                </p>
-            <?php endif; ?>
+                <?php if ($texto !== ''): ?>
+                    <p class="eleam-aporte__bajada">
+                        <?php echo esc_html($texto); ?>
+                    </p>
+                <?php endif; ?>
 
-            <?php if (!empty($items)): ?>
-                <ul class="eleam-aporte__beneficios wp-block-list">
-                    <?php foreach ($items as $item): ?>
-                        <li class="eleam-aporte__beneficio-item"><?php echo esc_html($item); ?></li>
-                    <?php endforeach; ?>
-                </ul>
-            <?php endif; ?>
+                <?php if (!empty($items)): ?>
+                    <ul class="eleam-aporte__beneficios wp-block-list">
+                        <?php foreach ($items as $item): ?>
+                            <li class="eleam-aporte__beneficio-item"><?php echo esc_html($item); ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
 
-            <div class="eleam-aporte__accion wp-block-buttons">
-                <div class="wp-block-button">
-                    <?php eleam_inicio_boton($boton, 'eleam-aporte__cta wp-block-button__link wp-element-button'); ?>
+                <div class="eleam-aporte__accion wp-block-buttons">
+                    <div class="wp-block-button">
+                        <?php eleam_inicio_boton($boton, 'eleam-aporte__cta wp-block-button__link wp-element-button'); ?>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="col-md-5">
-            <figure class="eleam-aporte__ilustracion-caja wp-block-image">
-                <?php if (!empty($imagen)): ?>
-                    <?php echo wp_get_attachment_image(is_array($imagen) ? $imagen['ID'] : $imagen, 'large', false, ['class' => 'eleam-aporte__ilustracion-img']); ?>
-                <?php endif; ?>
-                
-                <?php if ($epigrafe !== ''): ?>
-                    <figcaption class="eleam-aporte__pie-foto wp-element-caption">
-                        <?php echo esc_html($epigrafe); ?>
-                    </figcaption>
-                <?php endif; ?>
-            </figure>
-        </div>
+            <!-- 3. Caja beige derecha con ilustración -->
+            <div class="col-md-5">
+                <figure class="eleam-aporte__ilustracion-caja wp-block-image">
+                    <?php if (!empty($imagen)): ?>
+                        <?php echo wp_get_attachment_image(is_array($imagen) ? $imagen['ID'] : $imagen, 'large', false, ['class' => 'eleam-aporte__ilustracion-img']); ?>
+                    <?php endif; ?>
+                    
+                    <?php if ($epigrafe !== ''): ?>
+                        <figcaption class="eleam-aporte__pie-foto wp-element-caption">
+                            <?php echo esc_html($epigrafe); ?>
+                        </figcaption>
+                    <?php endif; ?>
+                </figure>
+            </div>
 
+        </div>
     </div>
 </section>

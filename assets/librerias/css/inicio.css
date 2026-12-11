@@ -98,25 +98,29 @@
 
 
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
 
-/* Contenedor tarjeta */
-section.eleam-aporte.container {
+/* 1. Franja exterior crema claro */
+.eleam-aporte-franja {
+    background-color: #f9f5f0;
+    padding: 36px 16px;
+    width: 100%;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* 2. Caja blanca interior */
+.eleam-aporte-tarjeta.container {
     background-color: #ffffff;
     border-radius: 8px;
     padding: 22px 26px;
-    margin-top: 32px;
-    margin-bottom: 32px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     text-align: left;
 }
 
-.eleam-aporte .row {
+.eleam-aporte-tarjeta .row {
     align-items: stretch;
 }
 
-.eleam-aporte .col-md-7 {
+.eleam-aporte-tarjeta .col-md-7 {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -124,7 +128,7 @@ section.eleam-aporte.container {
     padding-bottom: 6px;
 }
 
-.eleam-aporte .col-md-5 {
+.eleam-aporte-tarjeta .col-md-5 {
     display: flex;
 }
 
@@ -225,7 +229,7 @@ section.eleam-aporte.container {
     text-decoration: none;
 }
 
-/* Tarjeta derecha */
+/* 3. Caja beige derecha */
 .eleam-aporte__ilustracion-caja {
     background-color: #f4ece3;
     border-radius: 8px;
@@ -259,10 +263,13 @@ section.eleam-aporte.container {
 
 /* Responsivo móvil */
 @media (max-width: 767.98px) {
-    section.eleam-aporte.container {
+    .eleam-aporte-franja {
+        padding: 24px 12px;
+    }
+    .eleam-aporte-tarjeta.container {
         padding: 20px;
     }
-    .eleam-aporte .col-md-5 {
+    .eleam-aporte-tarjeta .col-md-5 {
         margin-top: 20px;
     }
 }
