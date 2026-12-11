@@ -17,7 +17,6 @@ get_header();
         <div id="contenido">
             <?php get_template_part('assets/modulos/modulo-contacto/loop-hero'); ?>
             <?php get_template_part('assets/modulos/modulo-objetivo-banner/loop-banner-1'); ?>
-
             <?php get_template_part('assets/modulos/modulo-contacto/loop-seccion-formulario'); ?>
             <?php get_template_part('assets/modulos/modulo-comun/loop-banner'); ?>
         </div>
