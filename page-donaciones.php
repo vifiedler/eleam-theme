@@ -159,12 +159,10 @@ $resultado_donacion = function_exists('eleam_obtener_resultado_donacion_actual')
 								<input type="hidden" name="eleam_accion" value="iniciar_donacion">
 								<input type="hidden" name="frecuencia" value="una-vez">
 								<input type="hidden" name="monto" value="<?php echo esc_attr($monto_inicial); ?>">
-								<input type="hidden" name="monto" value="<?php echo esc_attr($monto_inicial); ?>">
 
 								<div class="visually-hidden" aria-hidden="true">
-									<label for="eleam-sitio-web">
-										<?php esc_html_e('Dejar este campo en blanco', 'eleam-theme'); ?>
-									</label>
+									<label
+										for="eleam-sitio-web"><?php esc_html_e('Dejar este campo en blanco', 'eleam-theme'); ?></label>
 									<input type="text" id="eleam-sitio-web" name="eleam_sitio_web" value="" tabindex="-1"
 										autocomplete="off">
 								</div>
@@ -207,8 +205,9 @@ $resultado_donacion = function_exists('eleam_obtener_resultado_donacion_actual')
 									<div class="campo-formulario mt-3" id="campo-otro-monto" hidden>
 										<label class="form-label"
 											for="otro-monto"><?php esc_html_e('Monto en pesos (CLP)', 'eleam-theme'); ?></label>
-										<input class="form-control" type="number" id="otro-monto" name="otro_monto"
-											min="1000" step="1000" inputmode="numeric">
+										<input class="form-control" type="text" id="otro-monto" name="otro_monto"
+											inputmode="numeric"
+											placeholder="<?php esc_attr_e('Ej: 25000', 'eleam-theme'); ?>" disabled>
 									</div>
 								</fieldset>
 
@@ -339,15 +338,13 @@ $resultado_donacion = function_exists('eleam_obtener_resultado_donacion_actual')
 										<?php endif; ?>
 										<?php if (!empty($resultado_donacion['flow_order'])): ?>
 											<div class="d-flex justify-content-between py-1">
-												<span
-													class="text-muted"><?php esc_html_e('N° de orden Flow', 'eleam-theme'); ?></span>
+												<span class="text-muted"><?php esc_html_e('N° de orden Flow', 'eleam-theme'); ?></span>
 												<strong>#<?php echo esc_html($resultado_donacion['flow_order']); ?></strong>
 											</div>
 										<?php endif; ?>
 										<?php if (!empty($resultado_donacion['subscription_id'])): ?>
 											<div class="d-flex justify-content-between py-1">
-												<span
-													class="text-muted"><?php esc_html_e('ID de suscripción', 'eleam-theme'); ?></span>
+												<span class="text-muted"><?php esc_html_e('ID de suscripción', 'eleam-theme'); ?></span>
 												<strong><?php echo esc_html($resultado_donacion['subscription_id']); ?></strong>
 											</div>
 										<?php endif; ?>
