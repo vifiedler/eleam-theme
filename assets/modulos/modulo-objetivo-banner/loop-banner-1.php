@@ -5,21 +5,28 @@ defined('ABSPATH') || exit;
 $titulo   = eleam_inicio_texto('titulo_del_banner1');
 $texto    = eleam_inicio_texto('descripcion_banner1');
 $boton    = eleam_inicio_enlace('boton_enlace_banner1', '/contribuye/', 'Contribuye');
-$items    = function_exists('get_field') ? get_field('punto1') : [];  
-$items    = function_exists('get_field') ? get_field('punto2') : [];  
-$items    = function_exists('get_field') ? get_field('punto3') : [];  
+
+// Obtenemos los 3 campos individuales de SCF y filtramos los que estén vacíos
+$items = array_filter([
+    eleam_inicio_texto('punto1'),
+    eleam_inicio_texto('punto2'),
+    eleam_inicio_texto('punto3'),
+]);
+
 $imagen   = function_exists('get_field') ? get_field('imagen_banner1') : null; 
 $epigrafe = eleam_inicio_texto('epigrafe_banner') ?: 'ROPA DE CAMA Y DESCANSO';
-if ($titulo ==='' && $texto===''){
+
+if ($titulo === '' && $texto === '') {
     return;
 }
 ?>
-<section class="seccion container" aria-labelledby="titulo-contribucion-inicio">
-    <div class="row">
+
+<section class="seccion container banner-contribucion" aria-labelledby="titulo-contribucion-inicio">
+    <div class="row align-items-center">
         
-        <div class="col-md-9">
+        <div class="col-md-7">
             <?php if ($titulo !== ''): ?>
-                <h2 id="titulo-contribucion-inicio" class="wp-block-heading">
+                <h2 id="titulo-contribucion-inicio" class="banner-contribucion__titulo wp-block-heading">
                     <?php echo esc_html($titulo); ?>
                 </h2>
             <?php endif; ?>
@@ -30,31 +37,25 @@ if ($titulo ==='' && $texto===''){
                 </p>
             <?php endif; ?>
 
-            <ul class="banner-contribucion__lista wp-block-list">
-                <?php if (!empty($items) && is_array($items)): ?>
+            <?php if (!empty($items)): ?>
+                <ul class="banner-contribucion__lista wp-block-list">
                     <?php foreach ($items as $item): ?>
-                        <li><?php echo esc_html($item['texto_item']); ?></li>
+                        <li class="banner-contribucion__item"><?php echo esc_html($item); ?></li>
                     <?php endforeach; ?>
-                <?php else: ?>
-                    <li>Sábanas de algodón</li>
-                    <li>Cubrecamas térmicos</li>
-                    <li>Almohadas ergonómicas</li>
-                <?php endif; ?>
-            </ul>
+                </ul>
+            <?php endif; ?>
 
             <div class="wp-block-buttons">
                 <div class="wp-block-button">
-                    <?php eleam_inicio_boton($boton, 'boton-primario wp-block-button__link wp-element-button'); ?>
+                    <?php eleam_inicio_boton($boton, 'banner-contribucion__boton wp-block-button__link wp-element-button'); ?>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-3">
+        <div class="col-md-5">
             <figure class="banner-contribucion__tarjeta-imagen wp-block-image">
                 <?php if (!empty($imagen)): ?>
                     <?php echo wp_get_attachment_image(is_array($imagen) ? $imagen['ID'] : $imagen, 'large', false, ['class' => 'banner-contribucion__img']); ?>
-                <?php else: ?>
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/ilustracion-cama.svg'); ?>" alt="<?php echo esc_attr($epigrafe); ?>" class="banner-contribucion__img">
                 <?php endif; ?>
                 
                 <?php if ($epigrafe !== ''): ?>
