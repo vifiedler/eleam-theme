@@ -83,6 +83,7 @@ function css_functions() {
 	$es_infraestructura = is_page_template( 'page-infraestructura.php' ) || is_page( 'infraestructura' );
 	$es_contribuye = is_page_template( 'page-donaciones.php' ) || is_page( 30 ) || is_page( 'contribuye' ) || is_page( 'donaciones' );
 	$es_taller = is_singular( 'post' ) && has_term( 'talleres', 'category', get_queried_object_id() );
+    $es_nosotros = is_page_template( 'page-nosotros.php' ) || is_page( 'quienes-somos' );
 
 	if ( $es_contacto ) {
 		$ruta = '/assets/librerias/css/inicio.css';
@@ -95,7 +96,7 @@ function css_functions() {
 		);
 	}
 
-	if ( $es_actividades || $es_taller ) {
+	if ( $es_actividades || $es_taller || $es_nosotros ) {
 		$ruta = '/assets/librerias/css/actividades.css';
 		wp_enqueue_style(
 			'actividades-css',
