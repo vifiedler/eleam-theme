@@ -1,11 +1,6 @@
 <?php
 /**
  * Template Name: Transparencia
- *
- * Página de Transparencia: exclusivamente estructura y llamadas a loops.
- * La recuperación de SCF y el marcado se mantienen en los módulos.
- *
- * @package eleam-theme
  */
 defined('ABSPATH') || exit;
 get_header();
@@ -15,15 +10,14 @@ get_header();
         the_post(); ?>
         <div id="contenido">
             <?php get_template_part('assets/modulos/modulo-transparencia/loop-hero'); ?>
-                <?php get_template_part('assets/modulos/modulo-objetivo-banner/loop-banner-1'); ?>
-
+            <?php get_template_part('assets/modulos/modulo-objetivo-banner/loop-banner-1'); ?>
             <?php get_template_part('assets/modulos/modulo-transparencia/loop-documentacion'); ?>
+            <?php if (function_exists('eleam_transparencia_gastos')) { eleam_transparencia_gastos(); } ?>
             <?php get_template_part('assets/modulos/modulo-transparencia/loop-aportes'); ?>
-            <!-- <?php get_template_part('assets/modulos/modulo-transparencia/loop-transferencias'); ?> -->
             <?php get_template_part('assets/modulos/modulo-transparencia/loop-directorio'); ?>
             <?php get_template_part('assets/modulos/modulo-transparencia/loop-profesionales'); ?>
             <?php get_template_part('assets/modulos/modulo-comun/loop-banner'); ?>
-            </div>
+        </div>
     <?php endwhile; ?>
 </main>
 <?php get_footer(); ?>
