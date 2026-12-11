@@ -220,11 +220,7 @@
   transition: background-color 0.2s ease;
 }
 
-.eleam-aporte__cta::after {
-  content: "\2192";
-  font-size: 14px;
-  font-weight: 600;
-}
+
 
 .eleam-aporte__cta:hover,
 .eleam-aporte__cta:focus {
