@@ -152,3 +152,93 @@ function eleam_transparencia_encolar_css() {
     wp_enqueue_style('eleam-transparencia', get_template_directory_uri() . $ruta, array('componentes-css'), file_exists(get_template_directory() . $ruta) ? (string) filemtime(get_template_directory() . $ruta) : null);
 }
 add_action('wp_enqueue_scripts', 'eleam_transparencia_encolar_css', 30);
+
+/**
+ * Sección "En qué se usan los recursos".
+ * Uso en page-transparencia.php: eleam_transparencia_gastos();
+ * Se puede editar con SCF: repetidor "tabla_gastos" (categoria_gasto, monto_gasto, detalle_gasto)
+ * y texto "periodo_gastos". Si el repetidor está vacío se muestran las cifras de abajo.
+ */
+function eleam_transparencia_gastos($post_id = false) {
+    $filas = eleam_transparencia_filas('tabla_gastos', $post_id);
+    $periodo = eleam_transparencia_texto('periodo_gastos', $post_id);
+    if (!$filas) {
+        $periodo = 'diciembre 2025 y enero, marzo, abril, mayo y junio 2026';
+        $filas = array(
+            array('categoria_gasto' => 'Alimentación', 'monto_gasto' => 6526928, 'detalle_gasto' => 'Pan, leche, avena, mermeladas, arroz, fideos, jugos y postres.'),
+            array('categoria_gasto' => 'Aseo y limpieza', 'monto_gasto' => 4116965, 'detalle_gasto' => 'Cloro, lavaloza, detergente, papel higiénico, traperos y bolsas de basura.'),
+            array('categoria_gasto' => 'Pañales y cuidado personal', 'monto_gasto' => 404678, 'detalle_gasto' => 'Pañales y otros artículos de higiene para los residentes.'),
+            array('categoria_gasto' => 'Insumos médicos', 'monto_gasto' => 367591, 'detalle_gasto' => 'Gasas, suero fisiológico, apósitos y lancetas.'),
+            array('categoria_gasto' => 'Menaje de cocina', 'monto_gasto' => 224990, 'detalle_gasto' => 'Una licuadora para la cocina del hogar.'),
+        );
+    }
+
+    $gastos = array();
+    foreach ($filas as $fila) {
+        $nombre = isset($fila['categoria_gasto']) ? trim((string) $fila['categoria_gasto']) : '';
+        $monto = isset($fila['monto_gasto']) ? (int) str_replace(array('.', ' ', '$'), '', (string) $fila['monto_gasto']) : 0;
+        if ($nombre !== '' && $monto > 0) {
+            $gastos[] = array($nombre, $monto, isset($fila['detalle_gasto']) ? trim((string) $fila['detalle_gasto']) : '');
+        }
+    }
+    $total = array_sum(array_column($gastos, 1));
+    if (!$total) {
+        return;
+    }
+
+    $colores = array(
+        'var(--eleam-azul)',
+        'var(--eleam-verde)',
+        'color-mix(in srgb, var(--eleam-azul) 55%, white)',
+        'color-mix(in srgb, var(--eleam-verde) 50%, white)',
+        'color-mix(in srgb, var(--eleam-azul) 25%, white)',
+    );
+    $iconos = array('bi-basket', 'bi-droplet', 'bi-heart', 'bi-bandaid', 'bi-cup-hot');
+    $tramos = array();
+    $inicio = 0;
+    foreach ($gastos as $i => $gasto) {
+        $fin = $inicio + $gasto[1] * 100 / $total;
+        $tramos[] = sprintf('%s %.2F%% %.2F%%', $colores[$i % 5], $inicio, $fin);
+        $inicio = $fin;
+    }
+    ?>
+    <section id="gastos" class="transparencia-gastos py-5">
+        <div class="container">
+            <h2>¿En qué se usan los recursos?</h2>
+            <?php if ($periodo !== ''): ?>
+                <p>Compras con factura incluidas en las rendiciones de <?php echo esc_html($periodo); ?>.</p>
+            <?php endif; ?>
+
+            <div class="transparencia-gastos-resumen">
+                <div class="transparencia-dona" style="background: conic-gradient(<?php echo esc_attr(implode(', ', $tramos)); ?>);" aria-hidden="true">
+                    <div><strong><?php echo esc_html(eleam_transparencia_monto($total)); ?></strong><span>en compras rendidas</span></div>
+                </div>
+                <ul class="transparencia-gastos-leyenda">
+                    <?php foreach ($gastos as $i => $gasto): ?>
+                        <li>
+                            <i style="background: <?php echo esc_attr($colores[$i % 5]); ?>;"></i>
+                            <span><?php echo esc_html($gasto[0]); ?></span>
+                            <strong><?php echo esc_html(number_format($gasto[1] * 100 / $total, 1, ',', '.')); ?>%</strong>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+
+            <div class="transparencia-gastos-tarjetas">
+                <?php foreach ($gastos as $i => $gasto): ?>
+                    <article class="card tarjeta">
+                        <div class="card-body">
+                            <span class="bi <?php echo esc_attr($iconos[$i % 5]); ?>" aria-hidden="true"></span>
+                            <strong><?php echo esc_html(eleam_transparencia_monto($gasto[1])); ?></strong>
+                            <h3><?php echo esc_html($gasto[0]); ?></h3>
+                            <?php if ($gasto[2] !== ''): ?><p><?php echo esc_html($gasto[2]); ?></p><?php endif; ?>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+
+            <p class="transparencia-gastos-nota">Incluye solo compras con factura. No considera remuneraciones, honorarios, servicios básicos ni otros gastos, por lo que no representa el costo total de funcionamiento del hogar.</p>
+        </div>
+    </section>
+    <?php
+}
