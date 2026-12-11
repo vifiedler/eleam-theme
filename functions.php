@@ -240,3 +240,31 @@ function eleam_obtener_detalle_taller(WP_REST_Request $request)
 		)
 	);
 }
+/**
+ * Oculta el editor de contenido en las páginas que se gestionan solo con campos SCF.
+ * Mantiene el título y los campos personalizados.
+ */
+function eleam_ocultar_editor_en_paginas_scf()
+{
+	$post_id = absint($_GET['post'] ?? $_POST['post_ID'] ?? 0);
+
+	if (!$post_id) {
+		return;
+	}
+
+	$slugs = array(
+		'inicio',
+		'quienes-somos',
+		'infraestructura',
+		'actividades',
+		'capellania',
+		'transparencia',
+		'contacto',
+		'contribuye',
+	);
+
+	if (in_array(get_post_field('post_name', $post_id), $slugs, true)) {
+		remove_post_type_support('page', 'editor');
+	}
+}
+add_action('admin_init', 'eleam_ocultar_editor_en_paginas_scf');
