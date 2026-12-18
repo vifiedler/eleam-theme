@@ -1,0 +1,79 @@
+/* Página 404 · Hogar San Francisco. */
+body.error404 .site > .site-main {
+    display: flex;
+    flex-direction: column;
+}
+
+.eleam-error-404 {
+    flex: 1 0 auto;
+    display: grid;
+    place-items: center;
+    min-height: 440px;
+    padding-block: clamp(56px, 7vw, 104px);
+    background: var(--eleam-crema);
+    text-align: center;
+}
+
+.eleam-error-404-contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.eleam-error-404-codigo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    color: var(--eleam-azul);
+    font-size: clamp(5rem, 12vw, 10rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.04em;
+}
+
+.eleam-error-404-codigo span {
+    display: block;
+    width: 64px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--eleam-terracota);
+}
+
+.eleam-error-404 h1 {
+    max-width: 24ch;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.eleam-error-404-descripcion {
+    max-width: 55ch;
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+.eleam-error-404-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 8px;
+    width: 100%;
+}
+
+@media (max-width: 575.98px) {
+    .eleam-error-404 {
+        min-height: 0;
+        padding-block: 56px;
+    }
+
+    .eleam-error-404-acciones {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .eleam-error-404-acciones .boton {
+        width: min(100%, 300px);
+        min-width: 0;
+    }
+}
