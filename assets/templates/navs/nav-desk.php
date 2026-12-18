@@ -41,11 +41,11 @@ $logo_html = $logo_id ? wp_get_attachment_image(
      aria-label="<?php esc_attr_e( 'Navegación principal', 'eleam-theme' ); ?>">
     <a class="navbar-brand marca-sitio"
        href="<?php echo esc_url( home_url( '/' ) ); ?>"
-       aria-label="<?php esc_attr_e( 'ELEAM San Francisco, inicio', 'eleam-theme' ); ?>">
+       aria-label="<?php echo esc_attr( $nombre_sitio ? sprintf( __( '%s, inicio', 'eleam-theme' ), $nombre_sitio ) : $texto_marca ); ?>">
         <?php if ( $logo_html ) : ?>
             <?php echo $logo_html; // Imagen procedente de la biblioteca de medios. ?>
         <?php else : ?>
-            <span class="marca-sitio-texto"><?php esc_html_e( 'ELEAM San Francisco', 'eleam-theme' ); ?></span>
+            <span class="marca-sitio-texto"><?php echo esc_html( $texto_marca ); ?></span>
         <?php endif; ?>
     </a>
 
