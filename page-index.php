@@ -16,8 +16,8 @@ get_header();
         the_post(); ?>
         <div id="contenido">
             <?php get_template_part('assets/modulos/modulo-inicio/loop-hero'); ?>
-            <?php get_template_part('assets/modulos/modulo-objetivo-banner/loop-banner-1'); ?>
-            <?php get_template_part('assets/modulos/modulo-inicio/loop-nuestro-compromiso'); ?>
+            
+            <?php get_template_part('assets/modulos/modulo-inicio/loop-nuestro-compromiso'); ?><?php get_template_part('assets/modulos/modulo-objetivo-banner/loop-banner-1'); ?>
             <?php get_template_part('assets/modulos/modulo-inicio/loop-infraestructura'); ?>
             <?php get_template_part('assets/modulos/modulo-inicio/loop-actividades'); ?>
             <?php get_template_part('assets/modulos/modulo-inicio/loop-capellania'); ?>

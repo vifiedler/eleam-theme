@@ -64,11 +64,11 @@ $alt = function ($img) {
 		<div id="contenido">
 
 			<?php get_template_part('assets/modulos/modulo-quienes-somos/loop-hero'); ?>
-			<?php get_template_part('assets/modulos/modulo-objetivo-banner/loop-banner-1'); ?>
+			
 
 
 			<?php get_template_part('assets/modulos/modulo-quienes-somos/loop-seccion-uno'); ?>
-
+<?php get_template_part('assets/modulos/modulo-objetivo-banner/loop-banner-1'); ?>
 			<!-- NUESTROS VALORES-->
 			<?php include get_template_directory() . '/assets/modulos/modulo-quienes-somos/loop-modulo-quienes-somos.php'; ?>
 			<?php get_template_part('assets/modulos/modulo-comun/loop-banner'); ?>

@@ -268,3 +268,24 @@ function eleam_ocultar_editor_en_paginas_scf()
 	}
 }
 add_action('admin_init', 'eleam_ocultar_editor_en_paginas_scf');
+/**
+ * Corrige la validación HTML5 de los estilos del logotipo.
+ */
+function eleam_custom_logo_header_styles() {
+    if ( ! display_header_text() ) {
+        ?>
+        <style>
+            .site-title,
+            .site-description {
+                position: absolute;
+                clip: rect(1px, 1px, 1px, 1px);
+            }
+        </style>
+        <?php
+    }
+}
+
+add_action( 'init', function () {
+    remove_action( 'wp_head', '_custom_logo_header_styles' );
+    add_action( 'wp_head', 'eleam_custom_logo_header_styles' );
+} );

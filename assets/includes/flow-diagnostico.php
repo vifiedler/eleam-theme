@@ -78,6 +78,25 @@ function eleam_renderizar_pagina_diagnostico_flow() {
 		<?php if ( is_wp_error( $resultado ) ) : ?>
 			<div class="notice notice-error" style="margin-top: 20px; max-width: 720px;">
 				<p><strong><?php esc_html_e( 'Error de conexión:', 'eleam-theme' ); ?></strong> <?php echo esc_html( $resultado->get_error_message() ); ?></p>
+				<?php $datos_error = $resultado->get_error_data(); ?>
+				<?php if ( is_array( $datos_error ) && isset( $datos_error['raw_body'] ) ) : ?>
+					<p>
+						<?php
+						echo esc_html(
+							sprintf(
+								'HTTP %d · URL final: %s (%d redirecciones) · Content-Type: %s · %d bytes · primeros bytes (hex): %s',
+								isset( $datos_error['http_status'] ) ? (int) $datos_error['http_status'] : 0,
+								! empty( $datos_error['final_url'] ) ? $datos_error['final_url'] : 'desconocida',
+								isset( $datos_error['redirects'] ) ? (int) $datos_error['redirects'] : 0,
+								! empty( $datos_error['content_type'] ) ? $datos_error['content_type'] : 'sin content-type',
+								strlen( $datos_error['raw_body'] ),
+								bin2hex( substr( $datos_error['raw_body'], 0, 3 ) )
+							)
+						);
+						?>
+					</p>
+					<pre style="white-space: pre-wrap; max-height: 260px; overflow: auto; background: #fff; border: 1px solid #ddd; padding: 8px;"><?php echo esc_html( '' !== $datos_error['raw_body'] ? substr( $datos_error['raw_body'], 0, 1500 ) : '(cuerpo vacío)' ); ?></pre>
+				<?php endif; ?>
 			</div>
 		<?php elseif ( is_array( $resultado ) ) : ?>
 			<div class="notice notice-success" style="margin-top: 20px; max-width: 720px;">

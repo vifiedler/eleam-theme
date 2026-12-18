@@ -11,7 +11,7 @@ $contenido = eleam_interior_texto('contenido_seccion_uno');
 			<h2 id="titulo-definen"><?php echo esc_html($titulo); ?></h2>
 		</header>
 		<?php if ($contenido !== ''): ?>
-			<p class="text-center"><?php echo esc_html($contenido); ?></p>
+			<p class="text-start"><?php echo esc_html($contenido); ?></p>
 		<?php endif; ?>
 	</div>
 </section>

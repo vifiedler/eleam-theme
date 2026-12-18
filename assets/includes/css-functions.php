@@ -61,6 +61,18 @@ function css_functions() {
 	wp_enqueue_style( 'general' );
 	wp_enqueue_style( 'componentes-css' );
 	wp_enqueue_style( 'footer-css' );
+
+	// Estilos exclusivos de la página de error 404.
+	if ( is_404() ) {
+		$ruta = '/assets/librerias/css/404.css';
+		wp_enqueue_style(
+			'eleam-error-404',
+			$url_tema . $ruta,
+			array( 'componentes-css' ),
+			$version_local( $ruta ),
+			'all'
+		);
+	}
 	// La línea del tiempo de Capellanía forma parte de la plantilla y se mantiene disponible.
 	wp_enqueue_style(
 		'capellania-css',

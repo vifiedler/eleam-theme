@@ -129,7 +129,7 @@ class Eleam_Flow_Client {
 
 		$args = array(
 			'timeout'     => 20,
-			'redirection' => 2,
+			'redirection' => 0, // La API de Flow no redirige: seguir un 3xx podría reenviar apiKey y firma a otro destino.
 			'headers'     => array(
 				'Accept' => 'application/json',
 			),
@@ -158,7 +158,56 @@ class Eleam_Flow_Client {
 		$cuerpo      = wp_remote_retrieve_body( $respuesta );
 		$datos       = json_decode( $cuerpo, true );
 
+		if ( $codigo_http >= 300 && $codigo_http < 400 ) {
+			$destino = (string) wp_remote_retrieve_header( $respuesta, 'location' );
+			$destino = '' !== $destino ? (string) strtok( $destino, '?' ) : __( 'destino desconocido', 'eleam-theme' );
+
+			return new WP_Error(
+				'eleam_flow_redireccion',
+				sprintf(
+					/* translators: 1: código HTTP, 2: URL de destino (sin query) */
+					__( 'Flow respondió con una redirección (HTTP %1$d) hacia %2$s en lugar de procesar la solicitud.', 'eleam-theme' ),
+					$codigo_http,
+					$destino
+				),
+				array(
+					'http_status' => $codigo_http,
+					'location'    => $destino,
+				)
+			);
+		}
+
 		if ( ! is_array( $datos ) ) {
+			$tipo_contenido = (string) wp_remote_retrieve_header( $respuesta, 'content-type' );
+
+			// URL final tras redirecciones (sin query, para no exponer apiKey ni firma).
+			$url_final  = '';
+			$redirecciones = 0;
+			$objeto_http = isset( $respuesta['http_response'] ) ? $respuesta['http_response'] : null;
+			if ( is_object( $objeto_http ) && method_exists( $objeto_http, 'get_response_object' ) ) {
+				$objeto_respuesta = $objeto_http->get_response_object();
+				if ( is_object( $objeto_respuesta ) ) {
+					$url_final     = ! empty( $objeto_respuesta->url ) ? (string) strtok( $objeto_respuesta->url, '?' ) : '';
+					$redirecciones = isset( $objeto_respuesta->redirects ) ? (int) $objeto_respuesta->redirects : 0;
+				}
+			}
+
+			// Diagnóstico: deja en el log de PHP qué devolvió realmente Flow (sin credenciales).
+			error_log(
+				sprintf(
+					'[ELEAM Flow] Respuesta no JSON en %s %s | HTTP %d | URL final: %s (%d redirecciones) | %s | %d bytes | primeros bytes (hex): %s | texto: %s',
+					$metodo,
+					$endpoint,
+					$codigo_http,
+					'' !== $url_final ? $url_final : 'desconocida',
+					$redirecciones,
+					'' !== $tipo_contenido ? $tipo_contenido : 'sin content-type',
+					strlen( $cuerpo ),
+					bin2hex( substr( $cuerpo, 0, 3 ) ),
+					substr( trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( $cuerpo ) ) ), 0, 400 )
+				)
+			);
+
 			return new WP_Error(
 				'eleam_flow_respuesta_invalida',
 				sprintf(
@@ -167,8 +216,11 @@ class Eleam_Flow_Client {
 					$codigo_http
 				),
 				array(
-					'http_status' => $codigo_http,
-					'raw_body'    => $cuerpo,
+					'http_status'  => $codigo_http,
+					'content_type' => $tipo_contenido,
+					'final_url'    => $url_final,
+					'redirects'    => $redirecciones,
+					'raw_body'     => $cuerpo,
 				)
 			);
 		}
@@ -204,6 +256,78 @@ class Eleam_Flow_Client {
 			),
 			'GET'
 		);
+	}
+
+	/**
+	 * Diagnóstico: sigue a mano las redirecciones de una petición GET firmada y devuelve cada salto
+	 * (código, Content-Type y Location), sin exponer apiKey ni firma.
+	 *
+	 * @param string $endpoint Ruta relativa del servicio (ej. 'plans/list').
+	 * @param array  $params   Parámetros propios del endpoint.
+	 * @param int    $maximo   Máximo de redirecciones a seguir.
+	 * @return array|WP_Error  Lista de saltos o WP_Error si faltan credenciales.
+	 */
+	public function rastrear_redirecciones( $endpoint, array $params = array(), $maximo = 5 ) {
+		if ( ! $this->esta_configurado() ) {
+			return new WP_Error( 'eleam_flow_sin_credenciales', __( 'Faltan las credenciales de Flow en wp-config.php.', 'eleam-theme' ) );
+		}
+
+		$parametros = array();
+		foreach ( $params as $clave => $valor ) {
+			$parametros[ (string) $clave ] = (string) $valor;
+		}
+		$parametros['apiKey'] = $this->api_key;
+		$parametros['s']      = $this->firmar( $parametros );
+
+		$url    = $this->obtener_url_base() . '/' . ltrim( $endpoint, '/' ) . '?' . http_build_query( $parametros, '', '&', PHP_QUERY_RFC3986 );
+		$saltos = array();
+
+		for ( $i = 0; $i <= (int) $maximo; $i++ ) {
+			$respuesta = wp_remote_get(
+				$url,
+				array(
+					'timeout'     => 20,
+					'redirection' => 0,
+					'headers'     => array( 'Accept' => 'application/json' ),
+				)
+			);
+
+			$url_visible = (string) strtok( $url, '?' );
+
+			if ( is_wp_error( $respuesta ) ) {
+				$saltos[] = array(
+					'url'          => $url_visible,
+					'codigo'       => 0,
+					'content_type' => '',
+					'location'     => '',
+					'error'        => $respuesta->get_error_message(),
+				);
+				break;
+			}
+
+			$codigo   = (int) wp_remote_retrieve_response_code( $respuesta );
+			$location = (string) wp_remote_retrieve_header( $respuesta, 'location' );
+
+			$saltos[] = array(
+				'url'          => $url_visible,
+				'codigo'       => $codigo,
+				'content_type' => (string) wp_remote_retrieve_header( $respuesta, 'content-type' ),
+				'location'     => '' !== $location ? (string) strtok( $location, '?' ) : '',
+				'error'        => '',
+			);
+
+			if ( $codigo >= 300 && $codigo < 400 && '' !== $location ) {
+				if ( 0 !== strpos( $location, 'http' ) ) {
+					$location = wp_parse_url( $url, PHP_URL_SCHEME ) . '://' . wp_parse_url( $url, PHP_URL_HOST ) . '/' . ltrim( $location, '/' );
+				}
+				$url = $location;
+				continue;
+			}
+
+			break;
+		}
+
+		return $saltos;
 	}
 
 	/*

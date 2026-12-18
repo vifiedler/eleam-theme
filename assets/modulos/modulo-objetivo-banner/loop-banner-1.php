@@ -13,8 +13,6 @@ $items = array_filter([
 ]);
 
 $imagen   = function_exists('get_field') ? get_field('imagen_banner1') : null; 
-$epigrafe = eleam_inicio_texto('epigrafe_banner') ?: 'ROPA DE CAMA Y DESCANSO';
-
 if ($titulo === '' && $texto === '') {
     return;
 }

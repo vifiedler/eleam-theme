@@ -144,9 +144,11 @@ $resultado_donacion = function_exists('eleam_obtener_resultado_donacion_actual')
 					</div>
 					<div class="row align-items-stretch">
 						<?php if ($imagen_lateral): ?>
-							<div class="col-lg">
-								<img class="imagen-aporte" src="<?php echo $src($imagen_lateral); ?>"
-									alt="<?php echo $alt($imagen_lateral); ?>" width="634" height="870" loading="lazy">
+							<div class="col-lg columna-imagen-aporte">
+								<div class="marco-imagen-aporte">
+									<img class="imagen-aporte" src="<?php echo $src($imagen_lateral); ?>"
+										alt="<?php echo $alt($imagen_lateral); ?>" width="634" height="870" loading="lazy">
+								</div>
 							</div>
 							<div class="col-lg-auto d-none d-lg-block">
 								<div class="vr h-100"></div>
