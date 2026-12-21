@@ -702,3 +702,71 @@ a {
     margin-top: 20px;
   }
 }
+/* Páginas informativas genéricas */
+
+.pagina-informativa .hero-interior-texto {
+    min-height: 240px;
+}
+
+.contenido-informativo {
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.contenido-informativo > * + * {
+    margin-top: 1.25rem;
+}
+
+.contenido-informativo h2,
+.contenido-informativo h3,
+.contenido-informativo h4 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+.contenido-informativo p {
+    margin-bottom: 1rem;
+}
+
+.contenido-informativo img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--eleam-radio);
+}
+
+.contenido-informativo figcaption {
+    margin-top: .75rem;
+    color: var(--eleam-secundario);
+    font-size: .875rem;
+}
+
+.contenido-informativo a:not(.wp-block-button__link) {
+    color: var(--eleam-azul);
+    text-decoration: underline;
+}
+
+.contenido-informativo .wp-block-table {
+    overflow-x: auto;
+}
+
+.contenido-informativo .wp-block-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.contenido-informativo .wp-block-table th,
+.contenido-informativo .wp-block-table td {
+    padding: 12px 16px;
+    border: 1px solid var(--eleam-borde);
+}
+
+.contenido-informativo .wp-block-table th {
+    background: var(--eleam-azul);
+    color: white;
+}
+
+@media (max-width: 767.98px) {
+    .pagina-informativa .hero-interior-texto {
+        min-height: auto;
+    }
+}

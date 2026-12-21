@@ -1,42 +1,76 @@
 <?php
 /**
- * The template for displaying all pages
+ * Plantilla genérica de páginas informativas.
  *
- * This is the template that displays all pages by default.
- * Please note that this is the WordPress construct of pages
- * and that other 'pages' on your WordPress site may use a
- * different template.
- *
- * @link https://developer.wordpress.org/themes/basics/template-hierarchy/
+ * Utiliza el editor nativo de WordPress para gestionar
+ * contenidos sin depender de campos personalizados SCF.
  *
  * @package eleam-theme
  */
 
+defined('ABSPATH') || exit;
+
 get_header();
 ?>
-PEO AAAAAAAAAAA aa
-jejejejejjejeje
 
+<main id="primary" class="site-main">
 
-ola comostan
-	<main id="primary" class="site-main">
+    <?php while (have_posts()) :
+        the_post(); ?>
 
-		<?php
-		while ( have_posts() ) :
-			the_post();
+        <article id="post-<?php the_ID(); ?>"
+            <?php post_class('pagina-informativa'); ?>>
 
-			get_template_part( 'template-parts/content', 'page' );
+            <!-- HERO -->
 
-			// If comments are open or we have at least one comment, load up the comment template.
-			if ( comments_open() || get_comments_number() ) :
-				comments_template();
-			endif;
+            <header class="hero-interior"
+                aria-labelledby="titulo-pagina">
 
-		endwhile; // End of the loop.
-		?>
+                <div class="container-fluid contenedor-amplio">
 
-	</main><!-- #main -->
+                    <div class="row align-items-center">
 
-<?php
-get_sidebar();
-get_footer();
+                        <div class="col-12 hero-interior-texto">
+
+                            <h1 id="titulo-pagina">
+                                <?php the_title(); ?>
+                            </h1>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- CONTENIDO INFORMATIVO -->
+
+            <div class="seccion">
+
+                <div class="contenedor-contenido">
+
+                    <div class="contenido-informativo">
+
+                        <?php the_content(); ?>
+
+                        <?php
+                        wp_link_pages(array(
+                            'before' => '<div class="page-links">',
+                            'after'  => '</div>',
+                        ));
+                        ?>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    <?php endwhile; ?>
+
+</main>
+
+<?php get_footer(); ?>
