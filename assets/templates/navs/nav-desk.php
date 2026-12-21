@@ -18,20 +18,17 @@ $menu_configuracion = array(
     'items_wrap'     => '<ul id="%1$s" class="%2$s">%3$s</ul>',
     'echo'           => true,
 );
-// Buscar el logo por su slug en la Biblioteca de medios de WordPress.
-// En el XML actualizado figura como "logo-eleam"; evitamos depender de su ID.
-$logo_adjunto = get_page_by_path( 'logo-eleam', OBJECT, 'attachment' );
-$logo_id = ( $logo_adjunto instanceof WP_Post ) ? (int) $logo_adjunto->ID : 0;
-if ( ! $logo_id ) {
-    $logo_id = (int) get_theme_mod( 'custom_logo' );
-}
+// Usar el logotipo publicado en Apariencia > Personalizar > Identidad del sitio.
+$logo_id = (int) get_theme_mod( 'custom_logo' );
+$nombre_sitio = get_bloginfo( 'name' );
+$texto_marca = $nombre_sitio ?: __( 'Inicio', 'eleam-theme' );
 $logo_html = $logo_id ? wp_get_attachment_image(
     $logo_id,
     'medium',
     false,
     array(
         'class'    => 'img-fluid',
-        'alt'      => __( 'ELEAM San Francisco', 'eleam-theme' ),
+        'alt'      => $texto_marca,
         'decoding' => 'async',
         'loading'  => 'eager',
     )
@@ -40,6 +37,7 @@ $logo_html = $logo_id ? wp_get_attachment_image(
 <nav class="navbar navbar-expand-xl navegacion-principal container-fluid contenedor-amplio"
      aria-label="<?php esc_attr_e( 'Navegación principal', 'eleam-theme' ); ?>">
     <a class="navbar-brand marca-sitio"
+       data-logo-id="<?php echo (int) $logo_id; ?>"
        href="<?php echo esc_url( home_url( '/' ) ); ?>"
        aria-label="<?php echo esc_attr( $nombre_sitio ? sprintf( __( '%s, inicio', 'eleam-theme' ), $nombre_sitio ) : $texto_marca ); ?>">
         <?php if ( $logo_html ) : ?>

@@ -4,7 +4,7 @@ Theme URI: http://underscores.me/
 Author: Underscores.me
 Author URI: http://underscores.me/
 Description: Description
-Version: 2.0.1
+Version: 2.0.2
 Tested up to: 5.4
 Requires PHP: 5.6
 License: GNU General Public License v2 or later
@@ -22,6 +22,7 @@ Normalizing styles have been helped along thanks to the fine work of
 Nicolas Gallagher and Jonathan Neal https://necolas.github.io/normalize.css/
 */
 /*----------------------CHANGELOG------------------------------
+18-12-2026 (2.0.2) El nav usa el logotipo de Identidad del sitio y muestra su ID en data-logo-id.
 18-12-2026 : Se corrigió llamado al logo del nav
 */
 /*--------------------------------------------------------------
