@@ -30,7 +30,6 @@
   font-style: normal;
   font-display: swap;
 }
-
 @font-face {
   font-family: Athelas;
   src: url("../../includes/fonts/Athelas-Bold.ttf") format("truetype");
@@ -38,7 +37,6 @@
   font-style: normal;
   font-display: swap;
 }
-
 @font-face {
   font-family: Athelas;
   src: url("../../includes/fonts/Athelas-BoldItalic.ttf") format("truetype");
@@ -46,7 +44,6 @@
   font-style: italic;
   font-display: swap;
 }
-
 @font-face {
   font-family: "Helvetica Neue Local";
   src: url("../../includes/fonts/HelveticaNeue-Roman.otf") format("opentype");
@@ -54,7 +51,6 @@
   font-style: normal;
   font-display: swap;
 }
-
 @font-face {
   font-family: "Helvetica Neue Local";
   src: url("../../includes/fonts/HelveticaNeue-Light.otf") format("opentype");
@@ -62,7 +58,6 @@
   font-style: normal;
   font-display: swap;
 }
-
 @font-face {
   font-family: "Helvetica Neue Local";
   src: url("../../includes/fonts/HelveticaNeue-Medium.otf") format("opentype");
@@ -70,7 +65,6 @@
   font-style: normal;
   font-display: swap;
 }
-
 @font-face {
   font-family: "Helvetica Neue Local";
   src: url("../../includes/fonts/HelveticaNeue-Bold.otf") format("opentype");
@@ -78,14 +72,12 @@
   font-style: normal;
   font-display: swap;
 }
-
 /* La familia del diseño debe aplicarse también a los controles del formulario. */
 html,
 body {
   margin: 0;
   background: var(--eleam-crema);
 }
-
 body,
 button,
 input,
@@ -95,7 +87,6 @@ textarea {
   font-family: "Helvetica Neue Local", Helvetica, Arial, sans-serif;
   color: var(--eleam-texto);
 }
-
 /* El lienzo del sitio es blanco; el fondo crema evita una franja de contraste
    bajo el último elemento y la estructura flex lleva el footer hasta el borde. */
 .site {
@@ -107,12 +98,9 @@ textarea {
   flex: 1 0 auto;
   background: white;
 }
-
 .site > .pie-sitio {
   flex: 0 0 auto;
 }
-
-
 h1,
 h2,
 h3,
@@ -121,7 +109,6 @@ p,
 figure {
   margin: 0;
 }
-
 h1,
 h2,
 h3,
@@ -129,7 +116,6 @@ h4 {
   color: var(--eleam-azul);
   font-family: "Helvetica Neue Local", Helvetica, Arial, sans-serif;
 }
-
 h1,
 .titulo-principal {
   font-size: clamp(2rem, 3.34vw, 3rem);
@@ -137,7 +123,6 @@ h1,
   line-height: 1.15;
   letter-spacing: .02em;
 }
-
 h2,
 .titulo-seccion {
   font-size: clamp(1.625rem, 2.23vw, 2rem);
@@ -145,14 +130,12 @@ h2,
   line-height: 1.2;
   letter-spacing: .01em;
 }
-
 h3,
 .titulo-tarjeta {
   font-size: 1.5rem;
   font-weight: 600;
   line-height: 1.35;
 }
-
 h4,
 .subtitulo {
   font-size: 1.25rem;
@@ -160,28 +143,23 @@ h4,
   line-height: 1.4;
   letter-spacing: .01em;
 }
-
 blockquote,
 .cita {
   font-family: Athelas, Georgia, serif;
 }
-
 a {
   color: inherit;
   text-underline-offset: .2em;
 }
-
 .img-fluid {
   display: block;
   max-width: 100%;
   height: auto;
 }
-
 :focus-visible {
   outline: 3px solid var(--eleam-azul);
   outline-offset: 4px;
 }
-
 .saltar-contenido {
   position: absolute;
   top: 8px;
@@ -191,56 +169,45 @@ a {
   padding: 12px;
   z-index: 10;
 }
-
 .saltar-contenido:focus {
   transform: none;
 }
-
 .contenedor-amplio {
   width: 90%;
   max-width: none;
   padding-inline: 20px;
   margin-inline: auto;
 }
-
 .contenedor-contenido {
   width: 100%;
   max-width: 1204px;
   padding-inline: 20px;
   margin-inline: auto;
 }
-
 .row {
   --bs-gutter-x: 20px;
   --bs-gutter-y: 24px;
 }
-
 .seccion {
   padding-block: var(--eleam-espacio-seccion);
 }
-
 .seccion-crema {
   background: var(--eleam-crema);
 }
-
 .encabezado-seccion {
   text-align: center;
   margin-bottom: 32px;
 }
-
 .encabezado-seccion p {
   margin-top: 16px;
   text-align: left;
 }
-
 .pila-contenido>*+* {
   margin-top: 16px;
 }
-
 .texto-secundario {
   color: var(--eleam-secundario);
 }
-
 .bi {
   display: inline-block;
   flex-shrink: 0;
@@ -249,39 +216,32 @@ a {
   font-weight: 400;
   line-height: 1;
 }
-
 .bi-box-arrow-up-right::before {
   content: "\f1c5";
 }
-
 .bi-download::before {
   content: "\f30a";
 }
-
 /* 01 · Navegación principal, submenú y marca del sitio. Siempre visible en móvil. */
 .cabecera-sitio {
   background: #fff;
 }
-
 .navegacion-principal {
   min-height: 67px;
   padding-block: 0;
   padding-inline: 0;
   gap: 12px;
 }
-
 .marca-sitio {
   padding: 0;
   margin: 0;
   flex-shrink: 0;
 }
-
 .marca-sitio img {
   display: block;
   width: 217px;
   height: auto;
 }
-
 .navegacion-enlaces {
   display: flex;
   align-items: center;
@@ -289,7 +249,6 @@ a {
   flex-wrap: wrap;
   margin-left: auto;
 }
-
 .navegacion-principal .nav-link,
 .navegacion-submenu a {
   display: flex;
@@ -307,12 +266,10 @@ a {
   white-space: nowrap;
   transition: color var(--eleam-duracion-interaccion) var(--eleam-curva-transicion), background-color var(--eleam-duracion-interaccion) var(--eleam-curva-transicion), border-color var(--eleam-duracion-interaccion) var(--eleam-curva-transicion), box-shadow var(--eleam-duracion-interaccion) var(--eleam-curva-transicion), font-weight var(--eleam-duracion-interaccion) var(--eleam-curva-transicion);
 }
-
 /* Reserva la medida en negrita para que hover y activo no desplacen los enlaces vecinos. */
 .navegacion-texto {
   display: inline-block;
 }
-
 .navegacion-texto::after {
   content: attr(data-texto);
   display: block;
@@ -321,14 +278,12 @@ a {
   visibility: hidden;
   font-weight: 700;
 }
-
 .navegacion-principal .nav-link:hover,
 .navegacion-submenu a:hover {
   background-color: var(--eleam-crema);
   font-weight: 600;
   box-shadow: var(--eleam-sombra-control);
 }
-
 .navegacion-principal .nav-link:focus-visible,
 .navegacion-submenu a:focus-visible {
   background-color: var(--eleam-crema);
@@ -337,17 +292,14 @@ a {
   outline-offset: 3px;
   box-shadow: none;
 }
-
 .navegacion-principal .nav-link[aria-current='page'],
 .navegacion-submenu a[aria-current='page'] {
   font-weight: 700;
   border-bottom-color: var(--eleam-terracota);
 }
-
 .navegacion-secundaria {
   position: relative;
 }
-
 .navegacion-secundaria summary {
   display: flex;
   align-items: center;
@@ -355,20 +307,16 @@ a {
   cursor: pointer;
   list-style: none;
 }
-
 .navegacion-secundaria summary::-webkit-details-marker {
   display: none;
 }
-
 .navegacion-secundaria summary .bi {
   font-size: .75em;
   transition: transform var(--eleam-duracion-interaccion) var(--eleam-curva-transicion);
 }
-
 .navegacion-secundaria[open] summary .bi {
   transform: rotate(180deg);
 }
-
 .navegacion-submenu {
   position: absolute;
   z-index: 5;
@@ -381,7 +329,6 @@ a {
   border-radius: 8px;
   box-shadow: 0 4px 12px #072b4a1a;
 }
-
 /* 02 · Botones, enlaces de texto y estados de foco. */
 .boton {
   --bs-btn-border-radius: 8px;
@@ -404,7 +351,6 @@ a {
   white-space: nowrap;
   flex-shrink: 0;
 }
-
 .boton-primario {
   --bs-btn-color: white;
   --bs-btn-bg: var(--eleam-terracota);
@@ -416,7 +362,6 @@ a {
   --bs-btn-active-color: white;
   --bs-btn-active-border-color: var(--eleam-terracota-oscuro);
 }
-
 .boton-secundario {
   --eleam-ancho-boton: 216px;
   --bs-btn-border-width: 1px;
@@ -430,7 +375,6 @@ a {
   --bs-btn-active-color: var(--eleam-texto);
   --bs-btn-active-border-color: var(--eleam-borde-control);
 }
-
 .enlace-texto,
 .publicacion-control {
   display: inline-flex;
@@ -443,13 +387,11 @@ a {
   color: var(--eleam-texto);
   white-space: nowrap;
 }
-
 .enlace-texto {
   min-height: 40px;
   font-weight: 600;
   text-decoration: none;
 }
-
 .boton,
 .enlace-texto,
 .publicacion-control,
@@ -457,13 +399,11 @@ a {
 .form-select {
   transition: color var(--eleam-duracion-interaccion) var(--eleam-curva-transicion), background-color var(--eleam-duracion-interaccion) var(--eleam-curva-transicion), border-color var(--eleam-duracion-interaccion) var(--eleam-curva-transicion), box-shadow var(--eleam-duracion-interaccion) var(--eleam-curva-transicion);
 }
-
 .boton:not(:disabled):hover,
 .enlace-texto:not(:disabled):hover,
 .publicacion-control:not(:disabled):hover {
   box-shadow: var(--eleam-sombra-control);
 }
-
 /* El borde de foco sustituye al halo de Bootstrap; el padding compensa su grosor. */
 .boton:not(:disabled):focus-visible {
   --bs-btn-hover-bg: var(--bs-btn-bg);
@@ -478,7 +418,6 @@ a {
   outline: 0;
   box-shadow: none;
 }
-
 .enlace-texto:not(:disabled):focus-visible,
 .publicacion-control:not(:disabled):focus-visible {
   justify-content: center;
@@ -488,7 +427,6 @@ a {
   outline: 0;
   box-shadow: none;
 }
-
 .boton:disabled {
   background: var(--eleam-borde);
   color: var(--eleam-secundario);
@@ -496,7 +434,6 @@ a {
   opacity: 1;
   box-shadow: none;
 }
-
 .enlace-texto:disabled,
 .publicacion-control:disabled {
   justify-content: center;
@@ -504,13 +441,11 @@ a {
   background: var(--eleam-borde);
   box-shadow: none;
 }
-
 .acciones-seccion {
   display: flex;
   justify-content: center;
   margin-top: 32px;
 }
-
 /* Excepción deliberada: conservar la tipografía y escala previa de las
    tarjetas de equipo de ¿Quiénes somos?, sin afectar los encabezados globales. */
 .tarjeta-horizontal,
@@ -525,9 +460,6 @@ a {
 .tarjeta-persona .card-body h3 {
   font-size: 1.3rem;
 }
-
-
-
 /* 1. Franja exterior crema claro */
 .eleam-aporte-franja {
   background-color: #FCF8F4;
@@ -535,7 +467,6 @@ a {
   width: 100%;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
-
 /* 2. Caja blanca interior */
 .eleam-aporte-tarjeta.container {
   background-color: #ffffff;
@@ -544,11 +475,9 @@ a {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
   text-align: left;
 }
-
 .eleam-aporte-tarjeta .row {
   align-items: stretch;
 }
-
 .eleam-aporte-tarjeta .col-md-7 {
   display: flex;
   flex-direction: column;
@@ -556,11 +485,9 @@ a {
   padding-top: 6px;
   padding-bottom: 6px;
 }
-
 .eleam-aporte-tarjeta .col-md-5 {
   display: flex;
 }
-
 /* Título principal */
 .eleam-aporte__encabezado {
   color: #163252;
@@ -570,7 +497,6 @@ a {
   letter-spacing: -0.02em;
   margin: 0 0 10px 0;
 }
-
 /* Descripción */
 .eleam-aporte__bajada {
   color: #546575;
@@ -579,20 +505,17 @@ a {
   line-height: 1.55;
   margin: 0 0 14px 0;
 }
-
 .eleam-aporte__bajada strong,
 .eleam-aporte__bajada span {
   color: #163252;
   font-weight: 600;
 }
-
 /* Lista de beneficios */
 .eleam-aporte__beneficios {
   list-style: none;
   padding: 0;
   margin: 0 0 22px 0;
 }
-
 .eleam-aporte__beneficio-item {
   position: relative;
   padding-left: 16px;
@@ -602,7 +525,6 @@ a {
   line-height: 1.4;
   margin-bottom: 7px;
 }
-
 .eleam-aporte__beneficio-item::before {
   content: "";
   position: absolute;
@@ -613,24 +535,19 @@ a {
   height: 6px;
   border-radius: 50%;
 }
-
 .eleam-aporte__beneficio-item:nth-child(1)::before {
   background-color: #0e7c7b;
 }
-
 .eleam-aporte__beneficio-item:nth-child(2)::before {
   background-color: #7cc6a4;
 }
-
 .eleam-aporte__beneficio-item:nth-child(3)::before {
   background-color: #d17449;
 }
-
 /* Botón CTA */
 .eleam-aporte__accion {
   margin: 0;
 }
-
 .eleam-aporte__cta {
   display: inline-flex;
   align-items: center;
@@ -647,16 +564,12 @@ a {
   text-decoration: none;
   transition: background-color 0.2s ease;
 }
-
-
-
 .eleam-aporte__cta:hover,
 .eleam-aporte__cta:focus {
   background-color: #96320e;
   color: #ffffff;
   text-decoration: none;
 }
-
 /* 3. Caja beige derecha */
 .eleam-aporte__ilustracion-caja {
   background-color: #f4ece3;
@@ -670,7 +583,6 @@ a {
   justify-content: center;
   text-align: center;
 }
-
 .eleam-aporte__ilustracion-img {
   max-width: 245px;
   width: 100%;
@@ -678,7 +590,6 @@ a {
   margin: 0 auto 10px auto;
   display: block;
 }
-
 .eleam-aporte__pie-foto {
   color: #0e7c7b;
   font-size: 9.5px;
@@ -687,86 +598,123 @@ a {
   text-transform: uppercase;
   margin: 0;
 }
-
 /* Responsivo móvil */
 @media (max-width: 767.98px) {
   .eleam-aporte-franja {
     padding: 24px 12px;
   }
-
   .eleam-aporte-tarjeta.container {
     padding: 20px;
   }
-
   .eleam-aporte-tarjeta .col-md-5 {
     margin-top: 20px;
   }
 }
+
 /* Páginas informativas genéricas */
-
-.pagina-informativa .hero-interior-texto {
-    min-height: 240px;
-}
-
 .contenido-informativo {
-    line-height: 1.65;
-    overflow-wrap: anywhere;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
 }
-
 .contenido-informativo > * + * {
-    margin-top: 1.25rem;
+  margin-top: 1.25rem;
 }
-
 .contenido-informativo h2,
 .contenido-informativo h3,
-.contenido-informativo h4 {
-    margin-top: 2rem;
-    margin-bottom: 1rem;
+.contenido-informativo h4,
+.contenido-informativo h5,
+.contenido-informativo h6 {
+  color: var(--eleam-azul);
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  line-height: 1.3;
 }
-
 .contenido-informativo p {
-    margin-bottom: 1rem;
+  margin-bottom: 1rem;
 }
-
+.contenido-informativo > :first-child {
+  margin-top: 0;
+}
+.contenido-informativo > :last-child {
+  margin-bottom: 0;
+}
+.contenido-informativo ul,
+.contenido-informativo ol {
+  padding-inline-start: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.contenido-informativo ul { list-style-type: disc; }
+.contenido-informativo ol { list-style-type: decimal; }
+.contenido-informativo li + li { margin-top: .5rem; }
+.contenido-informativo a:not(.wp-block-button__link):not(.wp-block-file__button) {
+  color: var(--eleam-azul);
+  text-decoration: underline;
+}
 .contenido-informativo img {
-    max-width: 100%;
-    height: auto;
-    border-radius: var(--eleam-radio);
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--eleam-radio);
 }
-
+.contenido-informativo figure { max-width: 100%; }
 .contenido-informativo figcaption {
-    margin-top: .75rem;
-    color: var(--eleam-secundario);
-    font-size: .875rem;
+  margin-top: .75rem;
+  color: var(--eleam-secundario);
+  font-size: .875rem;
+  line-height: 1.5;
+  text-align: center;
 }
-
-.contenido-informativo a:not(.wp-block-button__link) {
-    color: var(--eleam-azul);
-    text-decoration: underline;
-}
-
 .contenido-informativo .wp-block-table {
-    overflow-x: auto;
+  max-width: 100%;
+  overflow-x: auto;
 }
-
 .contenido-informativo .wp-block-table table {
-    width: 100%;
-    border-collapse: collapse;
+  width: 100%;
+  border-collapse: collapse;
 }
-
 .contenido-informativo .wp-block-table th,
 .contenido-informativo .wp-block-table td {
-    padding: 12px 16px;
-    border: 1px solid var(--eleam-borde);
+  padding: 12px 16px;
+  border: 1px solid var(--eleam-borde);
+  vertical-align: top;
 }
-
 .contenido-informativo .wp-block-table th {
-    background: var(--eleam-azul);
-    color: white;
+  background: var(--eleam-azul);
+  color: #fff;
 }
-
+.contenido-informativo blockquote {
+  padding: 1.25rem 1.5rem;
+  border-inline-start: 4px solid var(--eleam-azul);
+  background: var(--eleam-crema);
+  margin-block: 1.5rem;
+}
+.contenido-informativo blockquote p:last-child { margin-bottom: 0; }
+.contenido-informativo .wp-block-file { margin-block: 1.5rem; }
+.contenido-informativo .wp-block-file__button,
+.contenido-informativo .wp-block-button__link {
+  display: inline-block;
+  padding: .75rem 1.25rem;
+  background: var(--eleam-azul);
+  color: #fff;
+  border-radius: var(--eleam-radio);
+  text-decoration: none;
+}
+.contenido-informativo .wp-block-file__button:hover,
+.contenido-informativo .wp-block-button__link:hover {
+  background: var(--eleam-terracota-oscuro);
+  color: #fff;
+}
+.contenido-informativo hr {
+  margin-block: 2rem;
+  border: 0;
+  border-top: 1px solid var(--eleam-borde);
+}
+.contenido-informativo iframe,
+.contenido-informativo video,
+.contenido-informativo .wp-block-embed { max-width: 100%; }
+.contenido-informativo .page-links { margin-top: 2rem; }
 @media (max-width: 767.98px) {
-    .pagina-informativa .hero-interior-texto {
-        min-height: auto;
-    }
+  .contenido-informativo .wp-block-table th,
+  .contenido-informativo .wp-block-table td { padding: 10px 12px; }
+  .contenido-informativo blockquote { padding: 1rem; }
+  .contenido-informativo .wp-block-file__button { margin-top: .75rem; }
 }
