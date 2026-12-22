@@ -1555,4 +1555,12 @@ textarea.form-control {
     width: 100%;
   }
 }
+/* Infografía de colaboradores */
 
+.imagen-colaboradores {
+    width: 100%;
+    height: auto;
+    max-height: 350px;
+    object-fit: contain;
+    object-position: center;
+}
