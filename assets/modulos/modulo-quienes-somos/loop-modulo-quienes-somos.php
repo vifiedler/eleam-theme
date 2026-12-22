@@ -169,10 +169,11 @@ foreach ($grupos_valores as $clave => $grupo_campo) {
 				<?php if ($titulo_colaboradores !== ''): ?>
 					<h3 class="mb-3"><?php echo esc_html($titulo_colaboradores); ?></h3>
 				<?php endif; ?>
-				<?php if ($descripcion_colaboradores !== ''): ?>
-					<p class="mb-4"><?php echo nl2br(esc_html($descripcion_colaboradores)); ?></p>
-				<?php endif; ?>
+				
 				<?php echo $imagen_colaboradores; ?>
+				<?php if ($descripcion_colaboradores !== ''): ?>
+					<p class="mt-4"><?php echo nl2br(esc_html($descripcion_colaboradores)); ?></p>
+				<?php endif; ?>
 			</div>
 		<?php endif; ?>
 	</div>
