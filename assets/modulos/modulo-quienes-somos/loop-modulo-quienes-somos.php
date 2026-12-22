@@ -151,5 +151,29 @@ foreach ( $grupos_valores as $clave => $grupo_campo ) {
 				<?php endwhile; ?>
 			</div>
 		<?php endif; ?>
+
+		<?php
+		// Colaboradores: infografía dentro del bloque Nuestro equipo.
+		$titulo_colaboradores = eleam_interior_texto( 'titulo_colaboradores' );
+		$descripcion_colaboradores = eleam_interior_texto( 'descripcion_colaboradores' );
+		$imagen_colaboradores = eleam_interior_imagen(
+			eleam_interior_campo( 'imagen_colaboradores' ),
+			'img-fluid rounded mx-auto',
+			$titulo_colaboradores ?: 'Composición del equipo de colaboradores',
+			'full',
+			'lazy'
+		);
+		?>
+		<?php if ( $imagen_colaboradores !== '' ) : ?>
+			<div class="mt-5">
+				<?php if ( $titulo_colaboradores !== '' ) : ?>
+					<h3 class="mb-3"><?php echo esc_html( $titulo_colaboradores ); ?></h3>
+				<?php endif; ?>
+				<?php if ( $descripcion_colaboradores !== '' ) : ?>
+					<p class="mb-4"><?php echo nl2br( esc_html( $descripcion_colaboradores ) ); ?></p>
+				<?php endif; ?>
+				<?php echo $imagen_colaboradores; ?>
+			</div>
+		<?php endif; ?>
 	</div>
 </section>
