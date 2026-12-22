@@ -59,12 +59,6 @@ if ($titulo === '' && $texto === '') {
                     <?php if (!empty($imagen)): ?>
                         <?php echo wp_get_attachment_image(is_array($imagen) ? $imagen['ID'] : $imagen, 'large', false, ['class' => 'eleam-aporte__ilustracion-img']); ?>
                     <?php endif; ?>
-                    
-                    <?php if ($epigrafe !== ''): ?>
-                        <figcaption class="eleam-aporte__pie-foto wp-element-caption">
-                            <?php echo esc_html($epigrafe); ?>
-                        </figcaption>
-                    <?php endif; ?>
                 </figure>
             </div>
 
