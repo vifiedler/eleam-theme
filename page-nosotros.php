@@ -53,7 +53,7 @@ $alt = function ($img) {
 ?>
 
 <main id="primary" class="site-main">
-	<?php
+    <?php
 	while (have_posts()):
 		the_post();
 
@@ -61,20 +61,20 @@ $alt = function ($img) {
 		$directivos = get_field('directivos') ?: array();
 		$clinico = get_field('clinico_tarjetas') ?: array();
 		?>
-		<div id="contenido">
+    <div id="contenido">
 
-			<?php get_template_part('assets/modulos/modulo-quienes-somos/loop-hero'); ?>
-			
+        <?php get_template_part('assets/modulos/modulo-quienes-somos/loop-hero'); ?>
 
 
-			<?php get_template_part('assets/modulos/modulo-quienes-somos/loop-seccion-uno'); ?>
-<?php get_template_part('assets/modulos/modulo-objetivo-banner/loop-banner-1'); ?>
-			<!-- NUESTROS VALORES-->
-			<?php include get_template_directory() . '/assets/modulos/modulo-quienes-somos/loop-modulo-quienes-somos.php'; ?>
-			<?php get_template_part('assets/modulos/modulo-comun/loop-banner'); ?>
 
-		</div>
-		<?php
+        <?php get_template_part('assets/modulos/modulo-quienes-somos/loop-seccion-uno'); ?>
+        <?php get_template_part('assets/modulos/modulo-objetivo-banner/loop-banner-1'); ?>
+        <!-- NUESTROS VALORES-->
+        <?php include get_template_directory() . '/assets/modulos/modulo-quienes-somos/loop-modulo-quienes-somos.php'; ?>
+        <?php get_template_part('assets/modulos/modulo-comun/loop-banner'); ?>
+
+    </div>
+    <?php
 	endwhile;
 	?>
 </main><!-- #primary -->
