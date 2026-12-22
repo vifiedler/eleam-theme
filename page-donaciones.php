@@ -42,10 +42,6 @@ $resultado_donacion = function_exists('eleam_obtener_resultado_donacion_actual')
 	while (have_posts()):
 		the_post();
 
-		// Hero.
-		$hero_titulo = get_field('titulo_pagina') ?: get_the_title();
-		$hero_imagen = get_field('imagen_pagina');
-
 		// Impacto.
 		$tarjetas = get_field('tarjetas_impacto') ?: array();
 
@@ -90,22 +86,7 @@ $resultado_donacion = function_exists('eleam_obtener_resultado_donacion_actual')
 		<div id="contenido">
 
 			<!-- HERO -->
-			<section class="hero-interior" aria-labelledby="titulo-contribuye">
-				<div class="contenedor-amplio">
-					<div class="row">
-						<div class="col-md-6 hero-interior-texto">
-							<h1 id="titulo-contribuye"><?php echo esc_html($hero_titulo); ?></h1>
-							<p><?php echo esc_html(get_field('bajada_texto')); ?></p>
-						</div>
-						<?php if ($hero_imagen): ?>
-							<div class="col-md-6">
-								<img class="hero-interior-imagen" src="<?php echo $src($hero_imagen); ?>"
-									alt="<?php echo $alt($hero_imagen); ?>" width="720" height="340">
-							</div>
-						<?php endif; ?>
-					</div>
-				</div>
-			</section>
+			<?php get_template_part('assets/modulos/modulo-comun/loop-hero-interior', null, array('variante' => 'contribuye', 'id_titulo' => 'titulo-contribuye')); ?>
 
 			<!-- LO QUE HACEMOS POSIBLE JUNTOS -->
 			<?php if ($tarjetas): ?>

@@ -46,7 +46,7 @@ $alt = function ($img) {
 		?>
 		<div id="contenido">
 
-			<?php get_template_part('assets/modulos/modulo-capellania/loop-hero'); ?>
+			<?php get_template_part('assets/modulos/modulo-comun/loop-hero-interior', null, array('id_titulo' => 'titulo-pagina-capellania')); ?>
 			<?php get_template_part('assets/modulos/modulo-capellania/loop-seccion-uno'); ?>
 			<?php get_template_part('assets/modulos/modulo-objetivo-banner/loop-banner-1'); ?>
 
