@@ -1560,7 +1560,7 @@ textarea.form-control {
 .imagen-colaboradores {
     width: 100%;
     height: auto;
-    max-height: 350px;
+    max-height: 650px;
     object-fit: contain;
     object-position: center;
 }
